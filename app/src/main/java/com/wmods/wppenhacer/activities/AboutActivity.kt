@@ -1,8 +1,10 @@
 package com.wmods.wppenhacer.activities
 
+import com.wmods.wppenhacer.BuildConfig
+import android.widget.Toast
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.os.Bundle
-import android.view.ContextThemeWrapper
 import android.widget.LinearLayout
 import androidx.core.net.toUri
 import com.google.android.material.button.MaterialButton
@@ -38,7 +40,8 @@ class AboutActivity : BaseActivity() {
         setContentView(binding.root)
 
         binding.btnTelegram.setOnClickListener { openUrl("https://t.me/waenhancer") }
-        binding.btnGithub.setOnClickListener { openUrl("https://github.com/Waenhancer-Dev/WaEnhancer") }
+        binding.btnGithub.setOnClickListener { openUrl("https://github.com/${BuildConfig.UPDATE_REPO}") }
+        binding.btnOriginal.setOnClickListener { openUrl("https://github.com/Waenhancer-Dev/WaEnhancer") }
 
         val contributorTopMargin = resources.getDimensionPixelSize(R.dimen.spacing_small)
         contributors.forEachIndexed { index, contributor ->
@@ -49,7 +52,7 @@ class AboutActivity : BaseActivity() {
                 if (index > 0) topMargin = contributorTopMargin
             }
             val button =
-                MaterialButton(ContextThemeWrapper(this, R.style.ModernButton_Outlined)).apply {
+                MaterialButton(this, null, R.attr.materialButtonOutlinedStyle).apply {
                     text = contributor[0]
                     setIconResource(R.drawable.ic_github)
                     iconGravity = MaterialButton.ICON_GRAVITY_TEXT_START
@@ -62,6 +65,10 @@ class AboutActivity : BaseActivity() {
     }
 
     private fun openUrl(url: String) {
-        startActivity(Intent(Intent.ACTION_VIEW, url.toUri()))
+        try {
+            startActivity(Intent(Intent.ACTION_VIEW, url.toUri()))
+        } catch (_: ActivityNotFoundException) {
+            Toast.makeText(this, R.string.no_app_for_link, Toast.LENGTH_SHORT).show()
+        }
     }
 }

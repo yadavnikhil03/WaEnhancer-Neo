@@ -1,5 +1,13 @@
 package com.wmods.wppenhacer.ui.fragments
 
+import com.wmods.wppenhacer.databinding.ItemHomeStatusBinding
+import com.wmods.wppenhacer.activities.SearchActivity
+import com.wmods.wppenhacer.UpdateChecker
+import com.google.android.material.chip.Chip
+import androidx.core.view.children
+import androidx.annotation.DrawableRes
+import androidx.annotation.ColorRes
+import android.content.res.ColorStateList
 import android.content.ActivityNotFoundException
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -14,11 +22,9 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.view.animation.AnimationUtils
 import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.core.content.edit
-import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.lifecycleScope
 import androidx.preference.PreferenceManager
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -44,7 +50,6 @@ import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
 import rikka.core.util.IOUtils
-import java.net.UnknownHostException
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -57,22 +62,33 @@ class HomeFragment : BaseFragment() {
     private var _binding: FragmentHomeBinding? = null
     private val binding get() = _binding!!
 
+    /** Version reported by each hooked app that answered since this screen was opened. */
+    private val connectedVersions = HashMap<String, String?>()
+
+    private val statusReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            val packageName = when (intent.getStringExtra("PKG")) {
+                FeatureLoader.PACKAGE_WPP -> FeatureLoader.PACKAGE_WPP
+                else -> FeatureLoader.PACKAGE_BUSINESS
+            }
+            connectedVersions[packageName] = intent.getStringExtra("VERSION")
+            if (_binding != null) renderStatus()
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        ContextCompat.registerReceiver(
+            requireContext(),
+            statusReceiver,
+            IntentFilter("${BuildConfig.APPLICATION_ID}.RECEIVER_WPP"),
+            ContextCompat.RECEIVER_EXPORTED
+        )
+    }
 
-        val intentFilter = IntentFilter("${BuildConfig.APPLICATION_ID}.RECEIVER_WPP")
-        ContextCompat.registerReceiver(requireContext(), object : BroadcastReceiver() {
-            override fun onReceive(context: Context, intent: Intent) {
-                try {
-                    if (FeatureLoader.PACKAGE_WPP == intent.getStringExtra("PKG")) {
-                        receiverBroadcastWpp(context, intent)
-                    } else {
-                        receiverBroadcastBusiness(context, intent)
-                    }
-                } catch (_: Exception) {
-                }
-            }
-        }, intentFilter, ContextCompat.RECEIVER_EXPORTED)
+    override fun onDestroy() {
+        requireContext().unregisterReceiver(statusReceiver)
+        super.onDestroy()
     }
 
     override fun onCreateView(
@@ -82,140 +98,197 @@ class HomeFragment : BaseFragment() {
     ): View {
         _binding = FragmentHomeBinding.inflate(inflater, container, false)
 
-        checkStateWpp(requireActivity())
+        renderStatus()
         // libxposed binds the framework service asynchronously, refresh once it connects.
         YukiHook.Status.observeFrameworkService(viewLifecycleOwner.lifecycle) {
-            if (_binding != null) updateModuleStatus()
+            if (_binding != null) renderStatus()
         }
 
-        binding.rebootBtn.setOnClickListener { view ->
-            animateClick(view)
-            App.instance.restartApp(FeatureLoader.PACKAGE_WPP)
-            disableWpp()
+        binding.searchCard.setOnClickListener {
+            startActivity(Intent(requireContext(), SearchActivity::class.java))
         }
+        binding.exportBtn.setOnClickListener { saveConfigs(requireContext()) }
+        binding.importBtn.setOnClickListener { importConfigs(requireContext()) }
+        binding.resetBtn.setOnClickListener { confirmReset(requireContext()) }
+        binding.diagBtn.setOnClickListener { showDiagnosticsDialog() }
 
-        binding.scrollDiagBtn.setOnClickListener { view ->
-            animateClick(view)
-            binding.nestedScrollView.post {
-                _binding?.let { b ->
-                    b.nestedScrollView.smoothScrollTo(0, b.diagCard.top)
-                }
-            }
-        }
-
-        binding.rebootBtn2.setOnClickListener { view ->
-            animateClick(view)
-            App.instance.restartApp(FeatureLoader.PACKAGE_BUSINESS)
-            disableBusiness()
-        }
-
-        binding.exportBtn.setOnClickListener { view ->
-            animateClick(view)
-            saveConfigs(requireContext())
-        }
-
-        binding.importBtn.setOnClickListener { view ->
-            animateClick(view)
-            importConfigs(requireContext())
-        }
-
-        binding.resetBtn.setOnClickListener { view ->
-            animateClick(view)
-            resetConfigs(requireContext())
-        }
-
-        binding.updateCard.setOnClickListener { view ->
-            animateClick(view)
-            Utils.openLink(requireActivity(), "https://t.me/waenhancher")
-        }
-
-        binding.diagBtn.setOnClickListener { view ->
-            animateClick(view)
-            showDiagnosticsDialog()
-        }
-
+        createQuickSettings(inflater)
+        showDeviceInfo()
         checkForUpdates()
-        startCardAnimations()
 
         return binding.root
     }
 
-    private fun startCardAnimations() {
-        val context = context ?: return
-        val slideUp = AnimationUtils.loadAnimation(context, R.anim.slide_up)
-        val fadeIn = AnimationUtils.loadAnimation(context, R.anim.fade_in)
-
-        binding.status.startAnimation(slideUp)
-
-        binding.status2.postDelayed({
-            if (!isAdded || _binding == null) return@postDelayed
-            val anim = AnimationUtils.loadAnimation(requireContext(), R.anim.slide_up)
-            binding.status2.startAnimation(anim)
-        }, 100)
-
-        binding.status3.postDelayed({
-            if (!isAdded || _binding == null) return@postDelayed
-            val anim = AnimationUtils.loadAnimation(requireContext(), R.anim.slide_up)
-            binding.status3.startAnimation(anim)
-        }, 200)
-
-        binding.infoCard.postDelayed({
-            if (!isAdded || _binding == null) return@postDelayed
-            binding.infoCard.startAnimation(fadeIn)
-        }, 300)
-
-        binding.updateCard.postDelayed({
-            if (!isAdded || _binding == null) return@postDelayed
-            val anim = AnimationUtils.loadAnimation(requireContext(), R.anim.slide_up)
-            binding.updateCard.startAnimation(anim)
-        }, 400)
-    }
-
-    private fun animateClick(view: View) {
-        val scaleIn = AnimationUtils.loadAnimation(context, R.anim.scale_in)
-        view.startAnimation(scaleIn)
-    }
-
     override fun onResume() {
         super.onResume()
-        setDisplayHomeAsUpEnabled(false)
-        updatePackageStatuses(requireContext())
+        refreshQuickSettings()
+        renderStatus()
+        requireContext().sendBroadcast(Intent("${BuildConfig.APPLICATION_ID}.CHECK_WPP"))
     }
 
-    private fun receiverBroadcastBusiness(context: Context, intent: Intent) {
-        if (App.isOriginalPackage) binding.status3.visibility = View.VISIBLE
-        binding.statusTitle3.setText(R.string.business_in_background)
-        val version = intent.getStringExtra("VERSION")
-        val supportedList =
-            context.resources.getStringArray(R.array.supported_versions_business).toList()
-        if (isSupportedVersion(version, supportedList)) {
-            binding.statusSummary3.text = getString(R.string.version_s, version)
-            binding.status3.getChildAt(0).setBackgroundResource(R.drawable.gradient_success)
-        } else {
-            binding.statusSummary3.text = getString(R.string.version_s_not_listed, version)
-            binding.status3.getChildAt(0).setBackgroundResource(R.drawable.gradient_warning)
+    /** Called by the search screen for the actions that live on this tab. */
+    fun scrollToAction(key: String) {
+        val target = when (key) {
+            "export_config", "import_config", "reset_config" -> _binding?.backupCard
+            else -> _binding?.statusCard
+        } ?: return
+        binding.nestedScrollView.post {
+            _binding?.nestedScrollView?.smoothScrollTo(0, target.top)
         }
-        binding.rebootBtn2.visibility = View.VISIBLE
-        binding.statusSummary3.visibility = View.VISIBLE
-        binding.statusIcon3.setImageResource(R.drawable.ic_round_check_circle_24)
     }
 
-    private fun receiverBroadcastWpp(context: Context, intent: Intent) {
-        binding.statusTitle2.setText(R.string.whatsapp_in_background)
-        val version = intent.getStringExtra("VERSION")
-        val supportedList =
-            context.resources.getStringArray(R.array.supported_versions_wpp).toList()
+    // region Status
 
-        if (isSupportedVersion(version, supportedList)) {
-            binding.statusSummary1.text = getString(R.string.version_s, version)
-            binding.status2.getChildAt(0).setBackgroundResource(R.drawable.gradient_success)
-        } else {
-            binding.statusSummary1.text = getString(R.string.version_s_not_listed, version)
-            binding.status2.getChildAt(0).setBackgroundResource(R.drawable.gradient_warning)
+    private enum class Health(@param:DrawableRes val icon: Int, @param:ColorRes val color: Int) {
+        OK(R.drawable.ic_round_check_circle_24, R.color.log_success),
+        WARNING(R.drawable.ic_round_warning_24, R.color.log_warning),
+        ERROR(R.drawable.ic_round_error_outline_24, R.color.log_error)
+    }
+
+    private fun ItemHomeStatusBinding.show(health: Health, titleText: String, summaryText: String) {
+        icon.setImageResource(health.icon)
+        icon.imageTintList =
+            ColorStateList.valueOf(ContextCompat.getColor(root.context, health.color))
+        title.text = titleText
+        summary.text = summaryText
+    }
+
+    private fun renderStatus() {
+        val active = YukiHook.Status.isModuleActive
+        binding.rowModule.show(
+            if (active) Health.OK else Health.ERROR,
+            getString(if (active) R.string.module_enabled else R.string.module_disabled),
+            if (active) getString(R.string.version_s, BuildConfig.VERSION_NAME)
+            else getString(R.string.module_disabled_help)
+        )
+        renderApp(
+            binding.rowWpp,
+            FeatureLoader.PACKAGE_WPP,
+            R.string.whatsapp_app_label,
+            R.array.supported_versions_wpp,
+            showWhenMissing = App.isOriginalPackage
+        )
+        renderApp(
+            binding.rowBusiness,
+            FeatureLoader.PACKAGE_BUSINESS,
+            R.string.whatsapp_business_package,
+            R.array.supported_versions_business,
+            showWhenMissing = !App.isOriginalPackage
+        )
+        // The Business build of the module only works with WhatsApp Business.
+        if (!App.isOriginalPackage) binding.rowWpp.root.visibility = View.GONE
+    }
+
+    private fun renderApp(
+        row: ItemHomeStatusBinding,
+        packageName: String,
+        labelRes: Int,
+        supportedRes: Int,
+        showWhenMissing: Boolean
+    ) {
+        val connected = packageName in connectedVersions
+        val packageInfo = runCatching {
+            requireContext().packageManager.getPackageInfo(packageName, 0)
+        }.getOrNull()
+        val installed = connected || packageInfo != null
+        row.root.visibility = if (installed || showWhenMissing) View.VISIBLE else View.GONE
+
+        val label = getString(labelRes)
+        if (!installed) {
+            row.show(Health.ERROR, label, getString(R.string.app_not_installed))
+            row.action.visibility = View.GONE
+            return
         }
-        binding.rebootBtn.visibility = View.VISIBLE
-        binding.statusSummary1.visibility = View.VISIBLE
-        binding.statusIcon2.setImageResource(R.drawable.ic_round_check_circle_24)
+
+        val version = connectedVersions[packageName] ?: packageInfo?.versionName
+        val supported = isSupportedVersion(version, resources.getStringArray(supportedRes).toList())
+        val versionText = when {
+            version.isNullOrBlank() -> getString(R.string.app_installed_version_unknown)
+            supported -> getString(R.string.app_version_s_supported, version)
+            else -> getString(R.string.app_version_s_unsupported, version)
+        }
+        row.show(
+            if (connected && supported) Health.OK else Health.WARNING,
+            label,
+            if (connected) versionText
+            else "$versionText\n${getString(R.string.app_state_inactive)}"
+        )
+
+        row.action.visibility = View.VISIBLE
+        if (connected) {
+            row.action.setText(R.string.restart)
+            row.action.setOnClickListener {
+                App.instance.restartApp(packageName)
+                connectedVersions.remove(packageName)
+                renderStatus()
+            }
+        } else {
+            row.action.setText(R.string.open)
+            row.action.setOnClickListener {
+                requireContext().packageManager.getLaunchIntentForPackage(packageName)
+                    ?.let(::startActivity)
+            }
+        }
+    }
+
+    private fun isSupportedVersion(version: String?, supportedVersions: List<String>): Boolean =
+        version != null && supportedVersions.any { version.startsWith(it.replace(".xx", "")) }
+
+    private fun showDeviceInfo() {
+        binding.deviceInfo.text = getString(
+            R.string.device_info_value,
+            Build.MANUFACTURER,
+            Build.MODEL,
+            Build.VERSION.RELEASE,
+            Build.VERSION.SDK_INT
+        )
+        binding.supportedWpp.visibility = if (App.isOriginalPackage) View.VISIBLE else View.GONE
+        binding.supportedWpp.text = getString(
+            R.string.supported_versions_s,
+            getString(R.string.whatsapp_app_label),
+            resources.getStringArray(R.array.supported_versions_wpp).joinToString()
+        )
+        binding.supportedBusiness.text = getString(
+            R.string.supported_versions_s,
+            getString(R.string.whatsapp_business_package),
+            resources.getStringArray(R.array.supported_versions_business).joinToString()
+        )
+    }
+
+    // endregion
+
+    // region Quick settings
+
+    private fun createQuickSettings(inflater: LayoutInflater) {
+        val prefs = PreferenceManager.getDefaultSharedPreferences(requireContext())
+        QUICK_SETTINGS.forEach { (key, title) ->
+            val chip = inflater.inflate(R.layout.item_quick_chip, binding.quickChips, false) as Chip
+            chip.tag = key
+            chip.setText(title)
+            // The state comes from the preferences, not from the saved view state.
+            chip.isSaveEnabled = false
+            chip.isChecked = prefs.getBoolean(key, false)
+            chip.setOnClickListener { prefs.edit { putBoolean(key, chip.isChecked) } }
+            binding.quickChips.addView(chip)
+        }
+    }
+
+    private fun refreshQuickSettings() {
+        val prefs = PreferenceManager.getDefaultSharedPreferences(requireContext())
+        binding.quickChips.children.filterIsInstance<Chip>().forEach { chip ->
+            chip.isChecked = prefs.getBoolean(chip.tag as String, false)
+        }
+    }
+
+    // endregion
+
+    private fun confirmReset(context: Context) {
+        MaterialAlertDialogBuilder(context)
+            .setTitle(R.string.reset_confirm_title)
+            .setMessage(R.string.reset_confirm_message)
+            .setPositiveButton(R.string.reset_settings) { _, _ -> resetConfigs(context) }
+            .setNegativeButton(R.string.cancel, null)
+            .show()
     }
 
     private fun resetConfigs(context: Context) {
@@ -226,6 +299,8 @@ class HomeFragment : BaseFragment() {
         App.instance.restartApp(FeatureLoader.PACKAGE_WPP)
         App.instance.restartApp(FeatureLoader.PACKAGE_BUSINESS)
         Utils.showToast(context.getString(R.string.configs_reset), Toast.LENGTH_SHORT)
+        // Settings screens keep the old values until they are created again.
+        activity?.recreate()
     }
 
     @Throws(JSONException::class)
@@ -330,6 +405,8 @@ class HomeFragment : BaseFragment() {
                         val jsonObject = JSONObject(data)
 
                         val entries = parseConfigEntries(jsonObject)
+                        // Importing replaces everything, so an unrelated file would wipe it all.
+                        require(entries.isNotEmpty()) { context.getString(R.string.import_empty) }
                         prefs.edit(commit = true) {
                             prefs.all.keys.forEach { key -> remove(key) }
                             entries.forEach { (key, value) ->
@@ -352,6 +429,7 @@ class HomeFragment : BaseFragment() {
                         ).show()
                         App.instance.restartApp(FeatureLoader.PACKAGE_WPP)
                         App.instance.restartApp(FeatureLoader.PACKAGE_BUSINESS)
+                        activity?.recreate()
                     }
                 } catch (e: Exception) {
                     Log.e("importConfigs", e.message ?: "", e)
@@ -368,219 +446,65 @@ class HomeFragment : BaseFragment() {
         }
     }
 
-    private fun updateModuleStatus() {
-        if (YukiHook.Status.isModuleActive) {
-            binding.statusIcon.setImageResource(R.drawable.ic_round_check_circle_24)
-            binding.statusTitle.setText(R.string.module_enabled)
-            binding.statusSummary.text =
-                String.format(getString(R.string.version_s), BuildConfig.VERSION_NAME)
-            binding.statusSummary.visibility = View.VISIBLE
-            binding.status.getChildAt(0).setBackgroundResource(R.drawable.gradient_success)
-        } else {
-            binding.statusIcon.setImageResource(R.drawable.ic_round_error_outline_24)
-            binding.statusTitle.setText(R.string.module_disabled)
-            binding.status.getChildAt(0).setBackgroundResource(R.drawable.gradient_error)
-            binding.statusSummary.visibility = View.GONE
-        }
-    }
-
-    private fun checkStateWpp(activity: FragmentActivity) {
-        updateModuleStatus()
-        if (isInstalled(FeatureLoader.PACKAGE_WPP) && App.isOriginalPackage) {
-            disableWpp()
-        } else {
-            binding.status2.visibility = View.GONE
-        }
-        if (App.isOriginalPackage) {
-            binding.status3.visibility = View.GONE
-        }
-        checkWpp(activity)
-        binding.deviceName.text = Build.MANUFACTURER
-        binding.sdk.text = Build.VERSION.SDK_INT.toString()
-        binding.modelName.text = Build.DEVICE
-        if (App.isOriginalPackage) {
-            binding.listWpp.text =
-                activity.resources.getStringArray(R.array.supported_versions_wpp).contentToString()
-        } else {
-            binding.listWppTitle.visibility = View.GONE
-            binding.listWpp.visibility = View.GONE
-        }
-        binding.listBusiness.text =
-            activity.resources.getStringArray(R.array.supported_versions_business).contentToString()
-        updatePackageStatuses(activity)
-    }
-
-    private fun updatePackageStatuses(context: Context) {
-        updatePackageStatus(
-            context,
-            binding.whatsappPackageSummary,
-            binding.whatsappPackageIcon,
-            FeatureLoader.PACKAGE_WPP,
-            context.resources.getStringArray(R.array.supported_versions_wpp).toList()
-        )
-        updatePackageStatus(
-            context,
-            binding.businessPackageSummary,
-            binding.businessPackageIcon,
-            FeatureLoader.PACKAGE_BUSINESS,
-            context.resources.getStringArray(R.array.supported_versions_business).toList()
-        )
-    }
-
-    private fun updatePackageStatus(
-        context: Context,
-        summary: android.widget.TextView,
-        icon: android.widget.ImageView,
-        packageName: String,
-        supportedVersions: List<String>
-    ) {
-        val packageInfo = try {
-            context.packageManager.getPackageInfo(packageName, 0)
-        } catch (_: Exception) {
-            null
-        }
-
-        if (packageInfo == null) {
-            summary.setText(R.string.app_not_installed)
-            icon.setImageResource(R.drawable.ic_round_error_outline_24)
-            return
-        }
-
-        val version = packageInfo.versionName
-        if (version.isNullOrBlank()) {
-            summary.setText(R.string.app_installed_version_unknown)
-            icon.setImageResource(R.drawable.ic_round_warning_24)
-            return
-        }
-
-        val supported = isSupportedVersion(version, supportedVersions)
-        summary.text = getString(
-            if (supported) R.string.app_version_s_supported else R.string.app_version_s_unsupported,
-            version
-        )
-        icon.setImageResource(
-            if (supported) R.drawable.ic_round_check_circle_24 else R.drawable.ic_round_warning_24
-        )
-    }
-
-    @Suppress("SameParameterValue")
-    private fun isInstalled(packageWpp: String): Boolean {
-        return try {
-            App.instance.packageManager.getPackageInfo(packageWpp, 0)
-            true
-        } catch (_: Exception) {
-            false
-        }
-    }
-
-    private fun isSupportedVersion(version: String?, supportedVersions: List<String>): Boolean {
-        return version != null && supportedVersions.any {
-            version.startsWith(
-                it.replace(
-                    ".xx",
-                    ""
-                )
-            )
-        }
-    }
-
-    private fun disableBusiness() {
-        binding.statusIcon3.setImageResource(R.drawable.ic_round_error_outline_24)
-        binding.statusTitle3.setText(R.string.business_is_not_running_or_has_not_been_activated_in_lsposed)
-        binding.status3.getChildAt(0).setBackgroundResource(R.drawable.gradient_error)
-        binding.statusSummary3.visibility = View.GONE
-        binding.rebootBtn2.visibility = View.GONE
-    }
-
-    private fun disableWpp() {
-        binding.statusIcon2.setImageResource(R.drawable.ic_round_error_outline_24)
-        binding.statusTitle2.setText(R.string.whatsapp_is_not_running_or_has_not_been_activated_in_lsposed)
-        binding.status2.getChildAt(0).setBackgroundResource(R.drawable.gradient_error)
-        binding.statusSummary1.visibility = View.GONE
-        binding.rebootBtn.visibility = View.GONE
-    }
-
-    private fun checkWpp(activity: FragmentActivity) {
-        val checkWpp = Intent("${BuildConfig.APPLICATION_ID}.CHECK_WPP")
-        activity.sendBroadcast(checkWpp)
+    private sealed interface UpdateState {
+        data object Checking : UpdateState
+        data object UpToDate : UpdateState
+        data object Failed : UpdateState
+        data class Available(val version: String) : UpdateState
     }
 
     private fun checkForUpdates() {
-        if (context == null) return
-        binding.updateSummary.text = getString(R.string.current_version_s, BuildConfig.VERSION_NAME)
-
-        lifecycleScope.launch(Dispatchers.IO) {
-            try {
-                val client = OkHttpClient.Builder()
-                    .connectTimeout(10, TimeUnit.SECONDS)
-                    .readTimeout(10, TimeUnit.SECONDS)
-                    .build()
-
-                val request = Request.Builder()
-                    .url("https://api.github.com/repos/Waenhancer-Dev/WaEnhancer/releases/latest")
-                    .build()
-
-                client.newCall(request).execute().use { response ->
-                    if (!response.isSuccessful) {
-                        updateCardState(success = false, isUpToDate = false, newVersion = null)
-                        return@use
-                    }
-
-                    val body = response.body
-                    val content = body.string()
-                    val release = JSONObject(content)
-                    val tagName = release.optString("tag_name", "")
-
-                    if (tagName.isBlank()) {
-                        updateCardState(success = true, isUpToDate = true, newVersion = null)
-                        return@use
-                    }
-
-                    val parts = tagName.split("-")
-                    val hash = if (parts.size > 1) parts[1].trim() else ""
-                    val isNewVersion = hash.isNotEmpty() && !BuildConfig.VERSION_NAME.lowercase()
-                        .contains(hash.lowercase().trim())
-
-                    updateCardState(
-                        success = true,
-                        isUpToDate = !isNewVersion,
-                        newVersion = tagName
-                    )
-                }
-            } catch (_: UnknownHostException) {
-                updateCardState(success = false, isUpToDate = false, newVersion = null)
-            } catch (_: Exception) {
-                updateCardState(success = false, isUpToDate = false, newVersion = null)
+        showUpdateState(UpdateState.Checking)
+        viewLifecycleOwner.lifecycleScope.launch {
+            val state = withContext(Dispatchers.IO) {
+                runCatching(::fetchUpdateState).getOrDefault(UpdateState.Failed)
             }
+            showUpdateState(state)
         }
     }
 
-    private suspend fun updateCardState(
-        success: Boolean,
-        isUpToDate: Boolean,
-        newVersion: String?
-    ) {
-        withContext(Dispatchers.Main) {
-            if (_binding == null || !isAdded) return@withContext
+    private fun fetchUpdateState(): UpdateState {
+        val client = OkHttpClient.Builder()
+            .connectTimeout(10, TimeUnit.SECONDS)
+            .readTimeout(10, TimeUnit.SECONDS)
+            .build()
+        val request = Request.Builder().url(UpdateChecker.LATEST_RELEASE_API).build()
 
-            if (!success) {
-                binding.updateIcon.setImageResource(R.drawable.ic_round_error_outline_24)
-                binding.updateTitle.setText(R.string.update_check_failed)
-                binding.updateSummary.setText(R.string.update_check_failed_summary)
-                binding.updateCard.getChildAt(0).setBackgroundResource(R.drawable.gradient_warning)
-            } else if (isUpToDate) {
-                binding.updateIcon.setImageResource(R.drawable.ic_round_check_circle_24)
-                binding.updateTitle.setText(R.string.up_to_date)
-                binding.updateSummary.text =
-                    getString(R.string.current_version_s, BuildConfig.VERSION_NAME)
-                binding.updateCard.getChildAt(0).setBackgroundResource(R.drawable.gradient_success)
-            } else {
-                binding.updateIcon.setImageResource(R.drawable.ic_round_update_24)
-                binding.updateTitle.setText(R.string.update_available)
-                binding.updateSummary.text =
-                    getString(R.string.update_available_summary, newVersion)
-                binding.updateCard.getChildAt(0).setBackgroundResource(R.drawable.gradient_update)
-            }
+        return client.newCall(request).execute().use { response ->
+            // GitHub answers 404 while the repository has no release yet.
+            if (response.code == 404) return@use UpdateState.UpToDate
+            if (!response.isSuccessful) return@use UpdateState.Failed
+
+            val tag = JSONObject(response.body.string()).optString("tag_name")
+            if (UpdateChecker.isNewer(tag)) UpdateState.Available(tag) else UpdateState.UpToDate
+        }
+    }
+
+    private fun showUpdateState(state: UpdateState) {
+        val current = getString(R.string.current_version_s, BuildConfig.VERSION_NAME)
+        val row = binding.rowUpdate
+        when (state) {
+            UpdateState.Checking ->
+                row.show(Health.OK, getString(R.string.checking_for_updates), current)
+
+            UpdateState.UpToDate -> row.show(Health.OK, getString(R.string.up_to_date), current)
+
+            UpdateState.Failed -> row.show(
+                Health.WARNING,
+                getString(R.string.update_check_failed),
+                getString(R.string.update_check_failed_summary)
+            )
+
+            is UpdateState.Available -> row.show(
+                Health.WARNING,
+                getString(R.string.update_available),
+                getString(R.string.update_available_summary, state.version)
+            )
+        }
+        row.action.visibility = if (state is UpdateState.Available) View.VISIBLE else View.GONE
+        row.action.setText(R.string.open)
+        row.action.setOnClickListener {
+            Utils.openLink(requireActivity(), UpdateChecker.RELEASES_URL)
         }
     }
 
@@ -719,5 +643,17 @@ class HomeFragment : BaseFragment() {
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
+    }
+
+    private companion object {
+        val QUICK_SETTINGS = listOf(
+            "hideread" to R.string.hideread,
+            "hideread_group" to R.string.hideread_group,
+            "ghostmode_t" to R.string.ghostmode,
+            "ghostmode_r" to R.string.ghostmode_r,
+            "hidestatusview" to R.string.hidestatusview,
+            "viewonce" to R.string.viewonce,
+            "always_online" to R.string.always_online
+        )
     }
 }

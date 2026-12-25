@@ -21,6 +21,7 @@ env:
 
 jobs:
   lsposed:
+    if: github.repository == 'Waenhancer-Dev/WaEnhancer'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -50,8 +51,8 @@ jobs:
           GH_TOKEN: ${{ secrets.LSPOSED_TOKEN }}
         run: |
           git clone "https://x-access-token:${GH_TOKEN}@github.com/${LSPOSED_REPO}.git" lsposed
-          cp docs/README.md lsposed/README.md
-          sed -i 's#\[Português(Brasil)\](README.pt-BR.md)#[Português(Brasil)](https://github.com/${{ github.repository }}/blob/master/docs/README.pt-BR.md)#' lsposed/README.md
+          cp README.md lsposed/README.md
+          sed -i 's#\[Português(Brasil)\](docs/README.pt-BR.md)#[Português(Brasil)](https://github.com/${{ github.repository }}/blob/master/docs/README.pt-BR.md)#' lsposed/README.md
           cd lsposed
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

@@ -1,5 +1,16 @@
 package com.wmods.wppenhacer.ui.fragments.base
 
+import com.google.android.material.color.MaterialColors
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.preference.TwoStatePreference
+import androidx.preference.ListPreference
+import androidx.core.view.updatePadding
+import androidx.core.animation.doOnEnd
+import android.text.style.ForegroundColorSpan
+import android.text.Spanned
+import android.text.SpannableStringBuilder
+import android.graphics.drawable.ColorDrawable
+import android.animation.ValueAnimator
 import android.Manifest
 import android.annotation.SuppressLint
 import android.content.ComponentName
@@ -9,12 +20,9 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import android.os.Environment
-import android.util.TypedValue
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.activity.OnBackPressedCallback
-import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.preference.Preference
 import androidx.preference.PreferenceCategory
@@ -22,7 +30,6 @@ import androidx.preference.PreferenceFragmentCompat
 import androidx.preference.PreferenceGroup
 import androidx.preference.PreferenceManager
 import androidx.preference.SeekBarPreference
-import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.jaredrummler.android.colorpicker.ColorPreferenceCompat
 import com.wmods.wppenhacer.App
@@ -32,7 +39,6 @@ import com.wmods.wppenhacer.activities.MainActivity
 import com.wmods.wppenhacer.preference.FloatSeekBarPreference
 import com.wmods.wppenhacer.xposed.utils.Utils
 import rikka.material.preference.MaterialSwitchPreference
-import java.util.Locale
 import java.util.Objects
 
 abstract class BasePreferenceFragment : PreferenceFragmentCompat(),
@@ -46,18 +52,6 @@ abstract class BasePreferenceFragment : PreferenceFragmentCompat(),
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         mPrefs = PreferenceManager.getDefaultSharedPreferences(requireContext())
         prefs.registerOnSharedPreferenceChangeListener(this)
-        requireActivity().onBackPressedDispatcher.addCallback(
-            this,
-            object : OnBackPressedCallback(true) {
-                override fun handleOnBackPressed() {
-                    if (parentFragmentManager.backStackEntryCount > 0) {
-                        parentFragmentManager.popBackStack()
-                    } else {
-                        requireActivity().finish()
-                    }
-                }
-            }
-        )
     }
 
     override fun onCreateView(
@@ -65,31 +59,37 @@ abstract class BasePreferenceFragment : PreferenceFragmentCompat(),
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        applyReferencePreferenceStyle(preferenceScreen, R.drawable.ic_general)
+        applyRowStyle(preferenceScreen)
         updatePreferenceStates(null)
         monitorPreference()
-        return super.onCreateView(inflater, container, savedInstanceState)!!
+        return super.onCreateView(inflater, container, savedInstanceState)
     }
 
-    private fun applyReferencePreferenceStyle(group: PreferenceGroup?, inheritedIcon: Int) {
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        setDivider(null)
+        listView.addItemDecoration(GroupedRowDecoration(requireContext()) {
+            visiblePreferences(preferenceScreen)
+        })
+        listView.clipToPadding = false
+        listView.updatePadding(
+            top = resources.getDimensionPixelSize(R.dimen.spacing_small),
+            bottom = resources.getDimensionPixelSize(R.dimen.spacing_large)
+        )
+    }
+
+    private fun applyRowStyle(group: PreferenceGroup?) {
         if (group == null) return
 
         for (index in 0 until group.preferenceCount) {
             val preference = group.getPreference(index)
+            preference.isIconSpaceReserved = false
             if (preference is PreferenceCategory) {
-                val categoryIcon = getSectionIcon(preference.title, inheritedIcon)
-                if (preference.icon == null) preference.setIcon(categoryIcon)
-                preference.isIconSpaceReserved = true
                 preference.layoutResource = R.layout.preference_card_category
                 preference.isSelectable = false
-                applyReferencePreferenceStyle(preference, categoryIcon)
+                applyRowStyle(preference)
                 continue
             }
-
-            if (preference.icon == null) {
-                preference.setIcon(getPreferenceIcon(preference, inheritedIcon))
-            }
-            preference.isIconSpaceReserved = true
 
             when (preference) {
                 is MaterialSwitchPreference -> {
@@ -108,67 +108,37 @@ abstract class BasePreferenceFragment : PreferenceFragmentCompat(),
 
                 else -> preference.layoutResource = R.layout.preference_feature_list
             }
+            if (preference is ListPreference) showCurrentValue(preference)
         }
     }
 
-    private fun getSectionIcon(title: CharSequence?, fallback: Int): Int {
-        val value = normalize(title)
-        return when {
-            value.contains("privacy") || value.contains("privacidade") -> R.drawable.ic_privacy
-            value.contains("media") || value.contains("midia") || value.contains("video") ||
-                    value.contains("image") || value.contains("download") || value.contains("audio") -> R.drawable.ic_media
-
-            value.contains("call") || value.contains("chamada") || value.contains("gravacao") -> R.drawable.ic_recording
-            value.contains("status") || value.contains("home") || value.contains("inicio") -> R.drawable.ic_home_black_24dp
-            value.contains("custom") || value.contains("personal") || value.contains("personalizacao") ->
-                R.drawable.ic_dashboard_black_24dp
-
-            value.contains("conversation") || value.contains("conversa") || value.contains("general") ||
-                    value.contains("geral") -> R.drawable.ic_general
-
-            else -> fallback
+    /** Shows the selected option under the description, so the row does not need to be opened. */
+    private fun showCurrentValue(preference: ListPreference) {
+        if (preference.summaryProvider != null) return
+        val description = preference.summary?.toString().orEmpty()
+        val color = MaterialColors.getColor(requireContext(), R.attr.colorPrimary, 0)
+        preference.summaryProvider = Preference.SummaryProvider<ListPreference> { list ->
+            val entry = list.entry?.toString().orEmpty()
+            SpannableStringBuilder(description).apply {
+                if (entry.isEmpty() || entry == description) return@apply
+                if (isNotEmpty()) append('\n')
+                val start = length
+                append(entry)
+                setSpan(ForegroundColorSpan(color), start, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+            }
         }
-    }
-
-    private fun getPreferenceIcon(preference: Preference, fallback: Int): Int {
-        val value = "${normalize(preference.key)} ${normalize(preference.title)}"
-        return when {
-            value.contains("privacy") || value.contains("privacidade") || value.contains("archive") ||
-                    value.contains("ghost") || value.contains("freeze") || value.contains("read") -> R.drawable.ic_privacy
-
-            value.contains("record") || value.contains("grav") -> R.drawable.ic_recording
-            value.contains("media") || value.contains("video") || value.contains("image") ||
-                    value.contains("audio") || value.contains("download") || value.contains("transcription") -> R.drawable.ic_media
-
-            value.contains("color") || value.contains("theme") || value.contains("wallpaper") ||
-                    value.contains("bubble") || value.contains("css") || value.contains("animation") ->
-                R.drawable.ic_dashboard_black_24dp
-
-            value.contains("status") || value.contains("home") || value.contains("inicio") -> R.drawable.ic_home_black_24dp
-            else -> fallback
-        }
-    }
-
-    private fun normalize(value: CharSequence?): String = value?.toString()
-        ?.lowercase(Locale.ROOT)
-        ?.replace('í', 'i')
-        ?.replace('ç', 'c')
-        ?.replace('ã', 'a')
-        ?.replace('á', 'a')
-        ?.replace('é', 'e')
-        ?.replace('ê', 'e')
-        ?.replace('ó', 'o')
-        ?.replace('ú', 'u')
-        .orEmpty()
-
-    override fun onResume() {
-        super.onResume()
-        setDisplayHomeAsUpEnabled(true)
     }
 
     override fun onSharedPreferenceChanged(sharedPreferences: SharedPreferences, key: String?) {
         App.instance.sendBroadcast(Intent("${BuildConfig.APPLICATION_ID}.MANUAL_RESTART"))
-        if (isAdded) updatePreferenceStates(key)
+        if (!isAdded) return
+        // The same switch can be changed from the quick settings on the home tab.
+        val switch = key?.let { findPreference<Preference>(it) } as? TwoStatePreference
+        if (switch != null && sharedPreferences.contains(key)) {
+            val checked = sharedPreferences.getBoolean(key, switch.isChecked)
+            if (switch.isChecked != checked) switch.isChecked = checked
+        }
+        updatePreferenceStates(key)
     }
 
     override fun onDestroy() {
@@ -332,125 +302,42 @@ abstract class BasePreferenceFragment : PreferenceFragmentCompat(),
         }
     }
 
-    fun setDisplayHomeAsUpEnabled(enabled: Boolean) {
-        val actionBar = (activity as? AppCompatActivity)?.supportActionBar ?: return
-        actionBar.setDisplayHomeAsUpEnabled(enabled)
-    }
-
     /** Scroll to a preference by its key and briefly highlight it. */
     override fun scrollToPreference(preferenceKey: String) {
-        view?.postDelayed({
-            val preference = findPreference<Preference>(preferenceKey) ?: return@postDelayed
-            super.scrollToPreference(preference)
-            highlightPreference(preference)
-        }, 100)
-    }
-
-    private fun highlightPreference(preference: Preference?) {
-        view?.postDelayed({
-            val recyclerView = listView ?: return@postDelayed
-            val targetKey = preference?.key ?: return@postDelayed
-            var found = false
-
-            for (index in 0 until recyclerView.childCount) {
-                val child = recyclerView.getChildAt(index)
-                val holder = recyclerView.getChildViewHolder(child)
-                if (holder is androidx.preference.PreferenceViewHolder) {
-                    val position = holder.bindingAdapterPosition
-                    if (position != RecyclerView.NO_POSITION) {
-                        try {
-                            val item = findPreferenceAtPosition(preferenceScreen, position)
-                            if (item?.key == targetKey) {
-                                animateHighlight(holder.itemView)
-                                found = true
-                                break
-                            }
-                        } catch (_: Exception) {
-                        }
-                    }
+        view?.post {
+            if (view == null) return@post
+            val position = visiblePreferences(preferenceScreen).indexOfFirst { it.key == preferenceKey }
+            if (position < 0) return@post
+            (listView.layoutManager as? LinearLayoutManager)
+                ?.scrollToPositionWithOffset(position, listView.height / 3)
+            listView.postDelayed({
+                if (view != null) {
+                    listView.findViewHolderForAdapterPosition(position)?.itemView?.let(::highlight)
                 }
-            }
-
-            if (!found) view?.postDelayed({ tryHighlightAgain(targetKey) }, 500)
-        }, 500)
-    }
-
-    private fun tryHighlightAgain(targetKey: String) {
-        val recyclerView = listView ?: return
-        for (index in 0 until recyclerView.childCount) {
-            val child = recyclerView.getChildAt(index)
-            if (child is ViewGroup) {
-                val holder = recyclerView.getChildViewHolder(child)
-                if (holder is androidx.preference.PreferenceViewHolder) {
-                    val position = holder.bindingAdapterPosition
-                    if (position != RecyclerView.NO_POSITION) {
-                        val preference = findPreferenceAtPosition(preferenceScreen, position)
-                        if (preference?.key == targetKey) {
-                            animateHighlight(child)
-                            break
-                        }
-                    }
-                }
-            }
+            }, 250)
         }
     }
 
-    private fun findPreferenceAtPosition(
-        group: PreferenceGroup?,
-        targetPosition: Int
-    ): Preference? {
-        if (group == null) return null
-
-        var currentPosition = 0
-        for (index in 0 until group.preferenceCount) {
-            val preference = group.getPreference(index) ?: continue
-            if (currentPosition == targetPosition) return preference
-            currentPosition++
-
-            if (preference is PreferenceGroup) {
-                val childCount = countPreferences(preference)
-                if (targetPosition < currentPosition + childCount) {
-                    return findPreferenceAtPosition(preference, targetPosition - currentPosition)
-                }
-                currentPosition += childCount
-            }
-        }
-        return null
-    }
-
-    private fun countPreferences(group: PreferenceGroup): Int {
-        var count = 0
+    /** Preferences in the order the list adapter shows them. */
+    private fun visiblePreferences(group: PreferenceGroup): List<Preference> = buildList {
         for (index in 0 until group.preferenceCount) {
             val preference = group.getPreference(index)
-            if (preference is PreferenceGroup) {
-                count += countPreferences(preference)
-            } else {
-                count++
-            }
+            if (!preference.isVisible) continue
+            add(preference)
+            if (preference is PreferenceGroup) addAll(visiblePreferences(preference))
         }
-        return count
     }
 
-    private fun animateHighlight(view: View?) {
-        if (view == null || context == null) return
-
-        val typedValue = TypedValue()
-        view.context.theme.resolveAttribute(android.R.attr.colorPrimary, typedValue, true)
-        val primaryColor = typedValue.data
-        val highlightColor = android.graphics.Color.argb(
-            51,
-            android.graphics.Color.red(primaryColor),
-            android.graphics.Color.green(primaryColor),
-            android.graphics.Color.blue(primaryColor)
-        )
-        val originalBackground = view.background
-        view.setBackgroundColor(highlightColor)
-        view.postDelayed({
-            if (originalBackground != null) {
-                view.background = originalBackground
-            } else {
-                view.setBackgroundColor(android.graphics.Color.TRANSPARENT)
-            }
-        }, 1500)
+    private fun highlight(row: View) {
+        val overlay = ColorDrawable(MaterialColors.getColor(row, R.attr.colorPrimary))
+        row.foreground = overlay
+        ValueAnimator.ofInt(70, 0).apply {
+            startDelay = 400
+            duration = 1100
+            addUpdateListener { overlay.alpha = it.animatedValue as Int }
+            doOnEnd { row.foreground = null }
+            overlay.alpha = 70
+            start()
+        }
     }
 }

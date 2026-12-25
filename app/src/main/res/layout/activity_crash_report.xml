@@ -18,9 +18,9 @@
             android:layout_height="?attr/actionBarSize"
             android:background="@drawable/toolbar_background"
             app:navigationIcon="@drawable/abc_ic_ab_back_material"
-            app:navigationIconTint="@color/text_on_gradient"
+            app:navigationIconTint="?attr/colorOnSurface"
             app:title="@string/whatsapp_crash_report"
-            app:titleTextColor="@color/text_on_gradient" />
+            app:titleTextColor="?attr/colorOnSurface" />
 
     </com.google.android.material.appbar.AppBarLayout>
 

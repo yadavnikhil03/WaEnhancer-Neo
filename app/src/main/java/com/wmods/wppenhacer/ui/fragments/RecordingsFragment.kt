@@ -32,7 +32,6 @@ class RecordingsFragment : Fragment(), RecordingsAdapter.OnRecordingActionListen
     private val binding get() = _binding!!
 
     private lateinit var adapter: RecordingsAdapter
-    private val allRecordings = ArrayList<Recording>()
     private var isGroupByContact = false
     private var currentSortType = 1 // 1=date, 2=name, 3=duration, 4=contact
 
@@ -70,8 +69,6 @@ class RecordingsFragment : Fragment(), RecordingsAdapter.OnRecordingActionListen
         binding.swipeRefresh.setOnRefreshListener {
             loadRecordings()
         }
-
-        loadRecordings()
     }
 
     override fun onResume() {
@@ -143,21 +140,21 @@ class RecordingsFragment : Fragment(), RecordingsAdapter.OnRecordingActionListen
                 }
             }
 
-            applySort(loaded)
+            // A custom folder can contain one of the default ones.
+            val unique = loaded.distinctBy { normalizePath(it.file) }.toMutableList()
+            applySort(unique)
 
             withContext(Dispatchers.Main) {
                 if (_binding == null) return@withContext
-                allRecordings.clear()
-                allRecordings.addAll(loaded)
                 binding.swipeRefresh.isRefreshing = false
 
-                if (allRecordings.isEmpty()) {
+                adapter.setRecordings(unique)
+                if (unique.isEmpty()) {
                     binding.emptyView.visibility = View.VISIBLE
                     binding.recyclerView.visibility = View.GONE
                 } else {
                     binding.emptyView.visibility = View.GONE
                     binding.recyclerView.visibility = View.VISIBLE
-                    adapter.setRecordings(allRecordings)
                 }
             }
         }

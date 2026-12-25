@@ -15,7 +15,7 @@
     <string name="hidestatusview_sum">View statuses without users knowing</string>
     <string name="hideread">Hide Blue Ticks</string>
     <string name="hideread_sum">View messages within conversation screen without users knowing</string>
-    <string name="perso">Customization</string>
+    <string name="perso">Customize</string>
     <string name="segundosnahora">Seconds on Timestamp</string>
     <string name="segundosnahora_sum">Show seconds next to any timestamp in the WhatsApp app</string>
     <string name="textonahora">Text next to Timestamp</string>
@@ -338,7 +338,6 @@
     <string name="select_status_type">Select status type</string>
     <string name="open_camera">Open Camera</string>
     <string name="edit_text">Edit Text</string>
-    <string name="developer" translatable="false">Developer: Dev4Mod</string>
     <string name="about_info">Wa Enhancer is an Xposed module that enhances your WhatsApp experience by offering advanced privacy features, home screen customization, general tweaks, and media improvements.</string>
     <string name="installation">Installation</string>
     <string name="installation_desc">1. Ensure that your device is rooted.\n2. Install the Xposed Framework on your device.\n3. Download the Wa Enhancer from the Actions section.\n4. Install the Wa Enhancer APK.\n5. Enable the Wa Enhancer module in the Xposed Installer app.</string>

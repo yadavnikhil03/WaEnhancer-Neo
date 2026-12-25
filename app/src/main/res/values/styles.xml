@@ -61,7 +61,7 @@
     </style>
 
     <style name="ToolbarTitleStyle" parent="TextAppearance.Material3.TitleLarge">
-        <item name="android:textColor">@color/text_on_gradient</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
         <item name="android:textSize">20sp</item>
         <item name="android:fontFamily">sans-serif-medium</item>
     </style>
@@ -69,7 +69,7 @@
     <style name="ModernToolbarStyle" parent="Widget.Material3.Toolbar">
         <item name="titleTextAppearance">@style/ToolbarTitleStyle</item>
         <item name="android:minHeight">?attr/actionBarSize</item>
-        <item name="contentInsetStart">0dp</item>
+        <item name="contentInsetStart">20dp</item>
         <item name="contentInsetStartWithNavigation">0dp</item>
     </style>
 

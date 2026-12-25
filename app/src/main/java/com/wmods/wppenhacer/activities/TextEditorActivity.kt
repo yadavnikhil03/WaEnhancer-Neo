@@ -1,5 +1,6 @@
 package com.wmods.wppenhacer.activities
 
+import org.json.JSONArray
 import android.annotation.SuppressLint
 import android.app.AlertDialog
 import android.graphics.Bitmap
@@ -62,7 +63,6 @@ class TextEditorActivity : BaseActivity() {
             webChromeClient = WebChromeClient()
         }
         webView = wv
-        updateWebViewContent("")
 
         val container = findViewById<FrameLayout>(R.id.webViewContainer)
         container.addView(
@@ -86,6 +86,8 @@ class TextEditorActivity : BaseActivity() {
         folderName = intent.getStringExtra("folder_name")
         if (!TextUtils.isEmpty(folderName)) {
             readFile(folderName!!)
+        } else {
+            updateWebViewContent("")
         }
     }
 
@@ -95,7 +97,7 @@ class TextEditorActivity : BaseActivity() {
             try {
                 assets.open("css_editor.html").use { inputStream ->
                     var code = IOUtils.toString(inputStream)
-                    code = code.replace("{{content}}", newContent)
+                    code = code.replace("{{content}}", TextUtils.htmlEncode(newContent))
                     val finalCode = code
                     withContext(Dispatchers.Main) {
                         wv.loadDataWithBaseURL(
@@ -118,19 +120,8 @@ class TextEditorActivity : BaseActivity() {
         val wv = webView
         if (wv != null) {
             wv.evaluateJavascript("getTextareaContent();") { content ->
-                var cleaned = content
-                if (cleaned != null) {
-                    if (cleaned.startsWith("\"") && cleaned.endsWith("\"") && cleaned.length >= 2) {
-                        cleaned = cleaned.substring(1, cleaned.length - 1)
-                    }
-                    cleaned = cleaned
-                        .replace("\\n", "\n")
-                        .replace("\\r", "\r")
-                        .replace("\\\"", "\"")
-                        .replace("\\'", "'")
-                        .replace("\\\\", "\\")
-                }
-                future.complete(cleaned)
+                // The result is a JSON string literal, so let the JSON parser undo the escapes.
+                future.complete(JSONArray("[$content]").optString(0, null))
             }
         } else {
             future.completeExceptionally(Exception("WebView is null"))
@@ -150,6 +141,7 @@ class TextEditorActivity : BaseActivity() {
                     }
                 } else {
                     cssCode.createNewFile()
+                    withContext(Dispatchers.Main) { updateWebViewContent("") }
                 }
             } catch (e: Exception) {
                 e.printStackTrace()
@@ -167,7 +159,8 @@ class TextEditorActivity : BaseActivity() {
             R.id.menuitem_save -> {
                 try {
                     getTextareaContentAsync().thenAccept { content ->
-                        val code = content ?: ""
+                        // Never overwrite the theme when the editor could not be read.
+                        val code = content ?: return@thenAccept
                         lifecycleScope.launch(Dispatchers.IO) {
                             val targetFolder = folderName ?: return@launch
                             val folderFolder = File(ThemePreference.rootDirectory, targetFolder)

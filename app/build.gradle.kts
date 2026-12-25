@@ -63,6 +63,8 @@ android {
         }
 
         buildConfigField("Boolean", "RESET_ON_INSTALL", "true")
+        // GitHub repository the in-app update check follows.
+        buildConfigField("String", "UPDATE_REPO", "\"yadavnikhil03/WaEnhancer-Neo\"")
 
     }
 

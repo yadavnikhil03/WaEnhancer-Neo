@@ -1,3 +1,12 @@
+[NEO]
+* Redesigned app: clear status with Restart and Open buttons, quick settings on the home tab, and grouped settings that show the selected option
+* Search now finds every setting, accepts words in any order and opens the right screen
+* WhatsApp can be restarted from the toolbar on every tab
+* Resetting settings asks for confirmation, and importing an unrelated file no longer erases them
+* Fixed the back button closing the app instead of going back
+* Fixed the CSS editor damaging tabs and special characters, and new themes not showing in the list
+* Fixed the Recordings tab only appearing after reopening the app
+
 [NEW]
 * Added support for WhatsApp 2.27.1. WhatsApp 2.26.45 and older are no longer supported
 * New "Automatic transcription" option: voice messages are transcribed as soon as they are downloaded or sent, using the selected provider and your own API quota

@@ -7,7 +7,7 @@ import android.view.MenuItem
 import android.widget.RadioButton
 import android.widget.RadioGroup
 import android.widget.Toast
-import androidx.appcompat.app.AppCompatActivity
+import com.wmods.wppenhacer.activities.base.BaseActivity
 import androidx.preference.PreferenceManager
 import com.google.android.material.appbar.MaterialToolbar
 import com.wmods.wppenhacer.R
@@ -16,7 +16,7 @@ import java.io.BufferedReader
 import java.io.DataOutputStream
 import java.io.InputStreamReader
 
-class CallRecordingSettingsActivity : AppCompatActivity() {
+class CallRecordingSettingsActivity : BaseActivity() {
     private lateinit var prefs: SharedPreferences
     private lateinit var radioGroupMode: RadioGroup
     private lateinit var radioRoot: RadioButton
@@ -93,6 +93,7 @@ class CallRecordingSettingsActivity : AppCompatActivity() {
                     val saved = prefs.edit().putBoolean("call_recording_use_root", false).commit()
                     Log.d(TAG, "Root denied, saved preference: $saved, output: $output")
                     radioNonRoot.isChecked = true
+                    radioRoot.isChecked = false
                     Toast.makeText(this, R.string.root_access_denied, Toast.LENGTH_LONG).show()
                 }
             }

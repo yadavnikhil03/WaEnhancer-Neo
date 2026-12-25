@@ -1,7 +1,6 @@
 package com.wmods.wppenhacer.preference
 
 import android.content.Context
-import android.graphics.drawable.Drawable
 import android.util.AttributeSet
 import android.view.Gravity
 import android.view.View
@@ -16,7 +15,6 @@ class FeatureColorPreferenceCompat(context: Context, attrs: AttributeSet?) :
 
     init {
         setLayoutResource(R.layout.preference_feature_color)
-        setIconSpaceReserved(true)
     }
 
     private val savedColor: Int
@@ -41,15 +39,7 @@ class FeatureColorPreferenceCompat(context: Context, attrs: AttributeSet?) :
             setOnClickListener { resetColor() }
         }
 
-        val iconContainer = holder.findViewById(R.id.icon_container) as? FrameLayout
         val widgetFrame = holder.findViewById(android.R.id.widget_frame) as? FrameLayout
-        val iconView = holder.findViewById(android.R.id.icon)
-        val icon: Drawable? = getIcon()
-
-        if (iconContainer != null && iconView != null) {
-            iconContainer.visibility = if (icon == null) View.GONE else View.VISIBLE
-            iconView.visibility = if (icon == null) View.GONE else View.VISIBLE
-        }
 
         if (widgetFrame != null) {
             for (index in 0 until widgetFrame.childCount) {

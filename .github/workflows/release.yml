@@ -5,7 +5,8 @@ on:
 
 jobs:
   release:
-    permissions: write-all
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     outputs:
       tag: ${{ steps.vars.outputs.tag }}
@@ -17,7 +18,7 @@ jobs:
         with:
           submodules: recursive
 
-      - name: set up JDK 17
+      - name: Set up JDK 21
         uses: actions/setup-java@v5.6.0
         with:
           java-version: '21'
@@ -37,23 +38,30 @@ jobs:
           echo "version=$VERSION" >> $GITHUB_OUTPUT
           echo "tag=$VERSION-$SHA8" >> $GITHUB_OUTPUT
 
-      - name: Write key
+      - name: Set up signing key
         env:
           KEY_STORE: ${{ secrets.KEY_STORE }}
+          KEY_STORE_PASSWORD: ${{ secrets.KEY_STORE_PASSWORD }}
+          ALIAS: ${{ secrets.ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
-          if [ ! -z "$KEY_STORE" ]; then
-          echo androidStorePassword='${{ secrets.KEY_STORE_PASSWORD }}' >> gradle.properties
-          echo androidKeyAlias='${{ secrets.ALIAS }}' >> gradle.properties
-          echo androidKeyPassword='${{ secrets.KEY_PASSWORD }}' >> gradle.properties
-          echo androidStoreFile='key.jks' >> gradle.properties
-          echo "$KEY_STORE" | base64 --decode > key.jks
+          if [ -z "$KEY_STORE" ]; then
+            echo "::warning::KEY_STORE is not set. The APKs use a temporary debug key, so users have to uninstall before each update."
+            exit 0
           fi
+          printf '%s' "$KEY_STORE" | base64 --decode > key.jks
+          {
+            echo "ORG_GRADLE_PROJECT_androidStoreFile=key.jks"
+            echo "ORG_GRADLE_PROJECT_androidStorePassword=$KEY_STORE_PASSWORD"
+            echo "ORG_GRADLE_PROJECT_androidKeyAlias=$ALIAS"
+            echo "ORG_GRADLE_PROJECT_androidKeyPassword=$KEY_PASSWORD"
+          } >> "$GITHUB_ENV"
 
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 
       - name: Build all variants
-        run: ./gradlew assembleWhatsappRelease assembleBusinessRelease
+        run: ./gradlew testWhatsappDebugUnitTest assembleWhatsappRelease assembleBusinessRelease
 
       - name: Upload to GitHub release
         uses: softprops/action-gh-release@v3
@@ -61,6 +69,8 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
           name: WaEnhancer ${{ steps.vars.outputs.version }}
           body_path: changelog.txt
+          fail_on_unmatched_files: true
+          target_commitish: ${{ github.sha }}
           files: |
             app/build/outputs/apk/whatsapp/release/WaEnhancer*.apk
             app/build/outputs/apk/business/release/WaEnhancer-Business*.apk
@@ -84,7 +94,7 @@ jobs:
             core.setOutput('content', changelog);
 
       - name: Post to Telegram channel
-        if: ${{ env.BOT_TOKEN != '' }}
+        if: ${{ env.BOT_TOKEN != '' && env.CHANNEL_ID != '' }}
         uses: Dev4Mod/telegram-github-action@master
         with:
           to: ${{ env.CHANNEL_ID }}
@@ -98,6 +108,10 @@ jobs:
 
   lsposed:
     needs: release
+    # Only the original project can publish to the LSPosed module repository.
+    if: github.repository == 'Waenhancer-Dev/WaEnhancer'
+    permissions:
+      contents: read
     uses: ./.github/workflows/lsposed.yml
     with:
       tag: ${{ needs.release.outputs.tag }}

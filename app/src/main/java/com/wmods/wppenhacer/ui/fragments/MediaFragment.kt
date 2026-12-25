@@ -8,10 +8,6 @@ import com.wmods.wppenhacer.activities.CallRecordingSettingsActivity
 import com.wmods.wppenhacer.ui.fragments.base.BasePreferenceFragment
 
 class MediaFragment : BasePreferenceFragment() {
-    override fun onResume() {
-        super.onResume()
-        setDisplayHomeAsUpEnabled(false)
-    }
 
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         super.onCreatePreferences(savedInstanceState, rootKey)

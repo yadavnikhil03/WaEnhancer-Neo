@@ -1,6 +1,7 @@
 package com.wmods.wppenhacer.model
 
-import java.util.Locale
+import androidx.annotation.StringRes
+import com.wmods.wppenhacer.R
 
 /** Data model representing a searchable feature in the WaEnhancer app. */
 class SearchableFeature @JvmOverloads constructor(
@@ -14,16 +15,16 @@ class SearchableFeature @JvmOverloads constructor(
 ) {
     val searchTags: List<String> = searchTags ?: mutableListOf()
 
-    enum class Category(val displayName: String) {
-        GENERAL("General"),
-        GENERAL_HOME("General"),
-        GENERAL_HOMESCREEN("General"),
-        GENERAL_CONVERSATION("General"),
-        PRIVACY("Privacy"),
-        MEDIA("Media"),
-        CUSTOMIZATION("Customization"),
-        RECORDINGS("Recordings"),
-        HOME_ACTIONS("Home")
+    enum class Category(val displayName: String, @param:StringRes val titleRes: Int) {
+        GENERAL("General", R.string.general),
+        GENERAL_HOME("General", R.string.general),
+        GENERAL_HOMESCREEN("Home screen", R.string.home_screen),
+        GENERAL_CONVERSATION("Conversation", R.string.conversation),
+        PRIVACY("Privacy", R.string.privacy),
+        MEDIA("Media", R.string.media),
+        CUSTOMIZATION("Customization", R.string.perso),
+        RECORDINGS("Recordings", R.string.recordings_manager),
+        HOME_ACTIONS("Home", R.string.title_home)
     }
 
     enum class FragmentType(val position: Int) {
@@ -39,12 +40,17 @@ class SearchableFeature @JvmOverloads constructor(
     fun matches(query: String?): Boolean {
         if (query.isNullOrBlank()) return false
 
-        val locale = Locale.getDefault()
-        val lowerQuery = query.lowercase(locale).trim()
-        if (title.lowercase(locale).contains(lowerQuery)) return true
-        if (summary?.lowercase(locale)?.contains(lowerQuery) == true) return true
-        if (searchTags.any { it.lowercase(locale).contains(lowerQuery) }) return true
-        return category.displayName.lowercase(locale).contains(lowerQuery)
+        // Every word has to match somewhere, in any order: "blue hide" finds "Hide Blue Ticks".
+        val haystack = buildString {
+            append(title).append(' ').append(summary.orEmpty()).append(' ')
+            append(category.displayName)
+            searchTags.forEach { append(' ').append(it) }
+        }
+        return query.trim().split(WHITESPACE).all { haystack.contains(it, ignoreCase = true) }
+    }
+
+    private companion object {
+        val WHITESPACE = Regex("\\s+")
     }
 
     override fun toString(): String =

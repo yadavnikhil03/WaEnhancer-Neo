@@ -1,6 +1,8 @@
-| [English](README.md) | **Português(Brasil)**
+| [English](../README.md) | **Português(Brasil)**
 
-# WaEnhancer
+# WaEnhancer Neo
+
+> Fork não oficial do [WaEnhancer](https://github.com/Waenhancer-Dev/WaEnhancer), criado por [Dev4Mod](https://github.com/Dev4Mod). Todo o crédito pelo projeto original é do autor e dos seus contribuidores.
 
 <div align="center">
   <p><strong>WaEnhancer é um módulo Xposed que melhora sua experiência no WhatsApp.</strong></p>
@@ -148,7 +150,7 @@
 Se você encontrar algum problema ou tiver dúvidas sobre o WaEnhancer, por favor [Visite o Telegram](https://t.me/waenhancer).
 
 ## Licença
-Este projeto está licenciado sob a Licença GNU - veja o arquivo [LICENSE](LICENSE) para mais detalhes.
+Este projeto está licenciado sob a Licença GNU - veja o arquivo [LICENSE](../LICENSE) para mais detalhes.
 
 ## Agradecimentos
 

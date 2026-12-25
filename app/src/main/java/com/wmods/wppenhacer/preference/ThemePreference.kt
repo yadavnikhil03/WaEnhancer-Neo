@@ -1,5 +1,6 @@
 package com.wmods.wppenhacer.preference
 
+import android.util.Log
 import android.Manifest
 import android.annotation.SuppressLint
 import android.app.Activity
@@ -149,51 +150,39 @@ class ThemePreference(context: Context, attrs: AttributeSet?) : Preference(conte
     }
 
     private fun createNewFolder(folderName: String) {
-        val themesRoot =
-            File(Environment.getExternalStorageDirectory(), "Download/WaEnhancer/themes")
-        val newFolder = File(themesRoot, folderName)
-        if (!newFolder.exists() && newFolder.mkdirs()) {
-            mainDialog?.dismiss()
-            showThemeDialog()
+        val name = folderName.trim()
+        val newFolder = File(rootDirectory, name)
+        val valid = name.isNotEmpty() && name != "." && name != ".." && !name.contains('/')
+        if (!valid || newFolder.exists() || !newFolder.mkdirs()) {
+            Toast.makeText(context, R.string.theme_name_invalid, Toast.LENGTH_LONG).show()
+            return
         }
+        // The theme list only shows folders that have a style.css.
+        File(newFolder, "style.css").createNewFile()
+        mainDialog?.dismiss()
+        showThemeDialog()
     }
 
     override fun onUriPicked(uri: Uri) {
         CompletableFuture.runAsync {
             Utils.showToast("Importing theme...", Toast.LENGTH_SHORT)
             try {
-                val inputStream = context.contentResolver.openInputStream(uri)!!
-                val zipInputStream = ZipInputStream(inputStream)
+                val root = rootDirectory.canonicalFile
                 val zipFileName = getZipFileName(uri)
-                var zipEntry = zipInputStream.nextEntry
-
-                while (zipEntry != null) {
-                    val entryName = zipEntry.name
-                    val root = File(
-                        Environment.getExternalStorageDirectory(),
-                        "Download/WaEnhancer/themes"
-                    )
-                    val lastSlashIndex = entryName.lastIndexOf('/')
-                    val folderName: String
-                    val targetPath: String
-                    if (lastSlashIndex > 0) {
-                        folderName = entryName.substring(0, lastSlashIndex)
-                        targetPath = entryName
-                    } else {
-                        folderName = zipFileName
-                        targetPath = "$zipFileName/$entryName"
+                ZipInputStream(context.contentResolver.openInputStream(uri)!!).use { zip ->
+                    generateSequence { zip.nextEntry }.forEach { entry ->
+                        val path =
+                            if (entry.name.lastIndexOf('/') > 0) entry.name else "$zipFileName/${entry.name}"
+                        val target = File(root, path).canonicalFile
+                        // A crafted zip could use "../" to write outside the themes folder.
+                        require(target.startsWith(root)) { "Invalid path: ${entry.name}" }
+                        if (entry.isDirectory) {
+                            target.mkdirs()
+                        } else {
+                            target.parentFile?.mkdirs()
+                            Files.copy(zip, target.toPath(), StandardCopyOption.REPLACE_EXISTING)
+                        }
                     }
-
-                    val newFolder = File(root, folderName)
-                    if (!newFolder.exists()) newFolder.mkdirs()
-                    if (!entryName.endsWith("/")) {
-                        Files.copy(
-                            zipInputStream,
-                            File(root, targetPath).toPath(),
-                            StandardCopyOption.REPLACE_EXISTING
-                        )
-                    }
-                    zipEntry = zipInputStream.nextEntry
                 }
 
                 (context as Activity).runOnUiThread {
@@ -204,7 +193,9 @@ class ThemePreference(context: Context, attrs: AttributeSet?) : Preference(conte
                     mainDialog?.dismiss()
                     showThemeDialog()
                 }
-            } catch (_: Exception) {
+            } catch (exception: Exception) {
+                Log.e("ThemePreference", "Theme import failed", exception)
+                Utils.showToast(context.getString(R.string.theme_import_failed), Toast.LENGTH_LONG)
             }
         }
     }

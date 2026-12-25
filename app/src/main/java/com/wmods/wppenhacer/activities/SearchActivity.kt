@@ -1,5 +1,7 @@
 package com.wmods.wppenhacer.activities
 
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowCompat
 import android.content.Intent
 import android.os.Bundle
 import android.text.Editable
@@ -35,6 +37,8 @@ class SearchActivity : BaseActivity(), SearchAdapter.OnFeatureClickListener {
         setupSearchInput()
         loadAllFeatures()
         binding.searchInput.requestFocus()
+        WindowCompat.getInsetsController(window, binding.searchInput)
+            .show(WindowInsetsCompat.Type.ime())
     }
 
     private fun setupSearchInput() {
@@ -97,7 +101,7 @@ class SearchActivity : BaseActivity(), SearchAdapter.OnFeatureClickListener {
     }
 
     override fun onSupportNavigateUp(): Boolean {
-        onBackPressed()
+        finish()
         return true
     }
 }

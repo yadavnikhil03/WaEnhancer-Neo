@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="section_general_home_sum">Theme, updates, language and module behavior</string>
+    <string name="section_homescreen_sum">Chat list, toolbar buttons and tabs</string>
+    <string name="section_conversation_sum">Messages, reactions, deleted and edited messages</string>
+
+    <string name="quick_settings">Quick settings</string>
+    <string name="quick_settings_sum">Restart WhatsApp to apply changes.</string>
+    <string name="restart">Restart</string>
+    <string name="open">Open</string>
+    <string name="restart_sent">Restarting WhatsApp</string>
+    <string name="module_disabled_help">Enable it in LSPosed or Vector for WhatsApp and the System Framework, then reboot.</string>
+    <string name="app_state_inactive">Not connected. Open the app; if this stays, enable the module for it in LSPosed.</string>
+    <string name="device_info">Device info</string>
+    <string name="device_info_value">%1$s %2$s · Android %3$s (SDK %4$d)</string>
+    <string name="supported_versions_s">Supported %1$s versions: %2$s</string>
+
+    <string name="reset_confirm_title">Reset all settings?</string>
+    <string name="reset_confirm_message">Every option returns to its default. Export a backup first if you want to keep your current settings.</string>
+    <string name="import_empty">This file has no WaEnhancer settings. Nothing was changed.</string>
+    <string name="theme_import_failed">Could not import this theme</string>
+    <string name="theme_name_invalid">Use a name without slashes that is not already taken</string>
+    <string name="whatsapp_not_installed">WhatsApp is not installed</string>
+    <string name="no_app_for_link">No app found to open this link</string>
+
+    <string name="credit_subtitle">Based on WaEnhancer by Dev4Mod</string>
+    <string name="credit_title">Original project</string>
+    <string name="credit_desc">WaEnhancer was created by Dev4Mod and is built by its contributors. WaEnhancer Neo is an unofficial fork of that work, shared under the same GPL-3.0 license.</string>
+    <string name="credit_button">View original WaEnhancer</string>
+</resources>

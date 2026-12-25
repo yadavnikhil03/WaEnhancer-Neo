@@ -1,17 +1,94 @@
 package com.wmods.wppenhacer.utils
 
+import org.xmlpull.v1.XmlPullParser
+import java.util.Locale
+import android.content.res.XmlResourceParser
 import android.content.Context
 import com.wmods.wppenhacer.R
 import com.wmods.wppenhacer.model.SearchableFeature
 
 /** Central catalog of searchable features in the WaEnhancer app. */
 object FeatureCatalog {
+    /** A settings screen and where the app opens it. */
+    private class Screen(
+        val xml: Int,
+        val category: SearchableFeature.Category,
+        val fragment: SearchableFeature.FragmentType,
+        val parentKey: String? = null
+    )
+
+    private class ScreenItem(val key: String, val title: String, val summary: String?)
+
+    private val screens = listOf(
+        Screen(R.xml.preference_general_home, SearchableFeature.Category.GENERAL_HOME, SearchableFeature.FragmentType.GENERAL, "general_home"),
+        Screen(R.xml.fragment_general, SearchableFeature.Category.GENERAL, SearchableFeature.FragmentType.GENERAL),
+        Screen(R.xml.preference_general_homescreen, SearchableFeature.Category.GENERAL_HOMESCREEN, SearchableFeature.FragmentType.GENERAL, "homescreen"),
+        Screen(R.xml.preference_general_conversation, SearchableFeature.Category.GENERAL_CONVERSATION, SearchableFeature.FragmentType.GENERAL, "conversation"),
+        Screen(R.xml.fragment_privacy, SearchableFeature.Category.PRIVACY, SearchableFeature.FragmentType.PRIVACY),
+        Screen(R.xml.fragment_media, SearchableFeature.Category.MEDIA, SearchableFeature.FragmentType.MEDIA),
+        Screen(R.xml.fragment_customization, SearchableFeature.Category.CUSTOMIZATION, SearchableFeature.FragmentType.CUSTOMIZATION)
+    )
+
     private var features: List<SearchableFeature>? = null
+    private var featuresLocale: Locale? = null
 
     @JvmStatic
     fun getAllFeatures(context: Context): List<SearchableFeature> {
-        if (features == null) features = buildFeatureCatalog(context)
-        return features!!
+        val locale = context.resources.configuration.locales[0]
+        features?.takeIf { featuresLocale == locale }?.let { return it }
+        return buildFeatures(context).also {
+            features = it
+            featuresLocale = locale
+        }
+    }
+
+    /**
+     * The settings screens decide what exists and where it opens. The hand-written catalog only
+     * adds search words, so a new setting is searchable without touching this file.
+     */
+    private fun buildFeatures(context: Context): List<SearchableFeature> {
+        val catalog = buildFeatureCatalog(context)
+        val known = catalog.associateBy { it.key }
+        val settings = screens.flatMap { screen ->
+            readScreen(context, screen.xml).map { item ->
+                SearchableFeature(
+                    item.key,
+                    item.title,
+                    item.summary ?: known[item.key]?.summary,
+                    screen.category,
+                    screen.fragment,
+                    screen.parentKey,
+                    known[item.key]?.searchTags
+                )
+            }
+        }
+        return settings + catalog.filter {
+            it.category == SearchableFeature.Category.HOME_ACTIONS
+        }
+    }
+
+    private fun readScreen(context: Context, xml: Int): List<ScreenItem> = buildList {
+        context.resources.getXml(xml).use { parser ->
+            while (parser.next() != XmlPullParser.END_DOCUMENT) {
+                if (parser.eventType != XmlPullParser.START_TAG) continue
+                var key: String? = null
+                var title: String? = null
+                var summary: String? = null
+                for (index in 0 until parser.attributeCount) {
+                    when (parser.getAttributeName(index)) {
+                        "key" -> key = parser.getAttributeValue(index)
+                        "title" -> title = readText(context, parser, index)
+                        "summary" -> summary = readText(context, parser, index)
+                    }
+                }
+                if (key != null && title != null) add(ScreenItem(key, title, summary))
+            }
+        }
+    }
+
+    private fun readText(context: Context, parser: XmlResourceParser, index: Int): String? {
+        val resource = parser.getAttributeResourceValue(index, 0)
+        return if (resource != 0) context.getString(resource) else parser.getAttributeValue(index)
     }
 
     @JvmStatic
@@ -118,19 +195,6 @@ object FeatureCatalog {
             "seconds",
             "timestamp",
             "time"
-        )
-        add(
-            catalog,
-            context,
-            "secondstotime",
-            R.string.textonahora,
-            R.string.textonahora_sum,
-            SearchableFeature.Category.GENERAL_HOME,
-            general,
-            "general_home",
-            "text",
-            "timestamp",
-            "custom"
         )
         add(
             catalog, context, "tasker", R.string.enable_tasker_automation,
@@ -1092,10 +1156,6 @@ object FeatureCatalog {
             catalog, context, "bottom_bar_mode", R.string.bottom_bar_mode,
             R.string.bottom_bar_mode_sum, category, fragment, null,
             "navigation", "bottom", "bar", "label", "labels"
-        )
-        add(
-            catalog, context, "novaconfig", R.string.novaconfig, R.string.novaconfig_sum,
-            category, fragment, null, "settings", "style", "profile"
         )
         add(
             catalog,

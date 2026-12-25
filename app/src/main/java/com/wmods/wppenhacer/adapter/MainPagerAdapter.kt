@@ -2,7 +2,6 @@ package com.wmods.wppenhacer.adapter
 
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentActivity
-import androidx.preference.PreferenceManager
 import androidx.viewpager2.adapter.FragmentStateAdapter
 import com.wmods.wppenhacer.ui.fragments.CustomizationFragment
 import com.wmods.wppenhacer.ui.fragments.GeneralFragment
@@ -13,8 +12,13 @@ import com.wmods.wppenhacer.ui.fragments.RecordingsFragment
 
 class MainPagerAdapter(fragmentActivity: FragmentActivity) :
     FragmentStateAdapter(fragmentActivity) {
-    private val isRecordingEnabled = PreferenceManager.getDefaultSharedPreferences(fragmentActivity)
-        .getBoolean("call_recording_enable", false)
+    private var isRecordingEnabled = false
+
+    fun setRecordingEnabled(enabled: Boolean) {
+        if (isRecordingEnabled == enabled) return
+        isRecordingEnabled = enabled
+        if (enabled) notifyItemInserted(5) else notifyItemRemoved(5)
+    }
 
     override fun createFragment(position: Int): Fragment = when (position) {
         1 -> GeneralFragment()

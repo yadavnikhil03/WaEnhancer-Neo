@@ -1,5 +1,6 @@
 package com.wmods.wppenhacer.preference
 
+import android.webkit.MimeTypeMap
 import android.Manifest
 import android.app.Activity
 import android.content.ContentResolver
@@ -77,17 +78,7 @@ class FileSelectPreference : Preference, Preference.OnPreferenceClickListener,
             return true
         }
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            if (ContextCompat.checkSelfPermission(context, Manifest.permission.READ_MEDIA_IMAGES) !=
-                PackageManager.PERMISSION_GRANTED
-            ) {
-                (context as Activity).requestPermissions(
-                    arrayOf(Manifest.permission.READ_MEDIA_IMAGES),
-                    1
-                )
-                return true
-            }
-        } else if (ContextCompat.checkSelfPermission(
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R && ContextCompat.checkSelfPermission(
                 context,
                 Manifest.permission.READ_EXTERNAL_STORAGE
             ) !=
@@ -167,7 +158,8 @@ class FileSelectPreference : Preference, Preference.OnPreferenceClickListener,
 
     override fun onUriPicked(uri: Uri) {
         val contentResolver: ContentResolver = context.contentResolver
-        val extension = requireNotNull(contentResolver.getType(uri)).split("/")[1]
+        val extension = MimeTypeMap.getSingleton()
+            .getExtensionFromMimeType(contentResolver.getType(uri)) ?: "bin"
         val folder = File(App.waEnhancerFolder, "files")
         if (!folder.exists()) folder.mkdirs()
         val outFile = File(folder, "$key.$extension")
@@ -182,6 +174,7 @@ class FileSelectPreference : Preference, Preference.OnPreferenceClickListener,
                 }
             } catch (exception: Exception) {
                 Utils.showToast("Failed to save file: $exception", Toast.LENGTH_SHORT)
+                return@runAsync
             }
             editor.putString(key, outFile.absolutePath).apply()
         }

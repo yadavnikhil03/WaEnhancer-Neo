@@ -73,19 +73,7 @@ class FileReaderPreference @JvmOverloads constructor(
             return true
         }
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            if (ContextCompat.checkSelfPermission(
-                    context,
-                    Manifest.permission.READ_MEDIA_IMAGES
-                ) != PackageManager.PERMISSION_GRANTED
-            ) {
-                (context as? Activity)?.requestPermissions(
-                    arrayOf(Manifest.permission.READ_MEDIA_IMAGES),
-                    1
-                )
-                return true
-            }
-        } else if (ContextCompat.checkSelfPermission(
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R && ContextCompat.checkSelfPermission(
                 context,
                 Manifest.permission.READ_EXTERNAL_STORAGE
             ) != PackageManager.PERMISSION_GRANTED

@@ -15,9 +15,17 @@ import java.util.concurrent.TimeUnit
 class UpdateChecker(private val mActivity: Activity) : Runnable {
 
     companion object {
-        private const val LATEST_RELEASE_API =
-            "https://api.github.com/repos/Waenhancer-Dev/WaEnhancer/releases/latest"
-        private const val TELEGRAM_UPDATE_URL = "https://t.me/waenhancher"
+        const val RELEASES_URL = "https://github.com/${BuildConfig.UPDATE_REPO}/releases/latest"
+        const val LATEST_RELEASE_API =
+            "https://api.github.com/repos/${BuildConfig.UPDATE_REPO}/releases/latest"
+
+        /** Release tags look like "1.7.2-a99e1771"; the hash also ends the version name. */
+        fun hashOf(tag: String): String = tag.substringAfter('-', "").trim()
+
+        fun isNewer(tag: String): Boolean {
+            val hash = hashOf(tag)
+            return hash.isNotEmpty() && !BuildConfig.VERSION_NAME.contains(hash, ignoreCase = true)
+        }
 
         private val httpClient: OkHttpClient by lazy {
             OkHttpClient.Builder()
@@ -47,12 +55,12 @@ class UpdateChecker(private val mActivity: Activity) : Runnable {
 
                 if (tagName.isBlank()) return
 
-                hash = tagName.split("-")[1].trim()
+                hash = hashOf(tagName)
                 changelog = release.optString("body", "No changelog available.").trim()
                 publishedAt = release.optString("published_at", "")
             }
 
-            if (hash.isBlank()) return
+            if (hash.isEmpty()) return
 
             val packageInfo = try {
                 mActivity.packageManager.getPackageInfo(BuildConfig.APPLICATION_ID, 0)
@@ -97,7 +105,7 @@ class UpdateChecker(private val mActivity: Activity) : Runnable {
                 dialog.dismiss()
             }
             dialog.setPositiveButton("Update Now") { dialog, _ ->
-                Utils.openLink(mActivity, TELEGRAM_UPDATE_URL)
+                Utils.openLink(mActivity, RELEASES_URL)
                 dialog.dismiss()
             }
             dialog.show()
