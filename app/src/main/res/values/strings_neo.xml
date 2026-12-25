@@ -17,7 +17,7 @@
 
     <string name="reset_confirm_title">Reset all settings?</string>
     <string name="reset_confirm_message">Every option returns to its default. Export a backup first if you want to keep your current settings.</string>
-    <string name="import_empty">This file has no WaEnhancer settings. Nothing was changed.</string>
+    <string name="import_empty">This file has no WaEnhancer Neo settings. Nothing was changed.</string>
     <string name="theme_import_failed">Could not import this theme</string>
     <string name="theme_name_invalid">Use a name without slashes that is not already taken</string>
     <string name="whatsapp_not_installed">WhatsApp is not installed</string>
