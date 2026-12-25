@@ -29,6 +29,8 @@ An open-source Xposed module that adds privacy, message, media and theme setting
 | --- | --- | --- |
 | <img src="website/img/home.webp" alt="Home tab" width="240"> | <img src="website/img/privacy.webp" alt="Privacy tab" width="240"> | <img src="website/img/search.webp" alt="Settings search" width="240"> |
 
+Guides: [install and fix problems](https://yadavnikhil03.github.io/WaEnhancer-Neo/install/) · [hide blue ticks](https://yadavnikhil03.github.io/WaEnhancer-Neo/hide-blue-ticks/) · [keep deleted messages](https://yadavnikhil03.github.io/WaEnhancer-Neo/deleted-messages/) · [CSS themes](https://yadavnikhil03.github.io/WaEnhancer-Neo/themes/)
+
 ## Install
 
 **Requirements:** a rooted device with Android 9 or newer, [Vector](https://github.com/JingMatrix/Vector/releases) or [LSPosed](https://lsposed.org/), and WhatsApp or WhatsApp Business 2.26.46 to 2.27.1.

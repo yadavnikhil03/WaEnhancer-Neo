@@ -22,6 +22,9 @@
 <link rel="preload" href="font.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"WaEnhancer Neo","alternateName":["WaEnhancer-Neo","Wa Enhancer Neo"],"url":"{{URL}}"}
+</script>
+<script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"WaEnhancer Neo","alternateName":"WaEnhancer-Neo","url":"{{URL}}","image":"{{URL}}img/social.png","screenshot":"{{URL}}img/privacy.webp","description":"Open-source Xposed module that adds privacy, message, media and theme settings to WhatsApp and WhatsApp Business.","applicationCategory":"UtilitiesApplication","operatingSystem":"Android 9 or newer","softwareVersion":"{{VERSION}}","license":"https://www.gnu.org/licenses/gpl-3.0.html","isBasedOn":"https://github.com/Waenhancer-Dev/WaEnhancer","sameAs":"https://github.com/yadavnikhil03/WaEnhancer-Neo","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
 </script>
 </head>
@@ -57,14 +60,14 @@
   <ul class="big">
     <li>Blue ticks</li><li>Typing</li><li>Recording</li><li>Last seen</li><li>Status views</li><li>Delivery ticks</li>
   </ul>
-  <p>Hide each one separately, for everyone or for one contact. The ones you change most are on the first screen of the app.</p>
+  <p>Hide each one separately, for everyone or for one contact. The ones you change most are on the first screen of the app. <a href="hide-blue-ticks/">How to hide blue ticks</a></p>
 </section>
 
 <section class="split messages">
   <img class="phone" src="img/search.webp" width="720" height="1600" loading="lazy" alt="Searching the app for the word deleted, with results such as Anti-Revoke Messages and Deleted Message Capture">
   <div>
     <h2>Deleted messages stay</h2>
-    <p>Keep messages, statuses and disappearing messages that the sender removed, and read the earlier versions of an edited one.</p>
+    <p>Keep messages, statuses and disappearing messages that the sender removed, and read the earlier versions of an edited one. <a href="deleted-messages/">How to keep deleted messages</a></p>
     <p>Forward to more chats, pin more than three, react with a double tap, and translate with Google Translate.</p>
   </div>
 </section>
@@ -121,7 +124,7 @@ bubble_colors = true
     <li><b>Download the APK</b><span>From <a href="https://github.com/yadavnikhil03/WaEnhancer-Neo/releases">GitHub Releases</a>. Until the first release is out, use the latest <a href="https://github.com/yadavnikhil03/WaEnhancer-Neo/actions/workflows/ci.yml?query=is%3Asuccess+branch%3Amaster">automatic build</a>, which needs a GitHub account.</span></li>
     <li><b>Install it</b><span>If you use the original WaEnhancer, export your settings and uninstall it first. Both have the same package name.</span></li>
     <li><b>Enable the module</b><span>In Vector or LSPosed, turn it on for WhatsApp and for the System Framework, then reboot.</span></li>
-    <li><b>Open WhatsApp, then the module</b><span>A green check next to WhatsApp means it works. If not, run Root Diagnostics on the same screen.</span></li>
+    <li><b>Open WhatsApp, then the module</b><span>A green check next to WhatsApp means it works. If not, run Root Diagnostics on the same screen, or see the <a href="install/">install guide</a>.</span></li>
   </ol>
 </section>
 
@@ -134,6 +137,11 @@ bubble_colors = true
     <details><summary>WhatsApp updated and something stopped working. Why?</summary><p>Each version of the module supports a range of WhatsApp versions, now {{OLDEST}} to {{NEWEST}}. Newer versions can move the code that a setting depends on. The app shows whether your version is supported.</p></details>
     <details><summary>How is Neo related to WaEnhancer?</summary><p>Neo is a fork of WaEnhancer by Dev4Mod, maintained separately in its own repository. It has a redesigned app, its own fixes and its own builds.</p></details>
   </div>
+</section>
+
+<section class="guides">
+  <h2>Guides</h2>
+  <ul class="links">{{GUIDES}}</ul>
 </section>
 
 <section class="project">

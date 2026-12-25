@@ -2,6 +2,8 @@
 
 # WaEnhancer Neo
 
+[Site do projeto](https://yadavnikhil03.github.io/WaEnhancer-Neo/)
+
 > Fork não oficial do [WaEnhancer](https://github.com/Waenhancer-Dev/WaEnhancer), criado por [Dev4Mod](https://github.com/Dev4Mod). Todo o crédito pelo projeto original é do autor e dos seus contribuidores.
 
 <div align="center">

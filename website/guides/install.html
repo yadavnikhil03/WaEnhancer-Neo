@@ -1,0 +1,29 @@
+title: Install WaEnhancer Neo with LSPosed or Vector
+heading: Install WaEnhancer Neo
+description: How to install the WaEnhancer Neo Xposed module for WhatsApp with LSPosed or Vector, and what to check when the module does not load.
+---
+<p>WaEnhancer Neo is an Xposed module for WhatsApp and WhatsApp Business. It loads into the official app, so you don't replace WhatsApp with a modified one.</p>
+<h2>What you need</h2>
+<ul>
+<li>A rooted phone with Android 9 or newer</li>
+<li><a href="https://github.com/JingMatrix/Vector/releases">Vector</a> or <a href="https://lsposed.org/">LSPosed</a></li>
+<li>WhatsApp or WhatsApp Business {{OLDEST}} to {{NEWEST}}</li>
+</ul>
+<h2>Steps</h2>
+<ol>
+<li>Get the APK from <a href="https://github.com/yadavnikhil03/WaEnhancer-Neo/releases">GitHub Releases</a>. Until the first release is out, use the latest <a href="https://github.com/yadavnikhil03/WaEnhancer-Neo/actions/workflows/ci.yml?query=is%3Asuccess+branch%3Amaster">automatic build</a>, which needs a GitHub account.</li>
+<li>If you use the original WaEnhancer, export your settings and uninstall it. Both apps have the same package name.</li>
+<li>Install the APK.</li>
+<li>In Vector or LSPosed, enable the module for WhatsApp and for the System Framework.</li>
+<li>Reboot, open WhatsApp, then open the module. WhatsApp should have a green check.</li>
+</ol>
+<h2>The module does not load</h2>
+<p>Run <b>Root Diagnostics</b> on the first screen of the app. It looks for the usual causes:</p>
+<ul>
+<li><b>Magisk DenyList.</b> If WhatsApp is on the list, LSPosed is not loaded into it. Remove WhatsApp from the list.</li>
+<li><b>Hide My App List.</b> If it hides WaEnhancer from WhatsApp, the two cannot connect. Remove that block and restart the phone.</li>
+<li><b>SELinux policy.</b> Root Diagnostics reports problems with the policy.</li>
+</ul>
+<p>Also check that both WhatsApp and the System Framework are selected for the module, and that your WhatsApp version is supported.</p>
+<h2>Account risk</h2>
+<p>Changing how WhatsApp behaves can break its terms of service and get an account banned. Don't use the module on an account you cannot afford to lose.</p>

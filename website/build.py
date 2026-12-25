@@ -24,6 +24,7 @@ SCREENS = [
     ("Status", "fragment_general"),
     ("General", "preference_general_home"),
 ]
+GUIDES = ["install", "hide-blue-ticks", "deleted-messages", "themes"]
 HIDDEN = {"video_call_screen_rec"}  # shown in the app as "coming soon"
 
 
@@ -67,6 +68,33 @@ def render_settings(groups):
     return "\n".join(out)
 
 
+def fill(page, values):
+    return re.sub(r"\{\{([A-Z]+)\}\}", lambda match: values[match[1]], page)
+
+
+def load_guides():
+    guides = []
+    for slug in GUIDES:
+        head, body = (HERE / f"guides/{slug}.html").read_text(encoding="utf8").split("\n---\n", 1)
+        meta = dict(line.split(": ", 1) for line in head.splitlines())
+        guides.append({"SLUG": slug, "BODY": body} | {k.upper(): v for k, v in meta.items()})
+    return guides
+
+
+def expand_settings(body, groups):
+    """Replaces {{settings:A|B}} with those settings. An unknown name fails the build."""
+    summaries = {title: summary for _, items in groups for title, summary in items}
+
+    def rows(match):
+        items = "".join(
+            f"<li><b>{html.escape(name)}</b><span>{html.escape(summaries[name])}</span></li>"
+            for name in match[1].split("|")
+        )
+        return f'<ul class="rows">{items}</ul>'
+
+    return re.sub(r"\{\{settings:([^}]+)\}\}", rows, body)
+
+
 def main():
     gradle = (HERE.parent / "app/build.gradle.kts").read_text(encoding="utf8")
     versions = ET.parse(RES / "values/arrays.xml").getroot()
@@ -86,11 +114,28 @@ def main():
     }
 
     page = (HERE / "template.html").read_text(encoding="utf8")
-    page = re.sub(r"\{\{(\w+)\}\}", lambda match: values[match[1]], page)
+    guides = load_guides()
+
+    def links(prefix, skip=None):
+        return "".join(
+            f'<li><a href="{prefix}{g["SLUG"]}/">{g["HEADING"]}</a></li>'
+            for g in guides
+            if g["SLUG"] != skip
+        )
+
+    page = fill(page, values | {"GUIDES": links("")})
 
     shutil.rmtree(DIST, ignore_errors=True)
     DIST.mkdir()
     (DIST / "index.html").write_text(page, encoding="utf8")
+    layout = (HERE / "guide.html").read_text(encoding="utf8")
+    for guide in guides:
+        body = fill(expand_settings(guide["BODY"], groups), values)
+        more = links("../", guide["SLUG"])
+        (DIST / guide["SLUG"]).mkdir()
+        (DIST / guide["SLUG"] / "index.html").write_text(
+            fill(layout, values | guide | {"BODY": body, "GUIDES": more}), encoding="utf8"
+        )
     for name in ("style.css", "app.js", "font.woff2", "OFL.txt"):
         shutil.copy(HERE / name, DIST)
     shutil.copytree(HERE / "img", DIST / "img")
@@ -98,10 +143,14 @@ def main():
     if (HERE / "verify").is_dir():
         shutil.copytree(HERE / "verify", DIST, dirs_exist_ok=True)
     (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {URL}sitemap.xml\n")
+    entries = "".join(
+        f"  <url><loc>{URL}{path}</loc><lastmod>{today}</lastmod></url>\n"
+        for path in ["", *(f"{slug}/" for slug in GUIDES)]
+    )
     (DIST / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        f"  <url><loc>{URL}</loc><lastmod>{today}</lastmod></url>\n</urlset>\n"
+        f"{entries}</urlset>\n"
     )
     print(f"Built {DIST} with {values['COUNT']} settings")
 

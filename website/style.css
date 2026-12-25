@@ -20,7 +20,7 @@ ul,ol{list-style:none;margin:0;padding:0}
 
 .hero{background:var(--mint);overflow:hidden}
 header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px var(--pad)}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none}
+.brand{white-space:nowrap;display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none}
 nav{display:flex;gap:clamp(4px,2vw,20px)}
 nav a{font-size:1rem;text-decoration:none;padding:12px 8px}nav a:hover{text-decoration:underline}
 .opening{display:grid;grid-template-columns:minmax(0,1fr) clamp(280px,30vw,440px);gap:clamp(32px,6vw,96px);padding:clamp(28px,5vw,72px) var(--pad) 0;height:min(820px,calc(100svh - 84px));min-height:560px}
@@ -81,12 +81,24 @@ output{display:block;min-height:1.6em;margin-top:10px;color:#b9bcc4;font-size:1r
 .install li:before{content:counter(n);grid-row:1/3;width:44px;height:44px;border-radius:50%;background:var(--mint);display:grid;place-items:center;font-weight:700}
 .install b{font-size:1.375rem;line-height:44px;letter-spacing:-.01em}.install li span{color:var(--soft)}
 
-.faq,.project{padding:0 var(--pad) var(--gap);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,6vw,96px);align-items:start}
+.faq,.project,.guides{padding:0 var(--pad) var(--gap);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,6vw,96px);align-items:start}
 .faq h2{font-size:clamp(2.25rem,4vw,3.5rem)}
 summary{cursor:pointer;font-weight:600;font-size:1.25rem;line-height:1.35;padding:16px 0}
 details p{margin:0 0 20px;color:var(--soft)}
 .project{background:var(--mint);padding-top:var(--gap)}
 .project p{font-size:1.25rem}.project .button{margin:12px 0 28px}
+.links li{border-top:1px solid #0c1f0e2e}.links a{display:block;padding:18px 0;font-weight:600;font-size:1.25rem}
+.guide-title{padding:clamp(40px,7vw,112px) var(--pad) clamp(36px,5vw,72px)}
+.guide-title h1{font-size:clamp(2.75rem,7vw,6.5rem);max-width:12em}
+.guide{max-width:calc(46rem + 2*var(--pad));padding:clamp(36px,5vw,72px) var(--pad) var(--gap)}
+.guide h2{font-size:clamp(1.625rem,2.6vw,2.25rem);letter-spacing:-.025em;margin:1.7em 0 .6em}
+.guide>ul:not([class]),.guide>ol{padding-left:1.3em;list-style:disc}.guide>ol{list-style:decimal}
+.guide>ul:not([class]) li,.guide>ol li{margin-bottom:.6em}
+.rows{margin-bottom:1.2em}.rows li{background:var(--lilac);margin-bottom:3px;padding:14px 20px;border-radius:5px}
+.rows li:first-child{border-top-left-radius:20px;border-top-right-radius:20px}.rows li:last-child{border-bottom-left-radius:20px;border-bottom-right-radius:20px}
+.rows b{display:block;font-weight:600}.rows span{color:var(--soft);font-size:1rem}
+.guide pre{margin-bottom:1.2em;font-size:.9375rem;padding:24px}
+.guide+footer{background:none}
 footer{background:var(--mint);padding:0 var(--pad) 32px;font-size:1rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 32px}
 footer p{margin:0}
 
@@ -94,11 +106,11 @@ footer p{margin:0}
  .opening{grid-template-columns:1fr;height:auto;min-height:0;gap:36px;padding-top:28px}
  .offer{padding:0}h1{font-size:clamp(3rem,15.5vw,6rem)}
  .opening .phone{width:min(74vw,330px);margin:0 auto -48%}
- .statement,.split,.media,.themes,.faq,.project{grid-template-columns:1fr;align-items:start}
+ .statement,.split,.media,.themes,.faq,.project,.guides{grid-template-columns:1fr;align-items:start}
  .install ol{grid-template-columns:1fr}
  .big{font-size:13vw;grid-template-columns:1fr}
  .split .phone,.media .phone{width:min(74vw,330px)}
  .split>div{order:-1}.media .phone{margin:0 auto -48%}.media dl{margin-bottom:16px}
 }
-@media (max-width:480px){.media dl{grid-template-columns:1fr;gap:22px}.brand{font-size:1rem}nav a[href="#settings"]{display:none}}
+@media (max-width:480px){.media dl{grid-template-columns:1fr;gap:22px}.brand{font-size:1rem}nav a[href$="#settings"]{display:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}

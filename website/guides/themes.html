@@ -1,0 +1,33 @@
+title: WhatsApp themes with custom CSS (Xposed module)
+heading: Theme WhatsApp with CSS
+description: Change WhatsApp colors, chat bubbles, wallpaper and layout with custom CSS using the WaEnhancer Neo Xposed module. Includes a working example.
+---
+<p>You can change WhatsApp's look with switches and color pickers, or write a theme in CSS. Both are in the <b>Customize</b> tab.</p>
+<h2>Without code</h2>
+{{settings:Customize your colors|Change Bubble Colors|Enable Wallpaper in home screen|Floating Bottom Bar|Change Default DPI}}
+<h2>With CSS</h2>
+<p>Paste this into <b>Custom Theme CSS</b> and restart WhatsApp. The comment at the top holds the global settings. The rules below it change single views, found by their ID.</p>
+<pre tabindex="0" aria-label="Example theme"><code>/*
+change_colors = true
+primary_color = #9CD899
+background_color = #151515
+
+bubble_colors = true
+bubble_right = #15531B
+bubble_left = #2C2C33
+*/
+
+/* The round button on the home screen */
+#fab {
+    color-tint: #FFFFFF;
+}
+
+/* Contact names in the chat list */
+.com.whatsapp.HomeActivity #conversations_row_contact_name {
+    color: #E0E0E0;
+    font-size: 18px;
+}</code></pre>
+<p>The <a href="https://github.com/yadavnikhil03/WaEnhancer-Neo/blob/master/Theme.md">theme guide on GitHub</a> lists every selector, property and unit.</p>
+<h2>Manage themes</h2>
+{{settings:Theme Manager|Custom Theme CSS|Filter Items By ID}}
+<p>New to the module? Start with the <a href="../install/">install guide</a>.</p>
