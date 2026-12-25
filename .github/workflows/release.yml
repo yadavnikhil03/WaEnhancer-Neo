@@ -67,7 +67,7 @@ jobs:
         uses: softprops/action-gh-release@v3
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
-          name: WaEnhancer ${{ steps.vars.outputs.version }}
+          name: WaEnhancer Neo ${{ steps.vars.outputs.version }}
           body_path: changelog.txt
           fail_on_unmatched_files: true
           target_commitish: ${{ github.sha }}

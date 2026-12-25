@@ -86,6 +86,12 @@ object ScopeHook : YukiBaseHooker() {
                             }
 
                             val ctx = instance<ContentProvider>().context ?: return@before
+                            // The module only sees the system as caller, so check the real one here.
+                            val callingUid = Binder.getCallingUid()
+                            val allowed = Utils.binderLocalScope<Boolean> {
+                                CallerGuard.isAllowed(ctx, callingUid)
+                            }
+                            if (allowed != true) return@before
                             YLog.debug(msg = "Wa Enhancer: Trying to allow blocking")
                             runCatching {
                                 Binder::class.java.getMethod("allowBlockingForCurrentThread")
