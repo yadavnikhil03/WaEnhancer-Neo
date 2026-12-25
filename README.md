@@ -111,7 +111,6 @@ Without these, release APKs get a temporary key and users have to uninstall befo
 | `KEY_STORE_PASSWORD` | Keystore password |
 | `ALIAS` | Key alias |
 | `KEY_PASSWORD` | Key password |
-| `BOT_TOKEN`, `CHANNEL_ID` | Optional, to announce releases on Telegram |
 
 </details>
 
