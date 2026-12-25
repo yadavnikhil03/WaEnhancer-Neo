@@ -25,6 +25,6 @@
 
     <string name="credit_subtitle">Based on WaEnhancer by Dev4Mod</string>
     <string name="credit_title">Original project</string>
-    <string name="credit_desc">WaEnhancer was created by Dev4Mod and is built by its contributors. WaEnhancer Neo is an unofficial fork of that work, shared under the same GPL-3.0 license.</string>
+    <string name="credit_desc">WaEnhancer was created by Dev4Mod and is built by its contributors. WaEnhancer Neo is a separately maintained fork of that work, shared under the same GPL-3.0 license.</string>
     <string name="credit_button">View original WaEnhancer</string>
 </resources>

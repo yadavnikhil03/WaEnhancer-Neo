@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WaEnhancer Neo: Xposed module for WhatsApp (LSPosed)</title>
+<meta name="description" content="Free, open-source Xposed module for WhatsApp and WhatsApp Business. {{COUNT}} settings: hide blue ticks and typing, keep deleted messages, save statuses, CSS themes. Needs root and LSPosed or Vector.">
+<link rel="canonical" href="{{URL}}">
+<meta name="theme-color" content="#b8f5b4">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WaEnhancer Neo">
+<meta property="og:title" content="WaEnhancer Neo: Xposed module for WhatsApp">
+<meta property="og:description" content="{{COUNT}} settings for privacy, messages, media and themes. Free and open source.">
+<meta property="og:url" content="{{URL}}">
+<meta property="og:image" content="{{URL}}img/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="img/icon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preload" href="font.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"WaEnhancer Neo","alternateName":"WaEnhancer-Neo","url":"{{URL}}","image":"{{URL}}img/social.png","screenshot":"{{URL}}img/privacy.webp","description":"Open-source Xposed module that adds privacy, message, media and theme settings to WhatsApp and WhatsApp Business.","applicationCategory":"UtilitiesApplication","operatingSystem":"Android 9 or newer","softwareVersion":"{{VERSION}}","license":"https://www.gnu.org/licenses/gpl-3.0.html","isBasedOn":"https://github.com/Waenhancer-Dev/WaEnhancer","sameAs":"https://github.com/yadavnikhil03/WaEnhancer-Neo","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="hero">
+  <header>
+    <a class="brand" href="#main"><img src="img/icon.svg" alt="" width="36" height="36">WaEnhancer Neo</a>
+    <nav aria-label="Main">
+      <a href="#settings">Settings</a>
+      <a href="#install">Install</a>
+      <a href="https://github.com/yadavnikhil03/WaEnhancer-Neo">GitHub</a>
+    </nav>
+  </header>
+  <main id="main" class="opening">
+    <div class="offer">
+      <h1>More control over WhatsApp</h1>
+      <p>A free, open-source Xposed module with {{COUNT}} settings for privacy, messages, media and themes. For rooted Android phones.</p>
+      <p class="actions"><a class="button" href="#install">Install it</a><a class="button quiet" href="#settings">See every setting</a></p>
+    </div>
+    <img class="phone" src="img/privacy.webp" width="720" height="1600" alt="Privacy tab of WaEnhancer Neo, with switches for freezing last seen, hiding blue ticks and hiding delivery ticks" fetchpriority="high">
+  </main>
+</div>
+
+<section class="statement">
+  <h2>You keep the official WhatsApp.</h2>
+  <p>WaEnhancer Neo is not a modified WhatsApp and does not replace yours. The module loads into the app you already have and changes how it behaves while it runs. Turn a setting off, restart WhatsApp, and that change is gone.</p>
+</section>
+
+<section class="privacy">
+  <h2>Decide what other people see</h2>
+  <ul class="big">
+    <li>Blue ticks</li><li>Typing</li><li>Recording</li><li>Last seen</li><li>Status views</li><li>Delivery ticks</li>
+  </ul>
+  <p>Hide each one separately, for everyone or for one contact. The ones you change most are on the first screen of the app.</p>
+</section>
+
+<section class="split messages">
+  <img class="phone" src="img/search.webp" width="720" height="1600" loading="lazy" alt="Searching the app for the word deleted, with results such as Anti-Revoke Messages and Deleted Message Capture">
+  <div>
+    <h2>Deleted messages stay</h2>
+    <p>Keep messages, statuses and disappearing messages that the sender removed, and read the earlier versions of an edited one.</p>
+    <p>Forward to more chats, pin more than three, react with a double tap, and translate with Google Translate.</p>
+  </div>
+</section>
+
+<section class="media">
+  <div>
+    <h2>Send it in full quality, save what you receive</h2>
+    <dl>
+      <div><dt>Photos and videos</dt><dd>HD by default, 60 fps, original resolution and a higher size limit.</dd></div>
+      <div><dt>Statuses and view once</dt><dd>Download them, and open view once media more than one time.</dd></div>
+      <div><dt>Voice messages</dt><dd>Read a transcript, change the speed and reduce noise. Transcription uses your own API key.</dd></div>
+      <div><dt>Calls</dt><dd>Record voice calls and choose who can call you.</dd></div>
+    </dl>
+  </div>
+  <img class="phone" src="img/media.webp" width="720" height="1600" loading="lazy" alt="Media tab of the app, with HD images, downloads and a video size limit slider">
+</section>
+
+<section class="themes">
+  <div>
+    <h2>Style WhatsApp with CSS</h2>
+    <p>Pick colors, bubbles and a wallpaper in the app, or write a theme. You can target any view by its ID, and share the result as a zip file.</p>
+    <p><a href="https://github.com/yadavnikhil03/WaEnhancer-Neo/blob/master/Theme.md">Read the theme guide</a></p>
+  </div>
+<pre tabindex="0" aria-label="Example theme"><code>/*
+author = "Your Name"
+change_colors = true
+<i style="--c:#9cd899"></i>primary_color = #9CD899
+<i style="--c:#151515"></i>background_color = #151515
+
+bubble_colors = true
+<i style="--c:#15531b"></i>bubble_right = #15531B
+<i style="--c:#2c2c33"></i>bubble_left = #2C2C33
+*/</code></pre>
+</section>
+
+<section class="settings" id="settings">
+  <h2>All {{COUNT}} settings</h2>
+  <p>This list is generated from the app's source code. Search it the way you would in the app.</p>
+  <div class="search" hidden>
+    <label for="q">Search settings</label>
+    <input id="q" type="search" placeholder="Try: blue ticks" autocomplete="off" spellcheck="false">
+    <output for="q" id="found" aria-live="polite"></output>
+  </div>
+  <div class="groups" id="groups">
+{{SETTINGS}}
+  </div>
+  <button class="button more" type="button" hidden>Show all settings</button>
+</section>
+
+<section class="install" id="install">
+  <h2>Install</h2>
+  <p>You need a rooted phone with Android 9 or newer, <a href="https://github.com/JingMatrix/Vector/releases">Vector</a> or <a href="https://lsposed.org/">LSPosed</a>, and WhatsApp or WhatsApp Business {{OLDEST}} to {{NEWEST}}.</p>
+  <ol>
+    <li><b>Download the APK</b><span>From <a href="https://github.com/yadavnikhil03/WaEnhancer-Neo/releases">GitHub Releases</a>. Until the first release is out, use the latest <a href="https://github.com/yadavnikhil03/WaEnhancer-Neo/actions/workflows/ci.yml?query=is%3Asuccess+branch%3Amaster">automatic build</a>, which needs a GitHub account.</span></li>
+    <li><b>Install it</b><span>If you use the original WaEnhancer, export your settings and uninstall it first. Both have the same package name.</span></li>
+    <li><b>Enable the module</b><span>In Vector or LSPosed, turn it on for WhatsApp and for the System Framework, then reboot.</span></li>
+    <li><b>Open WhatsApp, then the module</b><span>A green check next to WhatsApp means it works. If not, run Root Diagnostics on the same screen.</span></li>
+  </ol>
+</section>
+
+<section class="faq">
+  <h2>Before you install</h2>
+  <div>
+    <details open><summary>Can my WhatsApp account be banned?</summary><p>Yes, it is possible. Changing how WhatsApp behaves can break its terms of service. Use the module at your own risk, and not on an account you cannot afford to lose.</p></details>
+    <details><summary>Does it work without root?</summary><p>This project supports rooted phones with Vector or LSPosed. Other setups are not tested.</p></details>
+    <details><summary>Does it work with WhatsApp Business?</summary><p>Yes. The standard build covers both apps. There is also a separate Business build.</p></details>
+    <details><summary>WhatsApp updated and something stopped working. Why?</summary><p>Each version of the module supports a range of WhatsApp versions, now {{OLDEST}} to {{NEWEST}}. Newer versions can move the code that a setting depends on. The app shows whether your version is supported.</p></details>
+    <details><summary>How is Neo related to WaEnhancer?</summary><p>Neo is a fork of WaEnhancer by Dev4Mod, maintained separately in its own repository. It has a redesigned app, its own fixes and its own builds.</p></details>
+  </div>
+</section>
+
+<section class="project">
+  <h2>Open source, and open to your code</h2>
+  <div>
+    <p>WaEnhancer Neo is written in Kotlin and licensed under GPL-3.0. Every change is tested and built in public.</p>
+    <p><a class="button" href="https://github.com/yadavnikhil03/WaEnhancer-Neo#development">Start contributing</a></p>
+    <p>It is built on <a href="https://github.com/Waenhancer-Dev/WaEnhancer">WaEnhancer</a>, created by <a href="https://github.com/Dev4Mod">Dev4Mod</a> and its <a href="https://github.com/Waenhancer-Dev/WaEnhancer/graphs/contributors">contributors</a>. Thank you to all of them.</p>
+  </div>
+</section>
+
+<footer>
+  <p>WaEnhancer Neo is maintained by <a href="https://github.com/yadavnikhil03">yadavnikhil03</a>.</p>
+  <p>Not affiliated with WhatsApp or Meta. WhatsApp is a trademark of its owner.</p>
+</footer>
+<script src="app.js" defer></script>
+</body>
+</html>

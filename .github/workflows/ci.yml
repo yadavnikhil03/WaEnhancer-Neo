@@ -3,7 +3,7 @@ name: CI
 on:
   push:
     branches: [master, dev]
-    paths-ignore: ['**.md']
+    paths-ignore: ['**.md', 'website/**', '.github/workflows/website.yml']
   pull_request:
   workflow_dispatch:
 

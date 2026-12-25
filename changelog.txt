@@ -1,4 +1,5 @@
 [NEO]
+* New logo
 * Redesigned app: clear status with Restart and Open buttons, quick settings on the home tab, and grouped settings that show the selected option
 * Search now finds every setting, accepts words in any order and opens the right screen
 * WhatsApp can be restarted from the toolbar on every tab
