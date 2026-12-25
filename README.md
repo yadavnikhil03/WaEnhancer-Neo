@@ -42,6 +42,16 @@ Guides: [install and fix problems](https://yadavnikhil03.github.io/WaEnhancer-Ne
 
 Not connecting? Run **Root Diagnostics** on the home tab. It checks SELinux policy, the Magisk DenyList and Hide My App List.
 
+### Verify a download
+
+Release APKs are signed with this certificate. Compare it with the output of `apksigner verify --print-certs <file>.apk`:
+
+```text
+SHA-256: 5D:C6:9C:0D:7F:A2:98:68:5A:38:45:80:C2:C6:F4:3D:A2:D0:08:1F:13:C4:A2:7D:6A:19:EF:65:09:98:90:15
+```
+
+`apksigner` prints the same value in lowercase without colons.
+
 ## Development
 
 ### Build
