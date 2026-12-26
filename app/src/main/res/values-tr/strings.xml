@@ -79,7 +79,6 @@
     <string name="show_online_dot_in_conversation_list_sum">Ana ekranda yeşil çevrimiçi noktası göster\n(NOT: WhatsApp Gizlilik Ayarları menüsünde çevrimiçi bilgisini herkes için etkinleştirmelisiniz)</string>
     <string name="show_dnd_button">Rahatsız Etme düğmesini göster</string>
     <string name="show_dnd_button_sum">Ana ekran araç çubuğunda Rahatsız Etme düğmesini göster</string>
-    <string name="dev4mod">Dev4Mod (Katkıda Bulunan)</string>
     <string name="disable_pinned_limit">Sabitlenmiş sohbet sınırını kaldır</string>
     <string name="disable_pinned_limit_sum">3 sabitlenmiş sohbet sınırını kaldır</string>
     <string name="delete_for_everyone_all_messages">&quot;\'Herkesten sil\'&quot; seçeneğinin sınırını artır</string>
@@ -311,13 +310,8 @@
     <string name="open_camera">Kamerayı Aç</string>
     <string name="edit_text">Metni Düzenle</string>
     <string name="about_info">WaEnhancer Neo, gelişmiş gizlilik özellikleri, ana ekran özelleştirmesi, genel iyileştirmeler ve medya geliştirmeleri sunarak WhatsApp deneyiminizi geliştiren bir Xposed modülüdür.</string>
-    <string name="installation">Kurulum</string>
-    <string name="installation_desc">1. Cihazınızın rootlu olduğundan emin olun.\n2. Cihazınıza Xposed Framework\'ü yükleyin.\n3. WaEnhancer Neo\'ı Actions bölümünden indirin.\n4. WaEnhancer Neo APK\'sını yükleyin.\n5. Xposed Installer uygulamasında WaEnhancer Neo modülünü etkinleştirin.</string>
-    <string name="go_to_telegram">Telegram\'a Git</string>
     <string name="go_to_github">GitHub\'a Git</string>
     <string name="contributors">Katkıda Bulunanlar</string>
-    <string name="support">Destek</string>
-    <string name="support_desc">WaEnhancer Neo ile ilgili herhangi bir sorun yaşarsanız veya sorularınız varsa, lütfen Telegram\'ı ziyaret edin.</string>
     <string name="license">Lisans</string>
     <string name="license_desc">Bu proje GNU Lisansı altında lisanslanmıştır - ayrıntılar için LICENSE dosyasına bakın.\n\nNot: Lütfen WaEnhancer Neo\'ı sorumlu bir şekilde ve değiştirdiğiniz uygulamaların hüküm ve koşullarına uygun olarak kullanın. Bu aracın kötüye kullanımı yasal sonuçlara yol açabilir.</string>
     <string name="select_a_color">Bir renk seçin</string>

@@ -1,5 +1,5 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Telegram community
-    url: https://t.me/waenhancer
-    about: General help, questions and news.
+  - name: Install guide and fixes
+    url: https://yadavnikhil03.github.io/WaEnhancer-Neo/install/
+    about: Set up the module and solve common problems before opening an issue.

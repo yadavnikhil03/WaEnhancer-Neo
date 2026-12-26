@@ -61,12 +61,11 @@
                     android:textStyle="bold" />
 
                 <com.google.android.material.textview.MaterialTextView
-                    android:id="@+id/tvDevName"
+                    android:id="@+id/tvVersion"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/spacing_xs"
                     android:alpha="0.9"
-                    android:text="@string/credit_subtitle"
                     android:textColor="?attr/colorOnPrimaryContainer"
                     android:textSize="14sp" />
 
@@ -105,21 +104,39 @@
                         style="@style/SectionTitle"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="@string/credit_title" />
+                        android:text="@string/about" />
 
                     <com.google.android.material.textview.MaterialTextView
                         style="@style/SectionDescription"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="@string/credit_desc" />
+                        android:text="@string/about_info" />
 
                     <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnOriginal"
+                        android:id="@+id/btnWebsite"
                         style="@style/ModernButton.Outlined"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/spacing_small"
-                        android:text="@string/credit_button"
+                        android:text="@string/about_website"
+                        app:icon="@drawable/ic_general" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnReleases"
+                        style="@style/ModernButton.Outlined"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_small"
+                        android:text="@string/about_releases"
+                        app:icon="@drawable/ic_round_update_24" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnGithub"
+                        style="@style/ModernButton.Outlined"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_small"
+                        android:text="@string/go_to_github"
                         app:icon="@drawable/ic_github" />
 
                 </LinearLayout>
@@ -139,87 +156,25 @@
                     android:padding="@dimen/spacing_medium">
 
                     <com.google.android.material.textview.MaterialTextView
-                        android:id="@+id/tvMainFeatures"
                         style="@style/SectionTitle"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="@string/about" />
+                        android:text="@string/about_help" />
 
                     <com.google.android.material.textview.MaterialTextView
-                        android:id="@+id/tvFeaturesSummary"
                         style="@style/SectionDescription"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="@string/about_info" />
-
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-
-            <com.google.android.material.card.MaterialCardView
-                style="@style/CardInfoStyle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="@dimen/spacing_medium"
-                app:cardBackgroundColor="?attr/colorSurfaceContainer">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="@dimen/spacing_medium">
-
-                    <com.google.android.material.textview.MaterialTextView
-                        android:id="@+id/tvInstallation"
-                        style="@style/SectionTitle"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="@string/installation" />
-
-                    <com.google.android.material.textview.MaterialTextView
-                        android:id="@+id/tvInstallationSteps"
-                        style="@style/SectionDescription"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="@string/installation_desc" />
-
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-
-            <com.google.android.material.card.MaterialCardView
-                style="@style/CardInfoStyle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="@dimen/spacing_medium"
-                app:cardBackgroundColor="?attr/colorSurfaceContainer">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="@dimen/spacing_medium">
+                        android:text="@string/about_help_desc" />
 
                     <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnTelegram"
+                        android:id="@+id/btnReport"
                         style="@style/ModernButton"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:backgroundTint="?attr/colorPrimary"
-                        android:text="@string/go_to_telegram"
-                        app:icon="@drawable/ic_telegram"
-                        app:iconGravity="start"
-                        app:iconPadding="@dimen/spacing_small" />
-
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnGithub"
-                        style="@style/ModernButton.Outlined"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/spacing_small"
-                        android:text="@string/go_to_github"
-                        app:icon="@drawable/ic_github"
-                        app:iconGravity="start"
-                        app:iconPadding="@dimen/spacing_small"
-                        app:strokeColor="?attr/colorPrimary" />
+                        android:text="@string/report_problem"
+                        app:icon="@drawable/ic_round_bug_report_24" />
 
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -238,48 +193,34 @@
                     android:padding="@dimen/spacing_medium">
 
                     <com.google.android.material.textview.MaterialTextView
-                        android:id="@+id/tvContributors"
                         style="@style/SectionTitle"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/contributors" />
 
-                    <LinearLayout
-                        android:id="@+id/contributorsContainer"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/spacing_small"
-                        android:orientation="vertical" />
-
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-
-            <com.google.android.material.card.MaterialCardView
-                style="@style/CardInfoStyle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="@dimen/spacing_medium"
-                app:cardBackgroundColor="?attr/colorSurfaceContainer">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="@dimen/spacing_medium">
-
                     <com.google.android.material.textview.MaterialTextView
-                        android:id="@+id/tvSupport"
-                        style="@style/SectionTitle"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="@string/support" />
-
-                    <com.google.android.material.textview.MaterialTextView
-                        android:id="@+id/tvSupportDetails"
                         style="@style/SectionDescription"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="@string/support_desc" />
+                        android:text="@string/about_contributors_desc" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnMaintainer"
+                        style="@style/ModernButton.Outlined"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_small"
+                        android:text="@string/about_maintainer"
+                        app:icon="@drawable/ic_person" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnContributors"
+                        style="@style/ModernButton.Outlined"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_small"
+                        android:text="@string/about_all_contributors"
+                        app:icon="@drawable/ic_contacts" />
 
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -298,18 +239,31 @@
                     android:padding="@dimen/spacing_medium">
 
                     <com.google.android.material.textview.MaterialTextView
-                        android:id="@+id/tvLicense"
                         style="@style/SectionTitle"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/license" />
 
                     <com.google.android.material.textview.MaterialTextView
-                        android:id="@+id/tvLicenseDetails"
                         style="@style/SectionDescription"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/license_desc" />
+
+                    <com.google.android.material.textview.MaterialTextView
+                        style="@style/SectionDescription"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_small"
+                        android:text="@string/license_credit" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnLicense"
+                        style="@style/ModernButton.Outlined"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_small"
+                        android:text="@string/view_license" />
 
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>

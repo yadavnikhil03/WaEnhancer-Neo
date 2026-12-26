@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        For general help and quick questions, the Telegram community is usually faster.
+        The [install guide](https://yadavnikhil03.github.io/WaEnhancer-Neo/install/) answers the most common setup questions.
         To report a problem, use the **Bug report** template instead, so the needed versions and logs are included.
   - type: dropdown
     id: kind
@@ -28,6 +28,6 @@ body:
   - type: input
     id: versions
     attributes:
-      label: WaEnhancer and WhatsApp versions
+      label: WaEnhancer Neo and WhatsApp versions
       description: If it is related to your setup.
-      placeholder: e.g. WaEnhancer 1.6.8, WhatsApp 2.26.47.76
+      placeholder: e.g. WaEnhancer Neo 1.6.8, WhatsApp 2.26.47.76

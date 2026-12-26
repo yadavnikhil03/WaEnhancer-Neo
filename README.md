@@ -128,7 +128,9 @@ To preview the website, run `python website/build.py` and then `python -m http.s
 
 ## Credits
 
-WaEnhancer Neo is a separately maintained fork of [**WaEnhancer**](https://github.com/Waenhancer-Dev/WaEnhancer), created by [**Dev4Mod**](https://github.com/Dev4Mod) and its [contributors](https://github.com/Waenhancer-Dev/WaEnhancer/graphs/contributors). Most of the module is their work. Please don't report problems with Neo to them.
+WaEnhancer Neo is developed and maintained independently by [yadavnikhil03](https://github.com/yadavnikhil03) and its [contributors](https://github.com/yadavnikhil03/WaEnhancer-Neo/graphs/contributors). Report problems in [this repository](https://github.com/yadavnikhil03/WaEnhancer-Neo/issues).
+
+It started from [WaEnhancer](https://github.com/Waenhancer-Dev/WaEnhancer) by [Dev4Mod](https://github.com/Dev4Mod) and its contributors, and much of the module is their work.
 
 Thanks also to [chiteroman](https://github.com/chiteroman) (Bootloader Spoofer), [LSPosed](https://github.com/LSPosed) (framework core patch) and [rhunk](https://github.com/rhunk) (bridge client and server).
 

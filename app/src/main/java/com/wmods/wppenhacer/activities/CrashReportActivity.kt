@@ -8,6 +8,7 @@ import android.widget.Toast
 import com.wmods.wppenhacer.R
 import com.wmods.wppenhacer.activities.base.BaseActivity
 import com.wmods.wppenhacer.databinding.ActivityCrashReportBinding
+import com.wmods.wppenhacer.utils.ProjectLinks
 
 class CrashReportActivity : BaseActivity() {
 
@@ -31,6 +32,11 @@ class CrashReportActivity : BaseActivity() {
         binding.tvCrashTrace.text = crashTrace
         binding.btnCopy.setOnClickListener { copyReport() }
         binding.btnShare.setOnClickListener { shareReport() }
+        // The trace is too long for a link, so it goes to the clipboard to be pasted in the form.
+        binding.btnReport.setOnClickListener {
+            copyReport()
+            ProjectLinks.reportProblem(this)
+        }
     }
 
     override fun onSupportNavigateUp(): Boolean {

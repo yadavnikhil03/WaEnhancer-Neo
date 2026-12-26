@@ -10,7 +10,7 @@ body:
       options:
         - label: I searched the open and closed issues and this was not requested yet.
           required: true
-        - label: I checked that this option doesn't already exist (use the search in the WaEnhancer settings).
+        - label: I checked that this option doesn't already exist (use the search in the WaEnhancer Neo settings).
           required: true
         - label: This is a single feature (open one issue per feature).
           required: true

@@ -79,7 +79,6 @@
     <string name="show_online_dot_in_conversation_list_sum">Показывать зеленую точку онлайн на главном экране\n(ПРИМЕЧАНИЕ: необходимо активировать показ онлайн для всех в меню настроек конфиденциальности WhatsApp)</string>
     <string name="show_dnd_button">Показать кнопку \"Не беспокоить\"</string>
     <string name="show_dnd_button_sum">Показывать кнопку режима \"Не беспокоить\" на панели инструментов главного экрана</string>
-    <string name="dev4mod">Dev4mod (участник)</string>
     <string name="disable_pinned_limit">Отключить лимит закрепленных чатов</string>
     <string name="disable_pinned_limit_sum">Отключить ограничение на 3 закрепленных чата</string>
     <string name="delete_for_everyone_all_messages">Увеличить предел &quot;Удалить для всех&quot; опций</string>
@@ -311,13 +310,8 @@
     <string name="open_camera">Открыть камеру</string>
     <string name="edit_text">Редактировать текст</string>
     <string name="about_info">WaEnhancer Neo - это модуль Xposed, который улучшает работу с WhatsApp, предлагая расширенные функции конфиденциальности, настройки домашнего экрана, общие настройки и медиа улучшения.</string>
-    <string name="installation">Установка</string>
-    <string name="installation_desc">1. Убедитесь, что ваше устройство имеет root.\n2. Установите Xposed Framework на ваше устройство.\n3. Загрузите плагин WaEnhancer Neo в разделе Действия.\n4. Установите WaEnhancer Neo APK.\n5. Включите модуль WaEnhancer Neo в приложении Xposed Installer.</string>
-    <string name="go_to_telegram">Перейти в Telegram</string>
     <string name="go_to_github">Перейти на GitHub</string>
     <string name="contributors">Участники</string>
-    <string name="support">Поддержка</string>
-    <string name="support_desc">Если у вас возникли какие-либо проблемы или у вас есть вопросы о WaEnhancer Neo, пожалуйста, посетите Telegram.</string>
     <string name="license">Лицензия</string>
     <string name="license_desc">Этот проект лицензирован под GNU License - подробности смотрите в файле LICENSE.\n\nПримечание: Пожалуйста, используйте WaEnhancer Neo ответственно и в соответствии с условиями приложений, которые вы изменяете. Неправомерное использование этого инструмента может привести к правовым последствиям.</string>
     <string name="select_a_color">Выбрать цвет</string>

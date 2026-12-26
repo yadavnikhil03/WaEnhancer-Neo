@@ -1,5 +1,5 @@
 name: Bug report
-description: Something in WaEnhancer is not working, crashes or shows an error.
+description: Something in WaEnhancer Neo is not working, crashes or shows an error.
 title: "[Bug] "
 labels: ["bug"]
 body:
@@ -9,8 +9,8 @@ body:
         Thanks for reporting. Issues without the versions and logs below can't be investigated and will be closed.
 
         **Before opening:**
-        - "Unofficial WhatsApp", "download the official WhatsApp" or "your number is no longer registered" is not a WaEnhancer bug: install Tricky Store with a valid keybox and make sure the device passes the **Device** integrity in Google Play Integrity.
-        - "Module disabled", "Bridge failed" or settings not being applied: enable WaEnhancer for WhatsApp **and the System Framework** in LSPosed/Vector, reboot, and run **Root Diagnostics** on the WaEnhancer home screen.
+        - "Unofficial WhatsApp", "download the official WhatsApp" or "your number is no longer registered" is not a WaEnhancer Neo bug: install Tricky Store with a valid keybox and make sure the device passes the **Device** integrity in Google Play Integrity.
+        - "Module disabled", "Bridge failed" or settings not being applied: enable WaEnhancer Neo for WhatsApp **and the System Framework** in LSPosed/Vector, reboot, and run **Root Diagnostics** on the WaEnhancer Neo home screen.
   - type: checkboxes
     id: checks
     attributes:
@@ -18,17 +18,17 @@ body:
       options:
         - label: I searched the open and closed issues and this was not reported yet.
           required: true
-        - label: I'm using the latest WaEnhancer release.
+        - label: I'm using the latest WaEnhancer Neo release.
           required: true
-        - label: My WhatsApp version is listed as supported in WaEnhancer.
+        - label: My WhatsApp version is listed as supported in WaEnhancer Neo.
           required: true
         - label: I rebooted the device after enabling or updating the module.
           required: true
   - type: input
     id: wae_version
     attributes:
-      label: WaEnhancer version
-      description: Shown on the WaEnhancer home screen, e.g. 1.6.8 (B3184915).
+      label: WaEnhancer Neo version
+      description: Shown on the WaEnhancer Neo home screen, e.g. 1.6.8 (B3184915).
     validations:
       required: true
   - type: dropdown
@@ -67,7 +67,7 @@ body:
     id: feature
     attributes:
       label: Affected feature
-      description: The name of the WaEnhancer option, as shown in the settings.
+      description: The name of the WaEnhancer Neo option, as shown in the settings.
       placeholder: e.g. Hide Blue Ticks, Anti-Revoke, Status Download
     validations:
       required: true
@@ -95,9 +95,9 @@ body:
       description: |
         Paste at least one of these (the more the better):
         - **"Error detected" dialog**: tap **Copy to clipboard** and paste here.
-        - **WhatsApp crash report** screen shown by WaEnhancer after a crash: copy the whole text.
-        - **Root Diagnostics** output from the WaEnhancer home screen.
-        - **LSPosed/Vector logs**: in the manager, open Logs, save the **verbose** log and attach the file here (keep "Verbose Logs for Debugger" enabled in WaEnhancer > General).
+        - **WhatsApp crash report** screen shown by WaEnhancer Neo after a crash: copy the whole text.
+        - **Root Diagnostics** output from the WaEnhancer Neo home screen.
+        - **LSPosed/Vector logs**: in the manager, open Logs, save the **verbose** log and attach the file here (keep "Verbose Logs for Debugger" enabled in WaEnhancer Neo > General).
         Large logs can be attached as a .txt or .zip file.
       render: shell
     validations:

@@ -2724,17 +2724,6 @@
 
     <issue
         id="UnusedResources"
-        message="The resource `R.string.dev4mod` appears to be unused"
-        errorLine1="    &lt;string name=&quot;dev4mod&quot;>Dev4Mod (Contributor)&lt;/string>"
-        errorLine2="            ~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/strings.xml"
-            line="80"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="UnusedResources"
         message="The resource `R.string.reboot_whatsapp` appears to be unused"
         errorLine1="    &lt;string name=&quot;reboot_whatsapp&quot;>(Restart WhatsApp)&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~">

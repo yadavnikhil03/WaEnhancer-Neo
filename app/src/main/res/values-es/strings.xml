@@ -79,7 +79,6 @@
     <string name="show_online_dot_in_conversation_list_sum">Mostrar un punto verde online en la pantalla de inicio\n(NOTA: debes activar mostrar en línea para todos en el menú de configuración de WhatsApp)</string>
     <string name="show_dnd_button">No Molestar (DND)</string>
     <string name="show_dnd_button_sum">Habilitar botón para modo No Molestar en la barra de herramientas</string>
-    <string name="dev4mod">Dev4Mod (Contribuidor)</string>
     <string name="disable_pinned_limit">Desactivar límite de Chats Anclados</string>
     <string name="disable_pinned_limit_sum">Desactivar límite de 3 chats fijados</string>
     <string name="delete_for_everyone_all_messages">Aumentar el límite de &quot;Eliminar para todos&quot; opción</string>
@@ -311,13 +310,8 @@
     <string name="open_camera">Abrir cámara</string>
     <string name="edit_text">Editar texto</string>
     <string name="about_info">WaEnhancer Neo es un módulo Xposed que mejora tu experiencia de WhatsApp al ofrecer características avanzadas de privacidad, personalización de la pantalla de inicio, ajustes generales y mejoras en multimedia.</string>
-    <string name="installation">Instalación</string>
-    <string name="installation_desc">1. Asegúrese de que su dispositivo está rooteado.\n2. Instale el Xposed Framework en su dispositivo.\n3. Descarga el WaEnhancer Neo desde la sección Acciones.\n4. Instala el APK de WaEnhancer Neo.\n5. Activa el módulo WaEnhancer Neo en la aplicación Xposed Installer.</string>
-    <string name="go_to_telegram">Ir a Telegram</string>
     <string name="go_to_github">Ir a GitHub</string>
     <string name="contributors">Colaboradores</string>
-    <string name="support">Soporte</string>
-    <string name="support_desc">Si encuentras algún problema o tienes preguntas sobre WaEnhancer Neo, por favor visita Telegram.</string>
     <string name="license">Licencia</string>
     <string name="license_desc">Este proyecto está licenciado bajo la Licencia GNU - vea el archivo LICENSE para más detalles.\n\nNota: Por favor, utilice WaEnhancer Neo de forma responsable y de acuerdo con los términos y condiciones de las aplicaciones que está modificando. La falta de esta herramienta puede tener consecuencias jurídicas.</string>
     <string name="select_a_color">Seleccione un color</string>

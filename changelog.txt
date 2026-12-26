@@ -1,5 +1,7 @@
 [NEO]
 * New logo
+* New About screen, with the installed version, guides and releases
+* New "Report a problem" button on the About and crash report screens: opens the bug form with your versions and device already filled in
 * Security: other apps on the phone can no longer read the module's settings and API keys, or use its file access
 * Redesigned app: clear status with Restart and Open buttons, quick settings on the home tab, and grouped settings that show the selected option
 * Search now finds every setting, accepts words in any order and opens the right screen

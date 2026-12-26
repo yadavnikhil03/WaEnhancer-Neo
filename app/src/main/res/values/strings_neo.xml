@@ -23,8 +23,15 @@
     <string name="whatsapp_not_installed">WhatsApp is not installed</string>
     <string name="no_app_for_link">No app found to open this link</string>
 
-    <string name="credit_subtitle">Based on WaEnhancer by Dev4Mod</string>
-    <string name="credit_title">Original project</string>
-    <string name="credit_desc">WaEnhancer was created by Dev4Mod and is built by its contributors. WaEnhancer Neo is a separately maintained fork of that work, shared under the same GPL-3.0 license.</string>
-    <string name="credit_button">View original WaEnhancer</string>
+    <string name="about_version">Version %s</string>
+    <string name="about_website">Website and guides</string>
+    <string name="about_releases">Releases and changelog</string>
+    <string name="about_help">Help</string>
+    <string name="about_help_desc">Found a bug? The report opens on GitHub with your WaEnhancer Neo version, WhatsApp version and device already filled in. You can review it before sending.</string>
+    <string name="report_problem">Report a problem</string>
+    <string name="about_contributors_desc">WaEnhancer Neo is developed and maintained by yadavnikhil03, with code from everyone in the project\'s history.</string>
+    <string name="about_maintainer" translatable="false">yadavnikhil03</string>
+    <string name="about_all_contributors">All contributors</string>
+    <string name="license_credit">Includes code from WaEnhancer, © Dev4Mod and contributors, under GPL-3.0. Provided without warranty.</string>
+    <string name="view_license">View license</string>
 </resources>
