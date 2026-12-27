@@ -15,6 +15,8 @@ An open-source Xposed module that adds privacy, message, media and theme setting
 > [!WARNING]
 > Modifying WhatsApp can get your account banned. Use it at your own risk.
 
+<a href="https://github.com/yadavnikhil03/WaEnhancer-Neo/releases"><img src="https://raw.githubusercontent.com/yadavnikhil03/WaEnhancer-Neo/stats/downloads.svg" alt="Total downloads over time, from GitHub and the LSPosed module repository"></a>
+
 ## Features
 
 | Area | Examples |
@@ -42,15 +44,16 @@ Guides: [install and fix problems](https://yadavnikhil03.github.io/WaEnhancer-Ne
 
 Not connecting? Run **Root Diagnostics** on the home tab. It checks SELinux policy, the Magisk DenyList and Hide My App List.
 
-### Verify a download
+<details>
+<summary>Verify a download</summary>
 
-Release APKs are signed with this certificate. Compare it with the output of `apksigner verify --print-certs <file>.apk`:
+Run `apksigner verify --print-certs <file>.apk` and compare the certificate. It prints the same value in lowercase without colons.
 
 ```text
 SHA-256: 5D:C6:9C:0D:7F:A2:98:68:5A:38:45:80:C2:C6:F4:3D:A2:D0:08:1F:13:C4:A2:7D:6A:19:EF:65:09:98:90:15
 ```
 
-`apksigner` prints the same value in lowercase without colons.
+</details>
 
 ## Questions
 
@@ -64,83 +67,17 @@ SHA-256: 5D:C6:9C:0D:7F:A2:98:68:5A:38:45:80:C2:C6:F4:3D:A2:D0:08:1F:13:C4:A2:7D
 
 **How is it different from WaEnhancer?** Neo is a separately maintained fork with a redesigned app, its own fixes and its own releases. [See the differences](https://yadavnikhil03.github.io/WaEnhancer-Neo/waenhancer-vs-neo/).
 
-AI assistants can read the whole documentation as text: [llms.txt](https://yadavnikhil03.github.io/WaEnhancer-Neo/llms.txt) and [llms-full.txt](https://yadavnikhil03.github.io/WaEnhancer-Neo/llms-full.txt).
-
 ## Development
 
-### Build
-
-You need JDK 21 and the Android SDK. Gradle downloads the NDK and CMake once the SDK licenses are accepted.
+You need JDK 21 and the Android SDK.
 
 ```bash
 git clone --recursive https://github.com/yadavnikhil03/WaEnhancer-Neo.git
 cd WaEnhancer-Neo
-./gradlew assembleWhatsappDebug        # standard build, for both apps
-./gradlew assembleBusinessDebug        # separate build for WhatsApp Business
-./gradlew testWhatsappDebugUnitTest
+./gradlew assembleWhatsappDebug
 ```
 
-Native code (Opus, Ogg) comes from submodules. If you cloned without `--recursive`, run `git submodule update --init --recursive`.
-
-### How it works
-
-The settings app and the hooks ship in one APK but run in different processes. The app stores preferences; inside WhatsApp, `FeatureLoader` starts the classes listed in `FeatureRegistry`, and each one checks its own preference. WhatsApp's code is obfuscated and changes between versions, so `Unobfuscator` finds the hook targets at runtime with [DexKit](https://github.com/LuckyPray/DexKit), and `UnobfuscatorCache` stores the results.
-
-```text
-app/src/main/
-├── java/com/wmods/wppenhacer/
-│   ├── WppXposed.kt          Module entry point
-│   ├── activities/, ui/      Settings app
-│   ├── preference/           Custom preference rows
-│   ├── utils/FeatureCatalog  Settings search
-│   └── xposed/
-│       ├── core/             Loader, registry, database access
-│       │   └── devkit/       DexKit lookups and cache
-│       ├── features/         Hooks, grouped by area
-│       └── bridge/           File and preference access across processes
-├── res/xml/                  Settings screens
-└── cpp/                      Native audio code
-website/                      Project website, built by build.py
-```
-
-### Add a feature
-
-1. Create a class in `xposed/features/<area>/` that extends `Feature`. Return early in `doHook()` when its preference is off.
-2. Add any new lookup to `Unobfuscator`.
-3. Add the class to `FeatureRegistry.features`.
-4. Add the switch to the matching screen in `res/xml/` and its texts to `res/values/strings.xml`.
-
-The setting then shows up in the app's search and on the website without further changes.
-
-### Contribute
-
-Fork the repository, branch from `master` and open a pull request. Keep each one to a single change, and say which WhatsApp and Android versions you tested on. CI must pass.
-
-### Workflows
-
-| Workflow | Runs | Does |
-| --- | --- | --- |
-| `ci.yml` | Pushes to `master` or `dev`, and pull requests | Unit tests and debug APKs for both builds |
-| `website.yml` | Changes to the website or the settings | Builds and deploys the website, then notifies search engines |
-| `release.yml` | Manually | Unit tests, signed APKs and a GitHub release with `changelog.txt` as its notes |
-
-<details>
-<summary>Release signing secrets</summary>
-
-Without these, release APKs get a temporary key and users have to uninstall before every update.
-
-| Secret | Value |
-| --- | --- |
-| `KEY_STORE` | `.jks` keystore, base64 encoded |
-| `KEY_STORE_PASSWORD` | Keystore password |
-| `ALIAS` | Key alias |
-| `KEY_PASSWORD` | Key password |
-
-</details>
-
-To test a build on a phone that has a published release, run `powershell -ExecutionPolicy Bypass -File scripts\test-build.ps1`. It signs the APK on your PC with the release key and checks the signature.
-
-To preview the website, run `python website/build.py` and then `python -m http.server -d website/dist`.
+To contribute, fork the repository, branch from `master` and open a pull request with a single change. Say which WhatsApp and Android versions you tested on.
 
 ## Credits
 
