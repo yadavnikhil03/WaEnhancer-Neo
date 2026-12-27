@@ -2358,7 +2358,20 @@ object Unobfuscator {
                 }
             }
             if (method.isEmpty()) throw RuntimeException("ListUpdateItems method not found")
-            method[0].getMethodInstance(classLoader)
+            val submit = method.firstOrNull { it.paramTypeNames.contains("java.lang.Runnable") }
+                ?: method[0]
+            val submitMethod = submit.getMethodInstance(classLoader)
+            if (submitMethod.returnType != Void.TYPE ||
+                submitMethod.parameterTypes.any { List::class.java.isAssignableFrom(it) }
+            ) return@getMethod submitMethod
+            // WhatsApp 2.27.1.71 passes a state object, and another method turns it into the list.
+            val stateType = submitMethod.parameterTypes.first()
+            submit.invokes.firstOrNull {
+                it.declaredClassName == submit.declaredClassName &&
+                    it.returnTypeName == "java.util.ArrayList" &&
+                    it.paramTypeNames.firstOrNull() == stateType.name
+            }?.getMethodInstance(classLoader)
+                ?: throw RuntimeException("ListUpdateItems builder not found")
         }
     }
 
