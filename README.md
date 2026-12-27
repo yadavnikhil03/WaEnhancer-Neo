@@ -36,7 +36,7 @@ Guides: [install and fix problems](https://yadavnikhil03.github.io/WaEnhancer-Ne
 **Requirements:** a rooted device with Android 9 or newer, [Vector](https://github.com/JingMatrix/Vector/releases) or [LSPosed](https://lsposed.org/), and WhatsApp or WhatsApp Business 2.26.46 to 2.27.1.
 
 1. Download the APK from [Releases](https://github.com/yadavnikhil03/WaEnhancer-Neo/releases).
-2. If the original WaEnhancer is installed, export your settings and uninstall it. Both use the package name `com.wmods.wppenhacer`.
+2. If the original WaEnhancer or Neo 1.7.2 from 26 December 2026 is installed, export your settings and uninstall it. Neo now has its own package name, `io.github.yadavnikhil03.neo`, so it installs as a new app. Two versions must not be active in WhatsApp at once.
 3. Install the APK and enable the module for WhatsApp **and the System Framework**.
 4. Reboot, open WhatsApp, then open the module. WhatsApp should have a green check.
 
