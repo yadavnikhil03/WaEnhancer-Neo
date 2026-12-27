@@ -66,7 +66,7 @@
     <string name="downloadviewonce">Baixar visualização única</string>
     <string name="downloadviewonce_sum">Mostre uma opção para baixar a visualização única</string>
     <string name="separate_groups">Grupos separados</string>
-    <string name="separate_groups_sum">Separe suas conversas por: Grupos, Conversas privadas, Atualizações, Ligações e Comunidades.</string>
+    <string name="separate_groups_sum">Alterne entre conversas e grupos no topo da tela inicial, cada um com sua lista e contagem de não lidas</string>
     <string name="blueonreply">Enviar marca azul ao responder</string>
     <string name="blueonreply_sum">Envia a marca azul ao responder à mensagem\n(OBSERVAÇÃO: Deve ter \"Ocultar visualização de mensagens\" ativo)</string>
     <string name="hide_archived_chat">Ocultar conversas arquivadas</string>

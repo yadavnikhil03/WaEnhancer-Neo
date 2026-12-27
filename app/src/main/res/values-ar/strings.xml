@@ -66,7 +66,7 @@
     <string name="downloadviewonce">تحميل عرض مرة واحدة</string>
     <string name="downloadviewonce_sum">إظهار زر لتنزيل العرض مرة واحدة</string>
     <string name="separate_groups">مجموعات منفصلة</string>
-    <string name="separate_groups_sum">قم بفصل دردشاتك حسب: المجموعات، الدردشات الخاصة، الحالة، المكالمات، المجتمعات</string>
+    <string name="separate_groups_sum">التبديل بين الدردشات والمجموعات أعلى الشاشة الرئيسية، ولكل منها قائمتها وعدد الرسائل غير المقروءة</string>
     <string name="blueonreply">أرسل علامة زرقاء عند الرد</string>
     <string name="blueonreply_sum">إرسال علامات الصح الزرقاء بعد الرد على رسالة(ملاحظة: يجب أن يكون خِيار \"إخفاء العلامات الزرقاء\" نشطًا)</string>
     <string name="hide_archived_chat">إخفاء المحادثة المؤرشفة</string>

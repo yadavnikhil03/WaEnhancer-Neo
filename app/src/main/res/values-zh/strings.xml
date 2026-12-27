@@ -66,7 +66,7 @@
     <string name="downloadviewonce">下载阅后即焚媒体</string>
     <string name="downloadviewonce_sum">显示按钮用于下载阅后即焚媒体</string>
     <string name="separate_groups">聊天分组</string>
-    <string name="separate_groups_sum">按以下方式划分聊天：群组、私聊、动态、通话、社区</string>
+    <string name="separate_groups_sum">在主屏幕顶部切换聊天和群组，各自拥有独立的列表和未读数</string>
     <string name="blueonreply">回复消息后发送蓝色勾号（已读回执）</string>
     <string name="blueonreply_sum">回复消息后发送蓝色勾号（已读回执）\n（注意：必须启用“不发送蓝色勾号”功能）</string>
     <string name="hide_archived_chat">隐藏已归档的聊天</string>

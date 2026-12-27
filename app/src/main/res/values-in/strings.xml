@@ -68,7 +68,7 @@
     <string name="downloadviewonce">Unduh Sekali Lihat</string>
     <string name="downloadviewonce_sum">Tampilkan tombol untuk mengunduh pesan sekali lihat</string>
     <string name="separate_groups">Grup Terpisah</string>
-    <string name="separate_groups_sum">Pisahkan obrolan Anda berdasarkan: Chat, Grup, Status, Komunitas, Panggilan</string>
+    <string name="separate_groups_sum">Beralih antara obrolan dan grup di bagian atas layar utama, masing-masing dengan daftar dan jumlah belum dibaca</string>
     <string name="blueonreply">Centang Biru Setelah Membalas</string>
     <string name="blueonreply_sum">Kontak hanya akan melihat tanda centang biru setelah Anda membalas pesan.
 (CATATAN: Harus mengaktifkan \"Sembunyikan centang biru\")</string>

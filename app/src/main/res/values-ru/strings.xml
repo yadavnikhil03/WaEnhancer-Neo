@@ -66,7 +66,7 @@
     <string name="downloadviewonce">Скачать \"Одноразовый Просмотр\"</string>
     <string name="downloadviewonce_sum">Показать кнопку для загрузки \"Одноразовых\" медиа</string>
     <string name="separate_groups">Отдельные группы</string>
-    <string name="separate_groups_sum">Разделяйте чаты по: Группам, Приватным Чатам, Статусу, Звонкам, Сообществам</string>
+    <string name="separate_groups_sum">Переключайтесь между чатами и группами вверху главного экрана: у каждого свой список и счётчик непрочитанных</string>
     <string name="blueonreply">Отправить синюю галочку в ответ</string>
     <string name="blueonreply_sum">Отправляет синие галочки после ответа на сообщение\n(ПРИМЕЧАНИЕ: должна быть активна опция «Скрыть синие галочки»)</string>
     <string name="hide_archived_chat">Скрыть архивные чаты</string>

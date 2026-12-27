@@ -66,7 +66,7 @@
     <string name="downloadviewonce">Download Visualizza una volta</string>
     <string name="downloadviewonce_sum">Mostra un pulsante per scaricare i media visualizzabili una volta sola</string>
     <string name="separate_groups">Gruppi separati</string>
-    <string name="separate_groups_sum">Separa le tue chat per: Chat private, Gruppi, Aggiornamenti, Community, Chiamate</string>
+    <string name="separate_groups_sum">Passa tra chat e gruppi nella parte alta della schermata principale, ognuno con il proprio elenco e il numero di non letti</string>
     <string name="blueonreply">Invia spunte blu alla risposta</string>
     <string name="blueonreply_sum">Invia le spunte blu dopo aver risposto ad un messaggio (NOTA: Deve essere attivo \"Nascondi spunte blu\")</string>
     <string name="hide_archived_chat">Nascondi Chat archiviate</string>

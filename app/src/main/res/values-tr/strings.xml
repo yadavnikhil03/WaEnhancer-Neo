@@ -66,7 +66,7 @@
     <string name="downloadviewonce">Bir kez görüntülenenleri indir</string>
     <string name="downloadviewonce_sum">Bir kez görüntülenen medyaları indirmek için düğme göster</string>
     <string name="separate_groups">Grupları ayır</string>
-    <string name="separate_groups_sum">Sohbetlerinizi şuna göre ayırın: Gruplar, Özel Sohbetler, Durum, Aramalar, Topluluklar</string>
+    <string name="separate_groups_sum">Ana ekranın üstünde sohbetler ve gruplar arasında geçiş yapın; her birinin kendi listesi ve okunmamış sayısı vardır</string>
     <string name="blueonreply">Mavi tikleri yanıttan sonra gönder</string>
     <string name="blueonreply_sum">Mesajı yanıtladıktan sonra mavi tikleri gönderir\n(NOT: \"Mavi Tikleri Gizle\" etkin olmalıdır)</string>
     <string name="hide_archived_chat">Arşivlenmiş sohbetleri gizle</string>

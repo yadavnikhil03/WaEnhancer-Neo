@@ -66,7 +66,7 @@
     <string name="downloadviewonce">Descargar Ver una vez</string>
     <string name="downloadviewonce_sum">Mostrar botón de descarga en las fotos/videos de \"visualización única\"</string>
     <string name="separate_groups">Separar Grupos</string>
-    <string name="separate_groups_sum">Separa tus chats por: grupos, chats privados, estados, llamadas, comunidades</string>
+    <string name="separate_groups_sum">Cambia entre chats y grupos en la parte superior de la pantalla de inicio, cada uno con su lista y su contador de no leídos</string>
     <string name="blueonreply">Enviar tick azul al responder</string>
     <string name="blueonreply_sum">Envía ticks azules después de responder a un mensaje\n(NOTA: debe tener activo \"Ocultar ticks azules\")</string>
     <string name="hide_archived_chat">Ocultar chat archivado</string>
