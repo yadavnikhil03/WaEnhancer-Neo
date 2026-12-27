@@ -38,7 +38,7 @@
     <string name="parallel_download">Faster large downloads</string>
     <string name="parallel_download_sum">Experimental. Downloads media over 6 MB with several connections at once. These connect directly and do not use a proxy set in WhatsApp</string>
     <string name="voice_dictation">Dictate messages</string>
-    <string name="voice_dictation_sum">Adds a button to the message field: tap it, speak, and tap again to turn your speech into text. The audio is sent to the selected provider</string>
+    <string name="voice_dictation_sum">Experimental. Adds a button to the message field: tap it, speak, and tap again to turn your speech into text. The audio is sent to the selected provider</string>
     <string name="voice_dictation_recording">Recording. Tap the button again to finish.</string>
     <string name="voice_dictation_no_permission">Allow WhatsApp to use the microphone first</string>
     <string name="voice_dictation_record_failed">Could not start recording</string>

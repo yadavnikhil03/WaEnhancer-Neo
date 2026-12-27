@@ -29,8 +29,8 @@ object RootDiagnostics {
     )
 
     private val WAENHANCER_PACKAGES = listOf(
-        "com.wmods.wppenhacer",
-        "com.wmods.wppenhacer.w4b"
+        "io.github.yadavnikhil03.neo",
+        "io.github.yadavnikhil03.neo.w4b"
     )
 
     enum class LogType { INFO, SUCCESS, WARNING, ERROR }

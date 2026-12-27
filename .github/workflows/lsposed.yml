@@ -17,7 +17,7 @@ on:
         type: string
 
 env:
-  LSPOSED_REPO: Xposed-Modules-Repo/com.wmods.wppenhacer
+  LSPOSED_REPO: Xposed-Modules-Repo/io.github.yadavnikhil03.neo
 
 jobs:
   lsposed:

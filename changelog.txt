@@ -1,4 +1,5 @@
 [NEO]
+* New package name, io.github.yadavnikhil03.neo: this version installs as a new app. Export your settings, uninstall the old version, install this one, import your settings and enable the module again in LSPosed or Vector
 * New logo
 * New About screen, with the installed version, guides and releases
 * New "Report a problem" button on the About and crash report screens: opens the bug form with your versions and device already filled in
@@ -16,7 +17,7 @@
 * New "Automatic transcription" option: voice messages are transcribed as soon as they are downloaded or sent, using the selected provider and your own API quota
 * New "Organize home screen buttons" screen: drag the buttons into order and choose which ones stay on the toolbar and which go to the menu. It replaces "Show menu buttons as icons"
 
-* New "Dictate messages" option: tap the button in the message field, speak, and your speech is typed for you
+* New "Dictate messages" option (experimental): tap the button in the message field, speak, and your speech is typed for you
 * Transcription can use your own OpenAI-compatible server, and you can set the language
 * New "Custom time format" option
 * New "Faster large downloads" option (experimental): downloads media over 6 MB with several connections
