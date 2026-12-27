@@ -6,10 +6,12 @@ import android.os.Looper
 import android.util.LruCache
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import com.wmods.wppenhacer.xposed.core.WppCore
 import com.wmods.wppenhacer.xposed.core.components.FMessageWpp
 import com.wmods.wppenhacer.xposed.core.db.entity.DeviceEntity
 import com.wmods.wppenhacer.xposed.core.db.entity.HideSeenEntity
 import com.wmods.wppenhacer.xposed.core.db.entity.MessageEntity
+import com.wmods.wppenhacer.xposed.utils.MentionText
 import com.wmods.wppenhacer.xposed.utils.Utils
 import com.wmods.wppenhacer.xposed.utils.YukiLog
 import java.util.concurrent.ConcurrentHashMap
@@ -196,9 +198,15 @@ class MessageHistoryStore private constructor(context: Context) {
         return null
     }
 
+    /** Loads the versions of a message to show them, with names instead of numbers in mentions. */
     fun getMessagesAsync(v: Long, callback: (ArrayList<MessageItem>) -> Unit) {
         Utils.databaseExecutor.execute {
-            val messages = getMessages(v) ?: ArrayList()
+            val names = HashMap<String, String?>()
+            val messages = getMessages(v).orEmpty().mapTo(ArrayList()) { item ->
+                item.copy(message = MentionText.replaceNumbers(item.message) { number ->
+                    names.getOrPut(number) { WppCore.getMentionName(number) }
+                })
+            }
             android.os.Handler(Looper.getMainLooper()).post {
                 callback(messages)
             }

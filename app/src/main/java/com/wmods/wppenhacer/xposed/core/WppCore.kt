@@ -23,6 +23,7 @@ import com.wmods.wppenhacer.xposed.bridge.client.BaseClient
 import com.wmods.wppenhacer.xposed.bridge.client.BridgeClientKt
 import com.wmods.wppenhacer.xposed.bridge.client.ProviderClientKt
 import com.wmods.wppenhacer.xposed.core.components.FMessageWpp
+import com.wmods.wppenhacer.xposed.core.db.MessageStore
 import com.wmods.wppenhacer.xposed.core.devkit.Unobfuscator
 import com.wmods.wppenhacer.xposed.core.devkit.UnobfuscatorCache
 import com.wmods.wppenhacer.xposed.utils.CDSharedPreferences
@@ -497,6 +498,38 @@ object WppCore {
             }
         }
         return name ?: ""
+    }
+
+    /**
+     * The name to show for a mentioned number, which is a @lid or a phone number. Like WhatsApp:
+     * the saved name, else "~" and the profile name, else the phone number.
+     */
+    @JvmStatic
+    fun getMentionName(number: String): String? {
+        val store = MessageStore.getInstance()
+        val jids = store.getLinkedJids("$number@lid")
+            .ifEmpty { store.getLinkedJids("$number@s.whatsapp.net") }
+        if (jids.isEmpty()) return null
+        return findContactValue("wa_address_book", "display_name", jids)
+            ?: findContactValue("wa_contacts", "display_name", jids)
+            ?: findContactValue("wa_vnames", "verified_name", jids)
+            ?: findContactValue("wa_contacts", "wa_name", jids)?.let { "~$it" }
+            ?: jids.firstOrNull { it.endsWith("@s.whatsapp.net") }?.let { "+${it.substringBefore('@')}" }
+    }
+
+    private fun findContactValue(table: String, column: String, jids: List<String>): String? {
+        loadWADatabase()
+        val database = mWaDatabase ?: return null
+        return try {
+            database.query(
+                table, arrayOf(column),
+                "jid IN (${jids.joinToString { "?" }}) AND $column != ''",
+                jids.toTypedArray(), null, null, null, "1"
+            ).use { cursor -> if (cursor.moveToFirst()) cursor.getString(0) else null }
+        } catch (e: Exception) {
+            YukiLog.log(e)
+            null
+        }
     }
 
     @JvmStatic
