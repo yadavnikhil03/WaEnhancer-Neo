@@ -1,0 +1,26 @@
+title: WaEnhancer not working? Fix Bridge Failed and other errors
+heading: WaEnhancer not working
+description: Fix the WaEnhancer Bridge Failed error, a module that does not load in WhatsApp, and settings that stop working after a WhatsApp update.
+---
+<p>Most problems come from the module's scope in LSPosed, an app that hides other apps, or a WhatsApp version that is not supported yet. These steps are written for WaEnhancer Neo. The original WaEnhancer has different menus and a different package name.</p>
+<h2>Bridge Failed: Enable System Framework in LSPosed</h2>
+<p>WhatsApp could not connect to the module's own app. Try these in order:</p>
+<ol>
+<li>In Vector or LSPosed, open the module and select both WhatsApp and the System Framework.</li>
+<li>Reboot the phone. Restarting only WhatsApp is not enough.</li>
+<li>If you use Hide My App List, check that it does not hide <code>io.github.yadavnikhil03.neo</code> from WhatsApp. Reboot after you change it.</li>
+</ol>
+<h2>The module does not load at all</h2>
+<p>Open the module and run <b>Root Diagnostics</b>. It needs root access, and it checks for:</p>
+<ul>
+<li><b>Magisk DenyList.</b> If WhatsApp is on the list, LSPosed is not loaded into it. Diagnostics can remove it for you.</li>
+<li><b>Hide My App List.</b> Diagnostics can remove the block. It saves a backup first, and the phone has to restart.</li>
+<li><b>Broken SELinux policy.</b> The root solution and the kernel patch must be the same version.</li>
+</ul>
+<p>Also check that only one version of WaEnhancer is active. The original and Neo must not run in WhatsApp at once.</p>
+<h2>It stopped after a WhatsApp update</h2>
+<p>WaEnhancer Neo {{VERSION}} supports WhatsApp and WhatsApp Business {{OLDEST}} to {{NEWEST}}. A newer WhatsApp can move the code that a setting depends on. The first screen of the app shows whether your version is supported. Look for a newer build on <a href="https://github.com/yadavnikhil03/WaEnhancer-Neo/releases">GitHub Releases</a>, and turn off automatic updates for WhatsApp.</p>
+<h2>One setting does nothing</h2>
+<p>Restart WhatsApp after you change a setting. The app has a Restart button for this. If it still does nothing, <a href="https://github.com/yadavnikhil03/WaEnhancer-Neo/issues">report it</a> with your WhatsApp version, Android version and the name of the setting.</p>
+<h2>Start again</h2>
+<p>If nothing helps, go through the <a href="../install/">install steps</a> from the beginning.</p>
