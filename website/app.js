@@ -1,4 +1,4 @@
-// The page is complete without this file. It adds the settings search and one scroll effect.
+// The page is complete without this file. It adds the settings search and the scroll effects.
 const groups = document.getElementById("groups");
 const more = document.querySelector(".more");
 const input = document.getElementById("q");
@@ -36,8 +36,21 @@ more.addEventListener("click", () => {
 });
 update();
 
-// Strike the privacy words through as they scroll into view.
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  // Play the heading and color animations once, when they come into view.
+  const seen = new IntersectionObserver(
+    (entries) => {
+      for (const { isIntersecting, target } of entries) {
+        if (!isIntersecting) continue;
+        target.closest("section").classList.add("play");
+        seen.unobserve(target);
+      }
+    },
+    { threshold: 0.6 },
+  );
+  for (const target of document.querySelectorAll(".messages h2, .themes pre")) seen.observe(target);
+
+  // Strike the privacy words through as they scroll into view.
   const words = [...document.querySelectorAll(".big li")];
   const draw = () => {
     for (const word of words) {
