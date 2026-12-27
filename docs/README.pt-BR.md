@@ -147,7 +147,7 @@
 5. Ative o módulo WaEnhancer Neo no gerenciador do Vector ou do LSPosed.
 
 ## Suporte
-Se você encontrar algum problema ou tiver dúvidas sobre o WaEnhancer Neo, [abra uma issue](https://github.com/yadavnikhil03/WaEnhancer-Neo/issues).
+Se você encontrar algum problema ou tiver dúvidas sobre o WaEnhancer Neo, [abra uma issue](https://github.com/yadavnikhil03/WaEnhancer-Neo/issues) ou pergunte no [tópico no XDA](https://xdaforums.com/t/mod-xposed-9-waenhancer-neo-1-0-0-waenhancer-fork-with-a-redesigned-app-and-voice-transcription.4815142/) (em inglês).
 
 ## Licença
 Este projeto está licenciado sob a Licença GNU - veja o arquivo [LICENSE](../LICENSE) para mais detalhes.
