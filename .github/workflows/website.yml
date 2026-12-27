@@ -41,3 +41,7 @@ jobs:
 
       - id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Notify search engines
+        continue-on-error: true
+        run: python3 website/indexnow.py

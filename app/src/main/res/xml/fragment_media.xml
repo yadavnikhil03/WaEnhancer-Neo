@@ -38,6 +38,11 @@
             app:summary="@string/downloadvideonote_sum"
             app:title="@string/downloadvideonote" />
 
+        <rikka.material.preference.MaterialSwitchPreference
+            app:key="parallel_download"
+            app:summary="@string/parallel_download_sum"
+            app:title="@string/parallel_download" />
+
     </PreferenceCategory>
 
     <PreferenceCategory
@@ -166,6 +171,12 @@
             app:summary="@string/auto_transcription_sum"
             app:title="@string/auto_transcription" />
 
+        <rikka.material.preference.MaterialSwitchPreference
+            android:dependency="audio_transcription"
+            app:key="voice_dictation"
+            app:summary="@string/voice_dictation_sum"
+            app:title="@string/voice_dictation" />
+
         <ListPreference
             android:dependency="audio_transcription"
             android:defaultValue="assemblyai"
@@ -186,6 +197,30 @@
             app:key="groq_api_key"
             app:summary="@string/groq_api_key_sum"
             app:title="@string/groq_api_key" />
+
+        <EditTextPreference
+            android:dependency="audio_transcription"
+            app:key="custom_transcription_url"
+            app:summary="@string/custom_transcription_url_sum"
+            app:title="@string/custom_transcription_url" />
+
+        <EditTextPreference
+            android:dependency="audio_transcription"
+            app:key="custom_transcription_key"
+            app:summary="@string/custom_transcription_key_sum"
+            app:title="@string/custom_transcription_key" />
+
+        <EditTextPreference
+            android:dependency="audio_transcription"
+            app:key="custom_transcription_model"
+            app:summary="@string/custom_transcription_model_sum"
+            app:title="@string/custom_transcription_model" />
+
+        <EditTextPreference
+            android:dependency="audio_transcription"
+            app:key="transcription_language"
+            app:summary="@string/transcription_language_sum"
+            app:title="@string/transcription_language" />
 
     </PreferenceCategory>
 

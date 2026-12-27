@@ -1,0 +1,27 @@
+# WaEnhancer Neo
+
+> WaEnhancer Neo is a free, open-source Xposed module for Android that adds {{COUNT}} settings to WhatsApp and WhatsApp Business, for privacy, messages, media and themes. It hooks the official app while it runs and is not a modified WhatsApp APK.
+
+- Requires: a rooted phone with Android 9 or newer, and Vector or LSPosed
+- Works with: WhatsApp and WhatsApp Business {{OLDEST}} to {{NEWEST}}
+- Version: {{VERSION}}
+- License: GPL-3.0
+- Maintainer: yadavnikhil03
+- Origin: a separately maintained fork of WaEnhancer by Dev4Mod
+- Risk: modifying WhatsApp can get an account banned
+- Not affiliated with WhatsApp or Meta
+
+What it does: hides blue ticks, typing, recording and status views; freezes last seen; keeps deleted messages; shows the history of edited messages; downloads statuses and view once media; sends HD photos and videos; transcribes voice messages; dictates text; records calls; applies CSS themes.
+
+## Links
+
+- [Website]({{URL}}): overview and a searchable list of every setting
+- [Download](https://github.com/yadavnikhil03/WaEnhancer-Neo/releases/latest): signed APKs
+- [Source code](https://github.com/yadavnikhil03/WaEnhancer-Neo): Kotlin, with build instructions
+- [Report a problem](https://github.com/yadavnikhil03/WaEnhancer-Neo/issues)
+- [Theme reference](https://github.com/yadavnikhil03/WaEnhancer-Neo/blob/master/Theme.md): CSS selectors and properties
+- [Full text]({{URL}}llms-full.txt): this page plus all settings, questions and guides
+
+## Guides
+
+[[GUIDES]]

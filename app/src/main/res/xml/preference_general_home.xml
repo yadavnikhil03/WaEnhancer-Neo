@@ -94,6 +94,12 @@
 
         <EditTextPreference
             app:iconSpaceReserved="false"
+            app:key="time_pattern"
+            app:summary="@string/time_pattern_sum"
+            app:title="@string/time_pattern" />
+
+        <EditTextPreference
+            app:iconSpaceReserved="false"
             android:defaultValue="[TIME]"
             app:key="text_in_hour"
             app:summary="@string/textonahora_sum"

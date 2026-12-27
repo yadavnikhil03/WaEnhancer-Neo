@@ -702,6 +702,18 @@ object Unobfuscator {
     }
 
     @JvmStatic
+    @Throws(Exception::class)
+    fun loadMediaDownloadResponseMethod(classLoader: ClassLoader): Method {
+        return UnobfuscatorCache.getInstance().getMethod(classLoader) {
+            findFirstMethodUsingStrings(
+                classLoader,
+                StringMatchType.Contains,
+                "TigonMediaDownload/getDownloadResponse failed; url="
+            ) ?: throw NoSuchMethodException("MediaDownloadResponse method not found")
+        }
+    }
+
+    @JvmStatic
     fun loadCallingIncomingPushMethod(classLoader: ClassLoader): Method? {
         return runCatching {
             UnobfuscatorCache.getInstance().getMethod(classLoader) {
