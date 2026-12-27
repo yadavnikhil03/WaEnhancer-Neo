@@ -78,8 +78,6 @@ class ShowEditMessage(loader: ClassLoader, preferences: SharedPreferences) :
             }
         }
 
-        val strEmoji = "\uD83D\uDCDD"
-
         ConversationItemListener.addListener(
             object : OnConversationItemListener {
                 override fun onItemBind(fMessage: FMessageWpp, view: ViewGroup) {
@@ -87,9 +85,7 @@ class ShowEditMessage(loader: ClassLoader, preferences: SharedPreferences) :
                         view.findViewById<View?>(Utils.getID("edit_label", "id")) as TextView?
                     if (textView != null) {
                         textView.paint.isUnderlineText = true
-                        if (!textView.text.toString().contains(strEmoji)) {
-                            textView.append(strEmoji)
-                        }
+                        showPencil(textView)
                         val messageId = fMessage.key.messageID
                         val rowId = fMessage.rowId
                         textView.setOnClickListener {
@@ -112,6 +108,17 @@ class ShowEditMessage(loader: ClassLoader, preferences: SharedPreferences) :
                 }
             }
         )
+    }
+
+    private fun showPencil(label: TextView) {
+        val pencil = label.compoundDrawablesRelative[2]
+            ?: label.context.getDrawable(R.drawable.ic_neo_pencil)?.mutate()?.also {
+                val size = Utils.dipToPixels(12)
+                it.setBounds(0, 0, size, size)
+                label.compoundDrawablePadding = Utils.dipToPixels(3)
+                label.setCompoundDrawablesRelative(null, null, it, null)
+            }
+        pencil?.setTint(label.currentTextColor)
     }
 
     @SuppressLint("SetTextI18n")
