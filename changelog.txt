@@ -1,5 +1,6 @@
 [NEO]
-* New package name, io.github.yadavnikhil03.neo: this version installs as a new app. Export your settings, uninstall the old version, install this one, import your settings and enable the module again in LSPosed or Vector. If you use Hide My App List, allow the new package name for WhatsApp there
+* First release of Neo as its own app, based on WaEnhancer. Versions now start at 1.0.0
+* New package name, io.github.yadavnikhil03.neo: it installs as a new app, also if you have Neo 1.7.2. Export your settings, uninstall the old version, install this one, import your settings and enable the module again in LSPosed or Vector. If you use Hide My App List, allow the new package name for WhatsApp there
 * New logo
 * New About screen, with the installed version, guides and releases
 * New "Report a problem" button on the About and crash report screens: opens the bug form with your versions and device already filled in
