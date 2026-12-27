@@ -27,6 +27,7 @@ SCREENS = [
 ]
 GUIDES = [
     "install",
+    "not-working",
     "hide-blue-ticks",
     "deleted-messages",
     "transcribe-voice-messages",
@@ -103,6 +104,32 @@ def expand_settings(body, groups):
         return f'<ul class="rows">{items}</ul>'
 
     return re.sub(r"\{\{settings:([^}]+)\}\}", rows, body)
+
+
+def expand_names(page, groups):
+    """Replaces [[name:Title]] with that title and counts them. An unknown name fails the build."""
+    titles = {title for _, items in groups for title, _ in items}
+    seen = set()
+
+    def name(match):
+        if match[1] not in titles:
+            raise SystemExit(f"template.html names a setting that does not exist: {match[1]}")
+        seen.add(match[1])
+        return html.escape(match[1])
+
+    page = re.sub(r"\[\[name:([^\]]+)\]\]", name, page)
+    return page.replace("{{SEEN}}", str(len(seen)))
+
+
+def render_wall(groups, rows=6):
+    """The moving rows of setting names. Neighbours come from different screens."""
+    titles = [title for _, items in groups for title, _ in items]
+    return "\n".join(
+        '<div class="line">'
+        + "".join(f"<span>{html.escape(title)}</span>" for title in titles[row::rows])
+        + "</div>"
+        for row in range(rows)
+    )
 
 
 def plain(fragment):
@@ -183,7 +210,8 @@ def main():
             if g["SLUG"] != skip
         )
 
-    page = fill(page, values | {"GUIDES": links("")})
+    page = expand_names(page, groups)
+    page = fill(page, values | {"GUIDES": links(""), "WALL": render_wall(groups)})
     faq = load_faq(page)
     page = page.replace("[[FAQ]]", faq_schema(faq))
 
@@ -198,7 +226,7 @@ def main():
         (DIST / guide["SLUG"] / "index.html").write_text(
             fill(layout, values | guide | {"BODY": body, "GUIDES": more}), encoding="utf8"
         )
-    for name in ("style.css", "app.js", "font.woff2", "OFL.txt"):
+    for name in ("style.css", "app.js", "header.js", "font.woff2", "OFL.txt"):
         shutil.copy(HERE / name, DIST)
     shutil.copytree(HERE / "img", DIST / "img")
     write_llms(values, groups, guides, faq)

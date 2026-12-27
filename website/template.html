@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WaEnhancer Neo: Xposed module for WhatsApp (LSPosed)</title>
-<meta name="description" content="Free, open-source Xposed module for WhatsApp and WhatsApp Business. {{COUNT}} settings: hide blue ticks and typing, keep deleted messages, save statuses, CSS themes. Needs root and LSPosed or Vector.">
+<title>WaEnhancer Neo: WhatsApp module for LSPosed and Xposed</title>
+<meta name="description" content="WaEnhancer Neo is a free, open-source fork of WaEnhancer for rooted phones. Hide blue ticks, keep deleted messages, save statuses and more. APK for WhatsApp {{OLDEST}} to {{NEWEST}}.">
 <meta name="google-site-verification" content="PlZSW9eA-4muhIxyh98Od1i1sLAYx6T8_HRyGAjzOzY">
 <link rel="canonical" href="{{URL}}">
 <link rel="alternate" type="text/plain" title="Text version for AI assistants" href="llms.txt">
-<meta name="theme-color" content="#b8f5b4">
+<meta name="theme-color" content="#e9ecec">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="WaEnhancer Neo">
 <meta property="og:title" content="WaEnhancer Neo: Xposed module for WhatsApp">
@@ -23,6 +23,7 @@
 <link rel="apple-touch-icon" href="img/icon.png">
 <link rel="preload" href="font.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("js")</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"WaEnhancer Neo","alternateName":["WaEnhancer-Neo","Wa Enhancer Neo"],"url":"{{URL}}"}
 </script>
@@ -36,81 +37,187 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<div class="hero">
+<svg class="defs" aria-hidden="true"><defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#27456b"/><stop offset=".45" stop-color="#d9776a"/><stop offset=".72" stop-color="#ffc98a"/></linearGradient>
+  <symbol id="tk" viewBox="0 0 18 11"><path d="M1 6l3.500 3.500L11.500 1.500M7.500 8.500l1 1L16.500 1.500"/></symbol>
+  <symbol id="bin" viewBox="0 0 16 16"><path d="M2.500 4h11M6 4V2.500h4V4M4 4l.7 9.500h6.600L12 4"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="share" viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M6 11v9h12v-9"/></symbol>
+  <symbol id="mic" viewBox="0 0 24 24"><path d="M12 4a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V7a3 3 0 0 1 3-3zM6 12a6 6 0 0 0 12 0M12 18v3"/></symbol>
+  <symbol id="photo" viewBox="0 0 320 240"><path fill="url(#sky)" d="M0 0h320v240H0z"/><circle cx="214" cy="126" r="25" fill="#fff0c9"/><path fill="#8d5468" d="M0 150l52-40 46 30 56-54 62 62 44-26 60 34v84H0z"/><path fill="#4d3a58" d="M0 178l70-24 74 26 82-30 94 32v58H0z"/><path fill="#ffdca6" d="M150 204h118l14 7H134z" opacity=".6"/><path fill="#251f36" d="M0 204q90-22 170 6t150 0v30H0zM40 206l10-44 10 44zM64 208l8-32 8 32zM22 208l7-28 7 28z"/></symbol>
+</defs></svg>
+
+<div class="studio" id="studio" data-scene="intro">
   <header>
-    <a class="brand" href="#main"><img src="img/icon.svg" alt="" width="36" height="36">WaEnhancer Neo</a>
+    <a class="brand" href="#main"><img src="img/icon.svg" alt="" width="36" height="36"><span>WaEnhancer Neo</span></a>
     <nav aria-label="Main">
+      <a href="#try">Features</a>
       <a href="#settings">Settings</a>
       <a href="#install">Install</a>
       <a href="https://github.com/yadavnikhil03/WaEnhancer-Neo">GitHub</a>
     </nav>
   </header>
-  <main id="main" class="opening">
-    <div class="offer">
-      <h1>More control over WhatsApp</h1>
-      <p>A free, open-source Xposed module with {{COUNT}} settings for privacy, messages, media and themes. For rooted Android phones.</p>
-      <p class="actions"><a class="button" href="#install">Install it</a><a class="button quiet" href="#settings">See every setting</a></p>
-    </div>
-    <img class="phone" src="img/privacy.webp" width="720" height="1600" alt="Privacy tab of WaEnhancer Neo, with switches for freezing last seen, hiding blue ticks and hiding delivery ticks" fetchpriority="high">
+  <main id="main" class="intro">
+    <h1>The WhatsApp you know, with {{COUNT}} more settings</h1>
+    <p>WaEnhancer Neo is a free, open-source Xposed module for the official WhatsApp on rooted Android phones.</p>
+    <p class="actions"><a class="button" href="#install">Install it</a><a class="button quiet" href="#try">See what it does</a></p>
   </main>
+  <div class="story">
+    <div class="hold" aria-hidden="true">
+      <div class="prop l p-ticks"><div class="big o">I have to tell the others tonight<svg class="tk"><use href="#tk"/></svg></div></div>
+      <div class="prop r p-typing"><div class="big dots"><i></i><i></i><i></i></div><p class="calm"><i></i>online</p></div>
+      <div class="prop l p-status"><div class="big views"><b>Viewed by <span class="off">4</span><span class="on">3</span></b><p><span class="ava">R</span>Ravi</p><p class="you"><span class="ava y">Y</span>You</p><p><span class="ava g">P</span>Priya</p></div></div>
+      <div class="prop r p-revoke"><div class="torn" id="torn"><div class="big">I got the job in Berlin!<svg class="bin"><use href="#bin"/></svg></div></div></div>
+      <div class="prop l p-edits"><div class="big was">Come at 7 and bring snacks</div><div class="big">Come at <ins>8</ins> and bring <ins>cake</ins></div></div>
+      <div class="prop r p-audio"><div class="wave"><i style="--h:22"></i><i style="--h:48"></i><i style="--h:80"></i><i style="--h:62"></i><i style="--h:95"></i><i style="--h:70"></i><i style="--h:38"></i><i style="--h:20"></i><i style="--h:44"></i><i style="--h:76"></i><i style="--h:100"></i><i style="--h:82"></i><i style="--h:54"></i><i style="--h:30"></i><i style="--h:24"></i><i style="--h:58"></i><i style="--h:88"></i><i style="--h:66"></i><i style="--h:40"></i><i style="--h:72"></i><i style="--h:92"></i><i style="--h:50"></i><i style="--h:28"></i><i style="--h:18"></i></div><p><span style="--n:0">I'm </span><span style="--n:1">on </span><span style="--n:2">the </span><span style="--n:3">train. </span><span style="--n:4">Can </span><span style="--n:5">you </span><span style="--n:6">pick </span><span style="--n:7">up </span><span style="--n:8">the </span><span style="--n:9">keys </span><span style="--n:10">before </span><span style="--n:11">six? </span></p></div>
+      <div class="prop l p-once"><span class="card"><svg class="ph" viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice"><use href="#photo"/></svg></span><span class="card"><svg class="ph" viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice"><use href="#photo"/></svg></span><span class="card"><svg class="ph" viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice"><use href="#photo"/></svg><span class="lock"><span class="one">1</span></span></span></div>
+      <div class="prop r p-hd"><span class="card"><svg class="ph" viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice"><use href="#photo"/></svg><span class="soft"><svg class="ph" viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice"><use href="#photo"/></svg></span></span></div>
+      <div class="prop l p-save"><span class="card"><svg class="ph" viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice"><use href="#photo"/></svg></span><span class="card alt"><svg class="ph" viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice"><use href="#photo"/></svg></span><span class="card"><svg class="ph" viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice"><use href="#photo"/></svg></span></div>
+      <div class="prop r p-react"><div class="big">We got the tickets!<span class="burst"><i style="--x:-120;--y:-150;--d:0">❤️</i><i style="--x:90;--y:-190;--d:60">❤️</i><i style="--x:170;--y:-70;--d:30">😂</i><i style="--x:-190;--y:-30;--d:90">❤️</i><i style="--x:130;--y:80;--d:120">❤️</i><i style="--x:-110;--y:130;--d:70">👍</i><i style="--x:10;--y:-240;--d:110">❤️</i><i style="--x:30;--y:170;--d:40">😮</i></span></div></div>
+      <div class="prop l p-bubbles"><div class="big">Which one do you like?</div><div class="big o">This one</div><div class="big">Send me the theme</div></div>
+      <div class="bits">
+        <span class="bit" style="--x:-1;--y:-3">This message was deleted</span>
+        <span class="bit g" style="--x:-1.32;--y:9">Seen? <svg class="tk"><use href="#tk"/></svg></span>
+        <span class="bit" style="--x:-.94;--y:19"><span class="wave"><i style="--h:22"></i><i style="--h:48"></i><i style="--h:80"></i><i style="--h:62"></i><i style="--h:95"></i><i style="--h:70"></i><i style="--h:38"></i><i style="--h:20"></i><i style="--h:44"></i><i style="--h:76"></i><i style="--h:100"></i><i style="--h:82"></i><i style="--h:54"></i><i style="--h:30"></i><i style="--h:24"></i><i style="--h:58"></i><i style="--h:88"></i><i style="--h:66"></i><i style="--h:40"></i><i style="--h:72"></i><i style="--h:92"></i><i style="--h:50"></i><i style="--h:28"></i><i style="--h:18"></i></span></span>
+        <span class="bit" style="--x:1.02;--y:-1"><b>Hide Typing</b><span class="fake"></span></span>
+        <span class="bit g" style="--x:1.36;--y:10">Row 3! <span>❤️</span></span>
+        <span class="bit" style="--x:.98;--y:20"><b>Audio transcription</b><span class="fake"></span></span>
+      </div>
+      <div class="tilt"><span class="edge" style="--z:8"></span><span class="edge" style="--z:7"></span><span class="edge" style="--z:6"></span><span class="edge" style="--z:5"></span><span class="edge" style="--z:4"></span><span class="edge" style="--z:3"></span><span class="edge" style="--z:2"></span><span class="edge" style="--z:1"></span><div class="phone"><div class="scr"><div class="stat"><span>19:41</span><i></i></div>
+        <div class="screen s-ticks"><div class="bar"><span class="ava y">Y</span><span><b>You</b><small>online</small></span></div><div class="log"><div class="msg">We got the tickets!<span class="t">17:40</span></div><div class="msg o">No way, how many?<span class="t">17:41 <svg class="tk"><use href="#tk"/></svg></span></div><div class="msg">Four. Row 3!<span class="t">17:41</span></div><div class="msg">Ravi wants to come too<span class="t">17:42</span></div><div class="msg o">Then we need a bigger car<span class="t">17:44 <svg class="tk"><use href="#tk"/></svg></span></div><div class="msg o">Are you coming on Saturday?<span class="t">18:02 <svg class="tk"><use href="#tk"/></svg></span></div><div class="msg o">I have to tell the others tonight<span class="t">18:02 <svg class="tk"><use href="#tk"/></svg></span></div></div></div>
+        <div class="screen s-typing"><div class="bar"><span class="ava y">Y</span><span><b>You</b><small><span class="off">typing…</span><span class="on">online</span></small></span></div><div class="log"><div class="msg o">Can you keep a secret?<span class="t">18:10 <svg class="tk"><use href="#tk"/></svg></span></div><div class="msg">Always<span class="t">18:10</span></div><div class="msg o">Really?<span class="t">18:11 <svg class="tk"><use href="#tk"/></svg></span></div><div class="msg">Tell me!<span class="t">18:11</span></div><div class="msg o">First tell me what you know<span class="t">18:12 <svg class="tk"><use href="#tk"/></svg></span></div><div class="msg dots"><i></i><i></i><i></i></div></div></div>
+        <div class="screen s-status full"><svg class="ph" viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice"><use href="#photo"/></svg><div class="bar"><span class="ava">M</span><span><b>My status</b><small>Today, 09:40</small></span></div><div class="views"><b>Viewed by <span class="off">4</span><span class="on">3</span></b><p><span class="ava">R</span>Ravi</p><p class="you"><span class="ava y">Y</span>You</p><p><span class="ava g">P</span>Priya</p><p><span class="ava r">S</span>Sam</p></div></div>
+        <div class="screen s-revoke"><div class="bar"><span class="ava ">M</span><span><b>Maya</b><small>online</small></span></div><div class="log"><div class="msg">Are you alone?<span class="t">18:16</span></div><div class="msg o">Yes, why?<span class="t">18:17 <svg class="tk"><use href="#tk"/></svg></span></div><div class="msg">I have news<span class="t">18:17</span></div><div class="msg o">Good news?<span class="t">18:18 <svg class="tk"><use href="#tk"/></svg></span></div><div class="msg">Very good<span class="t">18:19</span></div><div class="msg">Don't tell anyone yet<span class="t">18:20</span></div><div class="msg"><span class="swap"><span class="off gone">This message was deleted</span><span class="on">I got the job in Berlin!</span></span><span class="t">18:21 <svg class="bin"><use href="#bin"/></svg></span></div></div></div>
+        <div class="screen s-edits"><div class="bar"><span class="ava ">M</span><span><b>Maya</b><small>online</small></span></div><div class="log"><div class="msg o">What time tonight?<span class="t">18:29 <svg class="tk"><use href="#tk"/></svg></span></div><div class="msg">Let me check with Ravi<span class="t">18:30</span></div><div class="msg">Come at 8 and bring cake<span class="t">Edited 18:40</span></div><div class="msg o">I already bought snacks!<span class="t">18:44 <svg class="tk"><use href="#tk"/></svg></span></div></div><div class="sheet"><b>Edited History</b><p>Come at 7 and bring snacks<small>Original Message</small></p><p>Come at <del>7</del><ins>8</ins> and bring <del>snacks</del><ins>cake</ins><small>18:40</small></p></div></div>
+        <div class="screen s-audio"><div class="bar"><span class="ava ">M</span><span><b>Maya</b><small>online</small></span></div><div class="log"><div class="msg o">Did you leave already?<span class="t">17:05 <svg class="tk"><use href="#tk"/></svg></span></div><div class="msg">Yes, just now<span class="t">17:06</span></div><div class="msg o">Anything I can do?<span class="t">17:08 <svg class="tk"><use href="#tk"/></svg></span></div><div class="msg"><div class="wave"><i style="--h:22"></i><i style="--h:48"></i><i style="--h:80"></i><i style="--h:62"></i><i style="--h:95"></i><i style="--h:70"></i><i style="--h:38"></i><i style="--h:20"></i><i style="--h:44"></i><i style="--h:76"></i><i style="--h:100"></i><i style="--h:82"></i><i style="--h:54"></i><i style="--h:30"></i><i style="--h:24"></i><i style="--h:58"></i><i style="--h:88"></i><i style="--h:66"></i><i style="--h:40"></i><i style="--h:72"></i><i style="--h:92"></i><i style="--h:50"></i><i style="--h:28"></i><i style="--h:18"></i></div><div class="said"><p><span>I'm on the train. Can you pick up the keys before six?</span></p></div><span class="t">17:12</span></div></div></div>
+        <div class="screen s-once"><div class="bar"><span class="ava ">M</span><span><b>Maya</b><small>online</small></span></div><div class="log"><div class="msg">Guess where I am<span class="t">19:20</span></div><div class="msg o">At work?<span class="t">19:21 <svg class="tk"><use href="#tk"/></svg></span></div><div class="msg">Look<span class="t">19:22</span></div><div class="msg pic"><span class="shut"><span class="one">1</span>Opened</span><span class="open"><svg class="ph" viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice"><use href="#photo"/></svg></span><span class="t">19:22</span></div></div></div>
+        <div class="screen s-hd"><div class="bar"><span class="ava ">M</span><span><b>Maya</b><small>online</small></span></div><div class="log"><div class="msg">Do you have the photo from Sunday?<span class="t">19:30</span></div><div class="msg o">Which one?<span class="t">19:31 <svg class="tk"><use href="#tk"/></svg></span></div><div class="msg">The one with the sunset<span class="t">19:31</span></div><div class="msg o pic"><svg class="ph" viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice"><use href="#photo"/></svg><span class="t"><b class=hd>HD</b> 19:32 <svg class="tk"><use href="#tk"/></svg></span></div></div></div>
+        <div class="screen s-save full"><svg class="ph" viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice"><use href="#photo"/></svg><div class="bar"><span class="ava">M</span><span><b>Maya</b><small>Today, 09:40</small></span></div><p class="cap">Sunday was too short</p><div class="get"><span><svg><use href="#down"/></svg></span><span><svg><use href="#share"/></svg></span></div></div>
+        <div class="screen s-react"><div class="bar"><span class="ava ">M</span><span><b>Maya</b><small>online</small></span></div><div class="log"><div class="msg o">Any news?<span class="t">17:38 <svg class="tk"><use href="#tk"/></svg></span></div><div class="msg">Wait<span class="t">17:39</span></div><div class="msg">Wait...<span class="t">17:39</span></div><div class="msg liked">We got the tickets!<span class="t">17:40</span><span class="heart">❤️</span></div></div></div>
+        <div class="screen s-bubbles"><div class="bar"><span class="ava ">M</span><span><b>Maya</b><small>online</small></span></div><div class="log"><div class="msg">Which one do you like?<span class="t">19:36</span></div><div class="msg o">The first one<span class="t">19:37 <svg class="tk"><use href="#tk"/></svg></span></div><div class="msg">For the car?<span class="t">19:37</span></div><div class="msg o">For the chat!<span class="t">19:38 <svg class="tk"><use href="#tk"/></svg></span></div><div class="msg">Send me the theme<span class="t">19:39</span></div><div class="msg o">Coming!<span class="t">19:40 <svg class="tk"><use href="#tk"/></svg></span></div></div></div>
+        <div class="typ">Message</div>
+      </div></div></div>
+    </div>
+    <div class="gap"></div>
+    <section class="step r" style="--row:2" data-scene="ticks" id="try">
+      <div class="pin">
+      <h2>Read without telling</h2>
+      <p>This is Maya's phone. You open her messages when you want, and answer when you want. <a href="hide-blue-ticks/">How to hide blue ticks</a></p>
+      <label class="switch"><input class="sw" type="checkbox" role="switch" aria-describedby="d-ticks"><span><b>[[name:Hide Blue Ticks]]</b><small id="d-ticks"><span class="off">Blue ticks. Maya knows you read it.</span><span class="on">Still grey. Maya can't tell that you read it.</span></small></span></label>
+      </div>
+    </section>
+    <section class="step l" style="--row:3" data-scene="typing" id="show-typing">
+      <div class="pin">
+      <h2>Write, delete, write again</h2>
+      <p>Take ten minutes for one sentence. Nobody sees you typing.</p>
+      <label class="switch"><input class="sw" type="checkbox" role="switch" aria-describedby="d-typing"><span><b>[[name:Hide Typing]]</b><small id="d-typing"><span class="off">Maya watches you type.</span><span class="on">Maya only sees that you are online.</span></small></span></label>
+      </div>
+    </section>
+    <section class="step r" style="--row:4" data-scene="status" id="show-status">
+      <div class="pin">
+      <h2>Watch a status unseen</h2>
+      <p>This is the list under Maya's status. You watched it, too.</p>
+      <label class="switch"><input class="sw" type="checkbox" role="switch" aria-describedby="d-status"><span><b>[[name:Hide Status View]]</b><small id="d-status"><span class="off">You are on the list.</span><span class="on">You watched it, and you are not on the list.</span></small></span></label>
+      </div>
+    </section>
+    <section class="step l" style="--row:5" data-scene="revoke" id="show-revoke">
+      <div class="pin">
+      <h2>Deleted messages stay</h2>
+      <p>Someone deletes a message, and it puts itself back together for you. <a href="deleted-messages/">How to keep deleted messages</a></p>
+      <label class="switch"><input class="sw" type="checkbox" role="switch" aria-describedby="d-revoke"><span><b>[[name:Anti-Revoke Messages]]</b><small id="d-revoke"><span class="off">The message is gone.</span><span class="on">You can read it. The bin shows that it was deleted.</span></small></span></label>
+      </div>
+    </section>
+    <section class="step r" style="--row:6" data-scene="edits" id="show-edits">
+      <div class="pin">
+      <h2>See what was edited</h2>
+      <p>Tap "Edited" on a message to read every earlier version, with the changes marked.</p>
+      <label class="switch"><input class="sw" type="checkbox" role="switch" aria-describedby="d-edits"><span><b>[[name:Show Edited Message History]]</b><small id="d-edits"><span class="off">You only see that it was edited.</span><span class="on">You see what changed.</span></small></span></label>
+      </div>
+    </section>
+    <section class="step l" style="--row:7" data-scene="audio" id="show-audio">
+      <div class="pin">
+      <h2>Read voice messages</h2>
+      <p>The text appears under the message. It uses your own API key. <a href="transcribe-voice-messages/">How to transcribe</a></p>
+      <label class="switch"><input class="sw" type="checkbox" role="switch" aria-describedby="d-audio"><span><b>[[name:Audio transcription]]</b><small id="d-audio"><span class="off">You have to listen to it.</span><span class="on">You can read it, even in a meeting.</span></small></span></label>
+      </div>
+    </section>
+    <section class="step r" style="--row:8" data-scene="once" id="show-once">
+      <div class="pin">
+      <h2>View once, twice, always</h2>
+      <p>Open a view once photo as many times as you like.</p>
+      <label class="switch"><input class="sw" type="checkbox" role="switch" aria-describedby="d-once"><span><b>[[name:Unlimited View Once]]</b><small id="d-once"><span class="off">You opened it, and it is locked.</span><span class="on">You can open it again.</span></small></span></label>
+      </div>
+    </section>
+    <section class="step l" style="--row:9" data-scene="hd" id="show-hd">
+      <div class="pin">
+      <h2>Send the sharp photo</h2>
+      <p>Your photos go out in HD by default. There are settings for HD video and 60 fps, too.</p>
+      <label class="switch"><input class="sw" type="checkbox" role="switch" aria-describedby="d-hd"><span><b>[[name:HD Quality Images]]</b><small id="d-hd"><span class="off">WhatsApp sends the standard quality.</span><span class="on">The photo is sent in HD.</span></small></span></label>
+      </div>
+    </section>
+    <section class="step r" style="--row:10" data-scene="save" id="show-save">
+      <div class="pin">
+      <h2>Keep a status</h2>
+      <p>Download it or share it, with two buttons on the status itself.</p>
+      <label class="switch"><input class="sw" type="checkbox" role="switch" aria-describedby="d-save"><span><b>[[name:Download and Share Status]]</b><small id="d-save"><span class="off">The status is gone tomorrow.</span><span class="on">Save it before it is gone.</span></small></span></label>
+      </div>
+    </section>
+    <section class="step l" style="--row:11" data-scene="react" id="show-react">
+      <div class="pin">
+      <h2>Double&#8209;tap to react</h2>
+      <p>Send your favorite emoji with two taps. You choose which one.</p>
+      <label class="switch"><input class="sw" type="checkbox" role="switch" aria-describedby="d-react"><span><b>[[name:Enable Double Click to React]]</b><small id="d-react"><span class="off">Hold the message, then pick an emoji.</span><span class="on">Two taps, and it is sent.</span></small></span></label>
+      </div>
+    </section>
+    <section class="step r" style="--row:12" data-scene="bubbles" id="show-bubbles">
+      <div class="pin">
+      <h2>Make it look like yours</h2>
+      <p>Pick your bubble colors in the app, or restyle all of WhatsApp with a CSS theme. <a href="themes/">How to make a theme</a></p>
+      <label class="switch"><input class="sw" type="checkbox" role="switch" aria-describedby="d-bubbles"><span><b>[[name:Change Bubble Colors]]</b><small id="d-bubbles"><span class="off">The normal colors.</span><span class="on">Your colors.</span></small></span></label><div class="presets" id="presets" hidden><button type="button" data-colors="#f6d64f #ffffff #e58a1f" style="--a:#ffffff;--b:#e58a1f"><i></i><i></i>Taxi</button><button type="button" data-colors="#f3c4d3 #ffffff #a01650" style="--a:#ffffff;--b:#a01650"><i></i><i></i>Berry</button><button type="button" data-colors="#a9d3e6 #ffffff #0b4f78" style="--a:#ffffff;--b:#0b4f78"><i></i><i></i>Ocean</button><button type="button" data-colors="#33211a #5a3a2b #ff8a4c" style="--a:#5a3a2b;--b:#ff8a4c"><i></i><i></i>Ember</button></div>
+      </div>
+    </section>
+  </div>
 </div>
-
-<section class="statement">
-  <h2>You keep the official WhatsApp.</h2>
-  <p>WaEnhancer Neo is not a modified WhatsApp and does not replace yours. The module loads into the app you already have and changes how it behaves while it runs. Turn a setting off, restart WhatsApp, and that change is gone.</p>
-</section>
 
 <section class="privacy">
   <h2>Decide what other people see</h2>
-  <ul class="big">
+  <ul class="gone-words">
     <li>Blue ticks</li><li>Typing</li><li>Recording</li><li>Last seen</li><li>Status views</li><li>Delivery ticks</li>
   </ul>
-  <p>Hide each one separately, for everyone or for one contact. The ones you change most are on the first screen of the app. <a href="hide-blue-ticks/">How to hide blue ticks</a></p>
+  <p>Hide each one separately, for everyone or for one contact.</p>
 </section>
 
-<section class="split messages">
-  <img class="phone" src="img/search.webp" width="720" height="1600" loading="lazy" alt="Searching the app for the word deleted, with results such as Anti-Revoke Messages and Deleted Message Capture">
-  <div>
-    <h2>Deleted messages stay</h2>
-    <p>Keep messages, statuses and disappearing messages that the sender removed, and read the earlier versions of an edited one. <a href="deleted-messages/">How to keep deleted messages</a></p>
-    <p>Forward to more chats, pin more than three, react with a double tap, and translate with Google Translate.</p>
-  </div>
+<section class="things">
+  <h2>And the little things</h2>
+  <ul>
+    <li><label><span class="what"><b>[[name:Disable Pinned Chats Limit]]</b><small>Pin more than three chats.</small></span><span class="mini" aria-hidden="true"><span class="pins"><span class="ava " style="--n:0">M</span><span class="ava y" style="--n:1">R</span><span class="ava g" style="--n:2">P</span><span class="ava r" style="--n:3">S</span><span class="ava y" style="--n:4">L</span><span class="ava " style="--n:5">A</span><span class="ava g" style="--n:6">K</span></span></span><input class="sw" type="checkbox" role="switch"></label></li>
+    <li><label><span class="what"><b>[[name:Enable Google Translate]]</b><small>Translate messages with Google Translate.</small></span><span class="mini" aria-hidden="true"><span class="roll"><span lang="hi">कल मिलते हैं</span><span>See you tomorrow</span></span></span><input class="sw" type="checkbox" role="switch"></label></li>
+    <li><label><span class="what"><b>[[name:Dictate messages]]</b><small>Speak, and your words become text. Experimental.</small></span><span class="mini" aria-hidden="true"><span class="dict"><svg><use href="#mic"/></svg><span>Running late, start without me</span></span></span><input class="sw" type="checkbox" role="switch"></label></li>
+    <li><label><span class="what"><b>[[name:Enable Call Recording]]</b><small>Record voice and video calls as audio.</small></span><span class="mini" aria-hidden="true"><span class="rec"><i></i><span class="wave"><i style="--h:22"></i><i style="--h:48"></i><i style="--h:80"></i><i style="--h:62"></i><i style="--h:95"></i><i style="--h:70"></i><i style="--h:38"></i><i style="--h:20"></i><i style="--h:44"></i><i style="--h:76"></i><i style="--h:100"></i><i style="--h:82"></i><i style="--h:54"></i><i style="--h:30"></i><i style="--h:24"></i><i style="--h:58"></i><i style="--h:88"></i><i style="--h:66"></i><i style="--h:40"></i><i style="--h:72"></i><i style="--h:92"></i><i style="--h:50"></i><i style="--h:28"></i><i style="--h:18"></i></span></span></span><input class="sw" type="checkbox" role="switch"></label></li>
+    <li><label><span class="what"><b>[[name:Seconds on Timestamp]]</b><small>See the exact second.</small></span><span class="mini" aria-hidden="true"><span class="clock"><span id="hm">19:41</span><span class="sec" id="ss">:07</span></span></span><input class="sw" type="checkbox" role="switch"></label></li>
+    <li><label><span class="what"><b>[[name:Separate Groups]]</b><small>Give groups their own tab.</small></span><span class="mini" aria-hidden="true"><span class="tabs"><span>Chats</span><span>Groups</span></span></span><input class="sw" type="checkbox" role="switch"></label></li>
+    <li><label><span class="what"><b>[[name:Voice note noise suppression]]</b><small>Remove background noise while you record.</small></span><span class="mini" aria-hidden="true"><svg class="noise" viewBox="0 0 300 60"><path d="M0 30l6-14 6 25 5-20 7 13 6-24 6 38 7-29 5 17 7-22 6 31 7-17 6 9 6-24 7 34 6-25 6 14 7-18 6 26 6-21 7 12 6-22 7 32 6-23 6 15 7-20 6 28 6-22 7 13 6-17 7 25 6-23 6 16 7-20 6 24 6-18 7 11 6-16 7 21 6-18 6 13 7-9 8 5"/><path d="M0 30h50q10-26 20 0t20 0q10-26 20 0t20 0h40q10-20 20 0t20 0q10-26 20 0t20 0h50"/></svg></span><input class="sw" type="checkbox" role="switch"></label></li>
+  </ul>
 </section>
 
-<section class="media">
+<section class="app">
   <div>
-    <h2>Send it in full quality, save what you receive</h2>
-    <dl>
-      <div><dt>Photos and videos</dt><dd>HD by default, 60 fps, original resolution and a higher size limit.</dd></div>
-      <div><dt>Statuses and view once</dt><dd>Download them, and open view once media more than one time.</dd></div>
-      <div><dt>Voice messages</dt><dd>Read a transcript, dictate a message, change the speed and reduce noise. Transcription uses your own API key. <a href="transcribe-voice-messages/">How to transcribe</a></dd></div>
-      <div><dt>Calls</dt><dd>Record voice calls and choose who can call you.</dd></div>
-    </dl>
+    <h2>All in one app</h2>
+    <p>Find a setting by its name, turn it on, and restart WhatsApp. The settings you change most are on the first screen.</p>
   </div>
-  <img class="phone" src="img/media.webp" width="720" height="1600" loading="lazy" alt="Media tab of the app, with HD images, downloads and a video size limit slider">
-</section>
-
-<section class="themes">
-  <div>
-    <h2>Style WhatsApp with CSS</h2>
-    <p>Pick colors, bubbles and a wallpaper in the app, or write a theme. You can target any view by its ID, and share the result as a zip file.</p>
-    <p><a href="https://github.com/yadavnikhil03/WaEnhancer-Neo/blob/master/Theme.md">Read the theme guide</a></p>
+  <div class="fan" id="fan">
+    <img src="img/privacy.webp" width="720" height="1600" loading="lazy" decoding="async" alt="Privacy tab of WaEnhancer Neo, with switches for freezing last seen, hiding blue ticks and hiding delivery ticks">
+    <img src="img/media.webp" width="720" height="1600" loading="lazy" decoding="async" alt="Media tab of the app, with HD images, downloads and a video size limit slider">
+    <img src="img/search.webp" width="720" height="1600" loading="lazy" decoding="async" alt="Searching the app for the word deleted, with results such as Anti-Revoke Messages and Deleted Message Capture">
   </div>
-<pre tabindex="0" aria-label="Example theme"><code>/*
-author = "Your Name"
-change_colors = true
-<i style="--c:#9cd899"></i>primary_color = #9CD899
-<i style="--c:#151515"></i>background_color = #151515
-
-bubble_colors = true
-<i style="--c:#15531b"></i>bubble_right = #15531B
-<i style="--c:#2c2c33"></i>bubble_left = #2C2C33
-*/</code></pre>
 </section>
 
 <section class="settings" id="settings">
-  <h2>All {{COUNT}} settings</h2>
-  <p>This list is generated from the app's source code. Search it the way you would in the app.</p>
+  <h2>{{COUNT}} settings. You have seen {{SEEN}}.</h2>
+  <div class="wall" id="wall" aria-hidden="true">
+{{WALL}}
+  </div>
+  <p>Here are all of them. The list comes from the app's source code, so it is always complete.</p>
   <div class="search" hidden>
     <label for="q">Search settings</label>
     <input id="q" type="search" placeholder="Try: blue ticks" autocomplete="off" spellcheck="false">
@@ -120,6 +227,10 @@ bubble_colors = true
 {{SETTINGS}}
   </div>
   <button class="button more" type="button" hidden>Show all settings</button>
+</section>
+
+<section class="statement">
+  <p class="fill" id="fill">You keep the official WhatsApp. WaEnhancer Neo loads into the app you already have and changes how it behaves while it runs. Turn a setting off, restart WhatsApp, and that change is gone.</p>
 </section>
 
 <section class="install" id="install">
@@ -141,6 +252,7 @@ bubble_colors = true
     <details><summary>Does it work with WhatsApp Business?</summary><p>Yes. The standard build covers both apps. There is also a separate Business build.</p></details>
     <details><summary>WhatsApp updated and something stopped working. Why?</summary><p>Each version of the module supports a range of WhatsApp versions, now {{OLDEST}} to {{NEWEST}}. Newer versions can move the code that a setting depends on. The app shows whether your version is supported.</p></details>
     <details><summary>How is Neo related to WaEnhancer?</summary><p>Neo is a fork of WaEnhancer by Dev4Mod, maintained separately in its own repository. It has a redesigned app, its own fixes and its own builds. <a href="waenhancer-vs-neo/">See the differences</a></p></details>
+    <details><summary>What does "Bridge Failed" mean?</summary><p>WhatsApp could not connect to the module. Select the System Framework for it in LSPosed or Vector, then reboot. <a href="not-working/">More fixes when WaEnhancer is not working</a></p></details>
   </div>
 </section>
 
@@ -162,6 +274,7 @@ bubble_colors = true
   <p>WaEnhancer Neo is maintained by <a href="https://github.com/yadavnikhil03">yadavnikhil03</a>. Questions? Ask in the <a href="https://xdaforums.com/t/mod-xposed-9-waenhancer-neo-1-0-0-waenhancer-fork-with-a-redesigned-app-and-voice-transcription.4815142/">XDA thread</a>.</p>
   <p>Not affiliated with WhatsApp or Meta. WhatsApp is a trademark of its owner.</p>
 </footer>
+<script src="header.js" type="module"></script>
 <script src="app.js" defer></script>
 </body>
 </html>
