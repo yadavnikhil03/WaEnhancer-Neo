@@ -682,4 +682,5 @@
     <string name="receipt_time_ago">%s ago</string>
     <string name="download_cover_photo_question">Download the cover photo?</string>
     <string name="cover_photo_original_unavailable">Original not available, saving the image shown</string>
+    <string name="view_once_message">View once</string>
 </resources>

@@ -1,5 +1,5 @@
 [1.0.2]
-* View once voice messages now play in the chat instead of a full screen viewer, with "Unlimited View Once" enabled. With "Download View Once" also enabled, the download button is next to the time
+* View once voice messages now play in the chat instead of a full screen viewer, with "Unlimited View Once" enabled. An icon next to the time marks them. With "Download View Once" also enabled, the download button is next to the time
 * Automatic transcription now includes view once voice messages, with "Unlimited View Once" enabled
 
 [1.0.1]

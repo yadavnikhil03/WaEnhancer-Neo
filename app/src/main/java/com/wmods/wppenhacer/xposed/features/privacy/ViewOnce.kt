@@ -2,13 +2,19 @@ package com.wmods.wppenhacer.xposed.features.privacy
 
 import android.content.SharedPreferences
 import android.view.View
+import android.view.ViewGroup
 import android.widget.Adapter
+import android.widget.ImageView
+import android.widget.TextView
+import com.wmods.wppenhacer.R
 import com.wmods.wppenhacer.xposed.core.Feature
 import com.wmods.wppenhacer.xposed.core.components.FMessageWpp
 import com.wmods.wppenhacer.xposed.core.devkit.Unobfuscator
 import com.wmods.wppenhacer.xposed.core.devkit.Unobfuscator.getMethodDescriptor
 import com.wmods.wppenhacer.xposed.core.devkit.Unobfuscator.loadViewOnceMethod
+import com.wmods.wppenhacer.xposed.features.listeners.ConversationItemListener
 import com.wmods.wppenhacer.xposed.utils.ReflectionUtils
+import com.wmods.wppenhacer.xposed.utils.Utils
 import java.lang.reflect.Method
 import java.util.Collections
 import java.util.WeakHashMap
@@ -84,6 +90,28 @@ class ViewOnce(loader: ClassLoader, preferences: SharedPreferences) :
                 if (!playsInChat(message)) args[1] = null
             }
         }
+
+        // The normal voice row doesn't show that the message is view once.
+        ConversationItemListener.addListener { _, row ->
+            if (voiceRows.containsKey(row)) showViewOnceIcon(row)
+        }
+    }
+
+    private fun showViewOnceIcon(row: ViewGroup) {
+        val icon = row.findViewWithTag<ImageView>(ICON_TAG) ?: ImageView(row.context).apply {
+            tag = ICON_TAG
+            setImageResource(R.drawable.ic_view_once)
+            contentDescription = Utils.getString(R.string.view_once_message)
+            val dateWrapper =
+                row.findViewById<ViewGroup>(Utils.getID("date_wrapper", "id")) ?: return
+            val size = Utils.dipToPixels(16)
+            val params = ViewGroup.MarginLayoutParams(size, size)
+            params.marginEnd = Utils.dipToPixels(3)
+            dateWrapper.addView(this, 0, params)
+        }
+        // The icon is white, which can't be seen on a light bubble.
+        row.findViewById<TextView>(Utils.getID("date", "id"))
+            ?.let { icon.setColorFilter(it.currentTextColor) }
     }
 
     override fun getPluginName(): String {
@@ -92,5 +120,6 @@ class ViewOnce(loader: ClassLoader, preferences: SharedPreferences) :
 
     private companion object {
         const val STATE_UNOPENED = 0
+        const val ICON_TAG = "view_once_voice_icon"
     }
 }
