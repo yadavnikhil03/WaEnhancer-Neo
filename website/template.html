@@ -7,6 +7,7 @@
 <meta name="description" content="Free, open-source Xposed module for WhatsApp and WhatsApp Business. {{COUNT}} settings: hide blue ticks and typing, keep deleted messages, save statuses, CSS themes. Needs root and LSPosed or Vector.">
 <meta name="google-site-verification" content="PlZSW9eA-4muhIxyh98Od1i1sLAYx6T8_HRyGAjzOzY">
 <link rel="canonical" href="{{URL}}">
+<link rel="alternate" type="text/plain" title="Text version for AI assistants" href="llms.txt">
 <meta name="theme-color" content="#b8f5b4">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="WaEnhancer Neo">
@@ -26,7 +27,10 @@
 {"@context":"https://schema.org","@type":"WebSite","name":"WaEnhancer Neo","alternateName":["WaEnhancer-Neo","Wa Enhancer Neo"],"url":"{{URL}}"}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"WaEnhancer Neo","alternateName":"WaEnhancer-Neo","url":"{{URL}}","image":"{{URL}}img/social.png","screenshot":"{{URL}}img/privacy.webp","description":"Open-source Xposed module that adds privacy, message, media and theme settings to WhatsApp and WhatsApp Business.","applicationCategory":"UtilitiesApplication","operatingSystem":"Android 9 or newer","softwareVersion":"{{VERSION}}","license":"https://www.gnu.org/licenses/gpl-3.0.html","isBasedOn":"https://github.com/Waenhancer-Dev/WaEnhancer","sameAs":"https://github.com/yadavnikhil03/WaEnhancer-Neo","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"WaEnhancer Neo","alternateName":"WaEnhancer-Neo","url":"{{URL}}","image":"{{URL}}img/social.png","screenshot":"{{URL}}img/privacy.webp","description":"Open-source Xposed module that adds privacy, message, media and theme settings to WhatsApp and WhatsApp Business.","applicationCategory":"UtilitiesApplication","operatingSystem":"Android 9 or newer","softwareVersion":"{{VERSION}}","license":"https://www.gnu.org/licenses/gpl-3.0.html","isBasedOn":"https://github.com/Waenhancer-Dev/WaEnhancer","sameAs":"https://github.com/yadavnikhil03/WaEnhancer-Neo","downloadUrl":"https://github.com/yadavnikhil03/WaEnhancer-Neo/releases/latest","isAccessibleForFree":true,"author":{"@type":"Person","name":"yadavnikhil03","url":"https://github.com/yadavnikhil03"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<script type="application/ld+json">
+[[FAQ]]
 </script>
 </head>
 <body>
@@ -79,7 +83,7 @@
     <dl>
       <div><dt>Photos and videos</dt><dd>HD by default, 60 fps, original resolution and a higher size limit.</dd></div>
       <div><dt>Statuses and view once</dt><dd>Download them, and open view once media more than one time.</dd></div>
-      <div><dt>Voice messages</dt><dd>Read a transcript, change the speed and reduce noise. Transcription uses your own API key.</dd></div>
+      <div><dt>Voice messages</dt><dd>Read a transcript, dictate a message, change the speed and reduce noise. Transcription uses your own API key. <a href="transcribe-voice-messages/">How to transcribe</a></dd></div>
       <div><dt>Calls</dt><dd>Record voice calls and choose who can call you.</dd></div>
     </dl>
   </div>
@@ -122,7 +126,7 @@ bubble_colors = true
   <h2>Install</h2>
   <p>You need a rooted phone with Android 9 or newer, <a href="https://github.com/JingMatrix/Vector/releases">Vector</a> or <a href="https://lsposed.org/">LSPosed</a>, and WhatsApp or WhatsApp Business {{OLDEST}} to {{NEWEST}}.</p>
   <ol>
-    <li><b>Download the APK</b><span>From <a href="https://github.com/yadavnikhil03/WaEnhancer-Neo/releases">GitHub Releases</a>. Until the first release is out, use the latest <a href="https://github.com/yadavnikhil03/WaEnhancer-Neo/actions/workflows/ci.yml?query=is%3Asuccess+branch%3Amaster">automatic build</a>, which needs a GitHub account.</span></li>
+    <li><b>Download the APK</b><span>From <a href="https://github.com/yadavnikhil03/WaEnhancer-Neo/releases">GitHub Releases</a>.</span></li>
     <li><b>Install it</b><span>If you use the original WaEnhancer, export your settings and uninstall it first. Both have the same package name.</span></li>
     <li><b>Enable the module</b><span>In Vector or LSPosed, turn it on for WhatsApp and for the System Framework, then reboot.</span></li>
     <li><b>Open WhatsApp, then the module</b><span>A green check next to WhatsApp means it works. If not, run Root Diagnostics on the same screen, or see the <a href="install/">install guide</a>.</span></li>
@@ -136,7 +140,7 @@ bubble_colors = true
     <details><summary>Does it work without root?</summary><p>This project supports rooted phones with Vector or LSPosed. Other setups are not tested.</p></details>
     <details><summary>Does it work with WhatsApp Business?</summary><p>Yes. The standard build covers both apps. There is also a separate Business build.</p></details>
     <details><summary>WhatsApp updated and something stopped working. Why?</summary><p>Each version of the module supports a range of WhatsApp versions, now {{OLDEST}} to {{NEWEST}}. Newer versions can move the code that a setting depends on. The app shows whether your version is supported.</p></details>
-    <details><summary>How is Neo related to WaEnhancer?</summary><p>Neo is a fork of WaEnhancer by Dev4Mod, maintained separately in its own repository. It has a redesigned app, its own fixes and its own builds.</p></details>
+    <details><summary>How is Neo related to WaEnhancer?</summary><p>Neo is a fork of WaEnhancer by Dev4Mod, maintained separately in its own repository. It has a redesigned app, its own fixes and its own builds. <a href="waenhancer-vs-neo/">See the differences</a></p></details>
   </div>
 </section>
 

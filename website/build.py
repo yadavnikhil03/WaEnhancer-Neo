@@ -4,6 +4,7 @@ The settings list comes from the app's own preference XML, so it always matches 
 """
 import datetime
 import html
+import json
 import re
 import shutil
 import xml.etree.ElementTree as ET
@@ -24,7 +25,16 @@ SCREENS = [
     ("Status", "fragment_general"),
     ("General", "preference_general_home"),
 ]
-GUIDES = ["install", "hide-blue-ticks", "deleted-messages", "themes"]
+GUIDES = [
+    "install",
+    "hide-blue-ticks",
+    "deleted-messages",
+    "transcribe-voice-messages",
+    "themes",
+    "waenhancer-vs-neo",
+]
+# Not a secret: the website publishes it to prove that it sent the IndexNow request.
+INDEXNOW_KEY = "6cf655124e785858dd6b82244c9446b2"
 HIDDEN = {"video_call_screen_rec"}  # shown in the app as "coming soon"
 
 
@@ -95,6 +105,56 @@ def expand_settings(body, groups):
     return re.sub(r"\{\{settings:([^}]+)\}\}", rows, body)
 
 
+def plain(fragment):
+    """Turns the small set of HTML tags used on the website into Markdown."""
+    text = re.sub(r"<pre[^>]*><code>(.*?)</code></pre>", r"\n```css\n\1\n```\n", fragment, flags=re.S)
+    text = re.sub(r"<h2>(.*?)</h2>", r"\n### \1\n", text)
+    text = re.sub(r"</b><span>", ": ", text)
+    text = re.sub(r'<a href="(https?://[^"]+)">(.*?)</a>', r"[\2](\1)", text)
+    text = re.sub(r'<a href="(?:\.\./)?([^"]*)">(.*?)</a>', rf"[\2]({URL}\1)", text)
+    text = re.sub(r"<li>", "- ", text)
+    text = re.sub(r"</li>(?=<li>|- )", "\n", text)
+    text = re.sub(r"</?p>", "\n", text)
+    text = html.unescape(re.sub(r"<[^>]+>", "", text))
+    return re.sub(r"\n{3,}", "\n\n", text).strip()
+
+
+def load_faq(page):
+    pairs = re.findall(r"<summary>(.*?)</summary><p>(.*?)</p>", page)
+    return [(plain(question), plain(answer)) for question, answer in pairs]
+
+
+def faq_schema(faq):
+    entries = []
+    for question, answer in faq:
+        text = re.sub(r"\[(.*?)\]\(.*?\)", r"\1", answer)
+        entry = {"@type": "Answer", "text": text}
+        entries.append({"@type": "Question", "name": question, "acceptedAnswer": entry})
+    data = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": entries}
+    return json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+
+
+def write_llms(values, groups, guides, faq):
+    """Plain text versions of the website for AI assistants. See llmstxt.org."""
+    summary = fill((HERE / "llms.txt").read_text(encoding="utf8"), values)
+    guide_links = "\n".join(
+        f"- [{g['HEADING']}]({URL}{g['SLUG']}/): {g['DESCRIPTION']}" for g in guides
+    )
+    index = summary.replace("[[GUIDES]]", guide_links)
+    (DIST / "llms.txt").write_text(index, encoding="utf8")
+
+    parts = [index, "## Questions"]
+    parts += [f"### {question}\n\n{answer}" for question, answer in faq]
+    parts.append(f"## All {values['COUNT']} settings")
+    for label, items in groups:
+        rows = "\n".join(f"- {t}: {s}" if s else f"- {t}" for t, s in items)
+        parts.append(f"### {label}\n\n{rows}")
+    for guide in guides:
+        body = plain(fill(expand_settings(guide["BODY"], groups), values))
+        parts.append(f"## {guide['HEADING']}\n\n{body}")
+    (DIST / "llms-full.txt").write_text("\n\n".join(parts) + "\n", encoding="utf8")
+
+
 def main():
     gradle = (HERE.parent / "app/build.gradle.kts").read_text(encoding="utf8")
     versions = ET.parse(RES / "values/arrays.xml").getroot()
@@ -124,6 +184,8 @@ def main():
         )
 
     page = fill(page, values | {"GUIDES": links("")})
+    faq = load_faq(page)
+    page = page.replace("[[FAQ]]", faq_schema(faq))
 
     shutil.rmtree(DIST, ignore_errors=True)
     DIST.mkdir()
@@ -139,6 +201,8 @@ def main():
     for name in ("style.css", "app.js", "font.woff2", "OFL.txt"):
         shutil.copy(HERE / name, DIST)
     shutil.copytree(HERE / "img", DIST / "img")
+    write_llms(values, groups, guides, faq)
+    (DIST / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY)
     # Files that prove site ownership, such as googleXXXX.html, go in website/verify.
     if (HERE / "verify").is_dir():
         shutil.copytree(HERE / "verify", DIST, dirs_exist_ok=True)

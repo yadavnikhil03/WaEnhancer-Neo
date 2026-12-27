@@ -1,0 +1,19 @@
+title: Transcribe WhatsApp voice messages and dictate text (Xposed module)
+heading: Transcribe voice messages and dictate text
+description: Turn WhatsApp voice messages into text and dictate your own messages with the WaEnhancer Neo Xposed module, using AssemblyAI, Groq or your own server.
+---
+<p>WaEnhancer Neo connects WhatsApp's own transcription feature to a speech service that you choose. The same service can type messages that you speak. Both are in the <b>Media</b> tab.</p>
+<h2>Turn it on</h2>
+<ol>
+<li>Create an API key at AssemblyAI or Groq, or use your own server.</li>
+<li>Turn on <b>Audio transcription</b>, choose the provider and enter the key.</li>
+<li>Restart WhatsApp.</li>
+</ol>
+<h2>Options</h2>
+{{settings:Audio transcription|Automatic transcription|Dictate messages|Transcription Provider|Transcription language}}
+<h2>Use your own server</h2>
+<p>Choose <b>Custom server</b> as the provider. It works with services that accept the same requests as OpenAI's <code>/v1/audio/transcriptions</code>. The address must use HTTPS.</p>
+{{settings:Custom server address|Custom server API key|Custom server model}}
+<h2>Privacy</h2>
+<p>Voice messages are normally end-to-end encrypted. When you transcribe one, its audio is sent to the provider you selected, and that provider's terms and prices apply. With automatic transcription this happens for every voice message.</p>
+<p>New to the module? Start with the <a href="../install/">install guide</a>.</p>
