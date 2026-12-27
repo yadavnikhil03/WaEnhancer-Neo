@@ -21,7 +21,7 @@ description: How to install the WaEnhancer Neo Xposed module for WhatsApp with L
 <p>Run <b>Root Diagnostics</b> on the first screen of the app. It looks for the usual causes:</p>
 <ul>
 <li><b>Magisk DenyList.</b> If WhatsApp is on the list, LSPosed is not loaded into it. Remove WhatsApp from the list.</li>
-<li><b>Hide My App List.</b> If it hides WaEnhancer from WhatsApp, the two cannot connect. Remove that block and restart the phone.</li>
+<li><b>Hide My App List.</b> If it hides WaEnhancer from WhatsApp, the two cannot connect. Allow <code>io.github.yadavnikhil03.neo</code> for WhatsApp and restart the phone. A rule for the old package name does not cover the new one.</li>
 <li><b>SELinux policy.</b> Root Diagnostics reports problems with the policy.</li>
 </ul>
 <p>Also check that both WhatsApp and the System Framework are selected for the module, and that your WhatsApp version is supported.</p>
