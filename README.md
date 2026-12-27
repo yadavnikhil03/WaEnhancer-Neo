@@ -138,6 +138,8 @@ Without these, release APKs get a temporary key and users have to uninstall befo
 
 </details>
 
+To test a build on a phone that has a published release, run `powershell -ExecutionPolicy Bypass -File scripts\test-build.ps1`. It signs the APK on your PC with the release key and checks the signature.
+
 To preview the website, run `python website/build.py` and then `python -m http.server -d website/dist`.
 
 ## Credits
