@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 280" width="840" height="280" role="img" aria-labelledby="t">
-<title id="t">143 downloads since 27 Dec 2026: 28 GitHub · 115 LSPosed</title>
+<title id="t">266 downloads since 27 Dec 2026: 55 GitHub · 211 LSPosed</title>
 <style>
 text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;fill:#0c1f0e}
 .total{font-weight:800;font-size:104px;letter-spacing:-.04em}
@@ -16,9 +16,9 @@ text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-
 </style>
 <defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2e6c31" stop-opacity=".42"/><stop offset="1" stop-color="#2e6c31" stop-opacity=".04"/></linearGradient></defs>
 <rect width="840" height="280" rx="28" fill="#b8f5b4"/>
-<text x="38" y="130" class="total">143</text>
+<text x="38" y="130" class="total">266</text>
 <text x="44" y="172" class="name">downloads</text>
-<text x="44" y="206" class="note">28 GitHub · 115 LSPosed</text>
+<text x="44" y="206" class="note">55 GitHub · 211 LSPosed</text>
 
 <path d="M400 212H796" stroke="#0c1f0e" stroke-opacity=".25"/>
 <path class="area" d="M400.0 212.0L796.0 56.0V212H400Z"/>
