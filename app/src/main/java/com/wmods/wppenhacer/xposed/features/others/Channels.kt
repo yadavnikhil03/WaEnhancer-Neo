@@ -47,7 +47,13 @@ class Channels(loader: ClassLoader, preferences: SharedPreferences) : Feature(lo
                 dataExtra.putBoolean("isArgs", false)
                 val listArgs =
                     ReflectionUtils.findInstancesOfType(args, List::class.javaObjectType)
-                if (listArgs.isEmpty()) return@before
+                if (listArgs.isEmpty()) {
+                    // Without this state WhatsApp leaves out the whole recommendations section.
+                    val state = args.firstOrNull() ?: return@before
+                    ReflectionUtils.getFieldByType(state.javaClass, removeChannelRecClass)
+                        ?.apply { isAccessible = true }?.set(state, null)
+                    return@before
+                }
                 val list = listArgs.first().second
                 val index = listArgs.first().first
                 val arrList = ArrayList(list)
@@ -67,7 +73,12 @@ class Channels(loader: ClassLoader, preferences: SharedPreferences) : Feature(lo
                 val isArg = dataExtra.getBoolean("isArgs", false)
                 if (!isArg) {
                     val list = result as? java.util.ArrayList<*> ?: return@after
-                    val arrList = ArrayList(list)
+                    val arrList = ArrayList<Any?>(list)
+                    if (channels) {
+                        // Channels are the last section, so everything from their header on goes.
+                        val header = arrList.indexOfFirst(headerChannelItem::isInstance)
+                        if (header >= 0) arrList.subList(header, arrList.size).clear()
+                    }
                     removeItems(
                         arrList,
                         channels,

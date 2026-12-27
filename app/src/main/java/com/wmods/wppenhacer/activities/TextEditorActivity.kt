@@ -121,7 +121,10 @@ class TextEditorActivity : BaseActivity() {
         if (wv != null) {
             wv.evaluateJavascript("getTextareaContent();") { content ->
                 // The result is a JSON string literal, so let the JSON parser undo the escapes.
-                future.complete(JSONArray("[$content]").optString(0, null))
+                // It is null when the page is not ready.
+                val text = JSONArray("[$content]").opt(0) as? String
+                // The highlighter ends the text with a zero-width space after a line break.
+                future.complete(text?.removeSuffix("\u200B"))
             }
         } else {
             future.completeExceptionally(Exception("WebView is null"))

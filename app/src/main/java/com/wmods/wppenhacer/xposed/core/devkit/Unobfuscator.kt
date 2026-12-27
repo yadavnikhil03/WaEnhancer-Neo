@@ -2358,7 +2358,20 @@ object Unobfuscator {
                 }
             }
             if (method.isEmpty()) throw RuntimeException("ListUpdateItems method not found")
-            method[0].getMethodInstance(classLoader)
+            val submit = method.firstOrNull { it.paramTypeNames.contains("java.lang.Runnable") }
+                ?: method[0]
+            val submitMethod = submit.getMethodInstance(classLoader)
+            if (submitMethod.returnType != Void.TYPE ||
+                submitMethod.parameterTypes.any { List::class.java.isAssignableFrom(it) }
+            ) return@getMethod submitMethod
+            // WhatsApp 2.27.1.71 passes a state object, and another method turns it into the list.
+            val stateType = submitMethod.parameterTypes.first()
+            submit.invokes.firstOrNull {
+                it.declaredClassName == submit.declaredClassName &&
+                    it.returnTypeName == "java.util.ArrayList" &&
+                    it.paramTypeNames.firstOrNull() == stateType.name
+            }?.getMethodInstance(classLoader)
+                ?: throw RuntimeException("ListUpdateItems builder not found")
         }
     }
 
@@ -2750,13 +2763,19 @@ object Unobfuscator {
     fun loadMessageChangedNotifyMethods(classLoader: ClassLoader): Array<Method> {
         return UnobfuscatorCache.getInstance().getMethods(classLoader) {
             val fMessageName = loadFMessageClass(classLoader).name
-            val notify = bridge.findMethod {
-                matcher {
-                    paramTypes(fMessageName, "int")
-                    returnType = "void"
-                    usingStrings("MessageObservers/notifyMessageChanged ")
-                }
-            }.singleOrNull()?.getMethodInstance(classLoader)
+            // WhatsApp 2.27.1.71 has no log in the notifier, but its main observer gets the same calls.
+            val notify = listOf(
+                "MessageObservers/notifyMessageChanged ",
+                "MainMessageObserver/onMessageChanged "
+            ).firstNotNullOfOrNull { log ->
+                bridge.findMethod {
+                    matcher {
+                        paramTypes(fMessageName, "int")
+                        returnType = "void"
+                        usingStrings(log)
+                    }
+                }.singleOrNull()
+            }?.getMethodInstance(classLoader)
                 ?: throw NoSuchMethodException("NotifyMessageChanged method not found")
             val bulk = notify.declaringClass.declaredMethods.singleOrNull {
                 it.returnType == Void.TYPE && it.parameterTypes.contentEquals(

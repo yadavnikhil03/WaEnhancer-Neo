@@ -299,7 +299,8 @@ class AudioTranscript(
     }
 
     private fun getWordTiming(wordObject: JSONObject, provider: String): WordTiming {
-        return if (provider == TranscriptionClient.PROVIDER_GROQ) {
+        return if (provider != TranscriptionClient.PROVIDER_ASSEMBLY_AI) {
+            // Groq and other OpenAI-compatible servers use seconds, AssemblyAI milliseconds.
             WordTiming(
                 startMs = (wordObject.getDouble(JSON_START) * MILLISECONDS_IN_SECOND).toInt(),
                 endMs = (wordObject.getDouble(JSON_END) * MILLISECONDS_IN_SECOND).toInt()

@@ -19,6 +19,7 @@ What it does: hides blue ticks, typing, recording and status views; freezes last
 - [Download](https://github.com/yadavnikhil03/WaEnhancer-Neo/releases/latest): signed APKs
 - [Source code](https://github.com/yadavnikhil03/WaEnhancer-Neo): Kotlin, with build instructions
 - [Report a problem](https://github.com/yadavnikhil03/WaEnhancer-Neo/issues)
+- [XDA thread](https://xdaforums.com/t/mod-xposed-9-waenhancer-neo-1-0-0-waenhancer-fork-with-a-redesigned-app-and-voice-transcription.4815142/): questions and discussion
 - [Theme reference](https://github.com/yadavnikhil03/WaEnhancer-Neo/blob/master/Theme.md): CSS selectors and properties
 - [Full text]({{URL}}llms-full.txt): this page plus all settings, questions and guides
 

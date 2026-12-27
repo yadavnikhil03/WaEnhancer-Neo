@@ -40,6 +40,7 @@ import com.wmods.wppenhacer.ui.fragments.base.BaseFragment
 import com.wmods.wppenhacer.utils.FilePicker
 import com.wmods.wppenhacer.utils.RootDiagnostics
 import com.wmods.wppenhacer.xposed.core.FeatureLoader
+import com.wmods.wppenhacer.xposed.core.SupportedVersions
 import com.wmods.wppenhacer.xposed.utils.Utils
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -232,7 +233,7 @@ class HomeFragment : BaseFragment() {
     }
 
     private fun isSupportedVersion(version: String?, supportedVersions: List<String>): Boolean =
-        version != null && supportedVersions.any { version.startsWith(it.replace(".xx", "")) }
+        version != null && SupportedVersions.contains(supportedVersions, version)
 
     private fun showDeviceInfo() {
         binding.deviceInfo.text = getString(

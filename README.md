@@ -10,7 +10,7 @@
 
 An open-source Xposed module that adds privacy, message, media and theme settings to WhatsApp and WhatsApp Business. It hooks the official app at runtime, so there is no modified WhatsApp APK.
 
-**[Website](https://yadavnikhil03.github.io/WaEnhancer-Neo/)** · **[All settings](https://yadavnikhil03.github.io/WaEnhancer-Neo/#settings)** · **[Install](#install)** · **[Development](#development)** · **[Theme guide](Theme.md)**
+**[Website](https://yadavnikhil03.github.io/WaEnhancer-Neo/)** · **[All settings](https://yadavnikhil03.github.io/WaEnhancer-Neo/#settings)** · **[Install](#install)** · **[Development](#development)** · **[Theme guide](Theme.md)** · **[XDA thread](https://xdaforums.com/t/mod-xposed-9-waenhancer-neo-1-0-0-waenhancer-fork-with-a-redesigned-app-and-voice-transcription.4815142/)**
 
 > [!WARNING]
 > Modifying WhatsApp can get your account banned. Use it at your own risk.
@@ -144,7 +144,7 @@ To preview the website, run `python website/build.py` and then `python -m http.s
 
 ## Credits
 
-WaEnhancer Neo is developed and maintained independently by [yadavnikhil03](https://github.com/yadavnikhil03) and its [contributors](https://github.com/yadavnikhil03/WaEnhancer-Neo/graphs/contributors). Report problems in [this repository](https://github.com/yadavnikhil03/WaEnhancer-Neo/issues).
+WaEnhancer Neo is developed and maintained independently by [yadavnikhil03](https://github.com/yadavnikhil03) and its [contributors](https://github.com/yadavnikhil03/WaEnhancer-Neo/graphs/contributors). Report problems in [this repository](https://github.com/yadavnikhil03/WaEnhancer-Neo/issues), and ask questions in the [XDA thread](https://xdaforums.com/t/mod-xposed-9-waenhancer-neo-1-0-0-waenhancer-fork-with-a-redesigned-app-and-voice-transcription.4815142/).
 
 It started from [WaEnhancer](https://github.com/Waenhancer-Dev/WaEnhancer) by [Dev4Mod](https://github.com/Dev4Mod) and its contributors, and much of the module is their work.
 
