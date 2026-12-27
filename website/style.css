@@ -113,4 +113,23 @@ footer p{margin:0}
  .split>div{order:-1}.media .phone{margin:0 auto -48%}.media dl{margin-bottom:16px}
 }
 @media (max-width:480px){.media dl{grid-template-columns:1fr;gap:22px}.brand{font-size:1rem}nav a[href$="#settings"]{display:none}}
+/* Motion. Text is readable without it, and app.js adds .play when a section comes into view. */
+@media (prefers-reduced-motion:no-preference){
+ :root{--out:cubic-bezier(.16,1,.3,1);interpolate-size:allow-keywords}
+ .button{transition:background .2s,transform .2s var(--out)}.button:active{transform:scale(.97)}
+ .opening .phone{animation:rise 1.1s var(--out)}
+ .messages.play h2{animation:revoke 2.2s ease-in-out .25s}
+ .themes.play pre i{animation:swatch .55s var(--out) backwards}
+ .themes.play pre i:nth-of-type(1){animation-delay:.15s}.themes.play pre i:nth-of-type(2){animation-delay:.3s}
+ .themes.play pre i:nth-of-type(3){animation-delay:.45s}.themes.play pre i:nth-of-type(4){animation-delay:.6s}
+ details::details-content{height:0;overflow:clip;transition:height .3s var(--out),content-visibility .3s allow-discrete}
+ details[open]::details-content{height:auto}
+ @supports (animation-timeline:view()){
+  .media .phone{animation:lift linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
+ }
+}
+@keyframes rise{from{transform:translateY(90px)}}
+@keyframes lift{from{transform:translateY(22%)}}
+@keyframes revoke{0%,100%{opacity:1}30%,55%{opacity:.12}}
+@keyframes swatch{from{transform:scale(0)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
