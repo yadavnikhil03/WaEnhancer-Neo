@@ -867,13 +867,13 @@ object Unobfuscator {
                 StringMatchType.EndsWith,
                 ".ViewOnceAudioFragment"
             )
-            // The full screen viewer shows the normal voice row.
+            // The full screen viewer shows the normal voice row. Some versions rename the viewer's
+            // methods, so this can't look for onViewCreated.
             val rowConstructor = bridge.findMethod {
                 matcher {
                     declaredClass(viewerFragment.name)
-                    name = "onViewCreated"
                 }
-            }.single().invokes.first { invoke ->
+            }.flatMap { it.invokes }.first { invoke ->
                 invoke.isConstructor && invoke.getConstructorInstance(classLoader).let { constructor ->
                     View::class.java.isAssignableFrom(constructor.declaringClass) &&
                             constructor.parameterTypes.any { messageClass.isAssignableFrom(it) }
