@@ -80,13 +80,16 @@ class AudioTranscript(
     private fun transcribeAutomatically() {
         val isEligible = Unobfuscator.loadTranscriptionEligibleMethod(classLoader)
             .apply { isAccessible = true }
+        // They are then shown in the chat like other voice messages, see ViewOnce.
+        val includeViewOnceVoice = xprefs.getBoolean("viewonce", false)
 
         Unobfuscator.loadShouldAutoTranscribeMethod(classLoader).hook {
             after {
                 if (result == true) return@after
                 val message = args[0] ?: return@after
                 val fMessage = FMessageWpp(message)
-                if (fMessage.isViewOnce) return@after
+                val isIncluded = !fMessage.isViewOnce || (includeViewOnceVoice && fMessage.isViewOnceVoice)
+                if (!isIncluded) return@after
                 val eligible = isEligible.invoke(instance, message, true) as? Boolean ?: return@after
                 if (eligible) queuedMessages.put(fMessage.key.messageID, true)
                 result = eligible
