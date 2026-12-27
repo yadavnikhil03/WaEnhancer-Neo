@@ -2,8 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [master, dev]
-    paths-ignore: ['**.md', 'website/**', '.github/workflows/website.yml']
+    branches: [master]
+    # Keep in step with the list in "Check for app changes".
+    paths-ignore: ['**.md', 'website/**', 'scripts/downloads.py', '.github/workflows/website.yml', '.github/workflows/downloads.yml']
   pull_request:
   workflow_dispatch:
 
@@ -23,8 +24,23 @@ jobs:
       - uses: actions/checkout@v7
         with:
           submodules: recursive
+          fetch-depth: 2
+
+      # master requires this job, so it has to run and pass even when there is
+      # nothing to build. A pull request is checked out as a merge commit, and
+      # its first parent is the target branch.
+      - name: Check for app changes
+        id: changes
+        run: |
+          app=true
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            files=$(git diff --name-only HEAD^1 HEAD -- . ':!*.md' ':!website' ':!scripts/downloads.py' ':!.github/workflows/website.yml' ':!.github/workflows/downloads.yml')
+            [ -n "$files" ] || app=false
+          fi
+          echo "app=$app" >> "$GITHUB_OUTPUT"
 
       - name: Set up JDK 21
+        if: steps.changes.outputs.app == 'true'
         uses: actions/setup-java@v5.6.0
         with:
           java-version: '21'
@@ -32,11 +48,13 @@ jobs:
           cache: gradle
 
       - name: Run unit tests and build debug APKs
+        if: steps.changes.outputs.app == 'true'
         run: |
           chmod +x gradlew
           ./gradlew testWhatsappDebugUnitTest assembleWhatsappDebug assembleBusinessDebug
 
       - name: Upload debug APKs
+        if: steps.changes.outputs.app == 'true'
         uses: actions/upload-artifact@v7
         with:
           name: WaEnhancer-debug-${{ github.sha }}
