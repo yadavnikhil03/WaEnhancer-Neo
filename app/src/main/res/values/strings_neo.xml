@@ -10,10 +10,12 @@
     <string name="open">Open</string>
     <string name="restart_sent">Restarting WhatsApp</string>
     <string name="module_disabled_help">Enable it in LSPosed or Vector for WhatsApp and the System Framework, then reboot.</string>
+    <string name="app_state_checking">Checking connection…</string>
     <string name="app_state_inactive">Not connected. Open the app; if this stays, enable the module for it in LSPosed.</string>
     <string name="device_info">Device info</string>
-    <string name="device_info_value">%1$s %2$s · Android %3$s (SDK %4$d)</string>
-    <string name="supported_versions_s">Supported %1$s versions: %2$s</string>
+    <string name="device_model_value" translatable="false">%1$s %2$s</string>
+    <string name="android_version_value" translatable="false">%1$s (SDK %2$d)</string>
+    <string name="supported_versions">Supported: %1$s</string>
 
     <string name="reset_confirm_title">Reset all settings?</string>
     <string name="reset_confirm_message">Every option returns to its default. Export a backup first if you want to keep your current settings.</string>
@@ -56,4 +58,11 @@
     <string name="transcription_language_sum">Language code such as en, hi or pt. Leave empty to detect it automatically</string>
     <string name="time_pattern">Custom time format</string>
     <string name="time_pattern_sum">For example HH:mm:ss or dd/MM HH:mm. Replaces the two options above. Leave empty to turn it off</string>
+    <string name="color_preset_mono">Black and white</string>
+    <string name="looks">Looks</string>
+    <string name="looks_sum">One tap sets the colors, bubbles and bottom bar of WhatsApp. You can still change every single setting below.</string>
+    <string name="looks_own">Your setup</string>
+    <string name="looks_restart">Restart WhatsApp to see the new look.</string>
+    <string name="ios_style">iOS style</string>
+    <string name="ios_style_sum">Gives all screens of WhatsApp the look of iOS: font, large titles, glass buttons, switches, round bubbles, list lines and message field</string>
 </resources>

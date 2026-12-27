@@ -4,6 +4,7 @@
     android:layout_height="wrap_content"
     android:layout_marginTop="14dp"
     android:orientation="horizontal"
+    android:paddingHorizontal="8dp"
     android:paddingTop="6dp"
     android:paddingBottom="4dp">
 
@@ -11,8 +12,7 @@
         android:id="@+id/sectionTitle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:textAppearance="?textAppearanceLabelLarge"
-        android:textColor="?attr/colorPrimary"
-        android:textStyle="bold" />
+        android:textAppearance="?textAppearanceTitleLarge"
+        android:textColor="?attr/colorOnSurface" />
 
 </LinearLayout>

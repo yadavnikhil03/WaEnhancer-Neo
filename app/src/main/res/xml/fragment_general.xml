@@ -4,19 +4,19 @@
 
     <Preference
         app:fragment="com.wmods.wppenhacer.ui.fragments.GeneralFragment$HomeGeneralPreference"
-        app:icon="@drawable/ic_round_settings_24"
+        app:icon="@drawable/nav_general_outline"
         app:summary="@string/section_general_home_sum"
         app:title="@string/general" />
 
     <Preference
         app:fragment="com.wmods.wppenhacer.ui.fragments.GeneralFragment$HomeScreenGeneralPreference"
-        app:icon="@drawable/ic_home_black_24dp"
+        app:icon="@drawable/nav_home_outline"
         app:summary="@string/section_homescreen_sum"
         app:title="@string/home_screen" />
 
     <Preference
         app:fragment="com.wmods.wppenhacer.ui.fragments.GeneralFragment$ConversationGeneralPreference"
-        app:icon="@drawable/ic_general"
+        app:icon="@drawable/ic_chat"
         app:summary="@string/section_conversation_sum"
         app:title="@string/conversation" />
 

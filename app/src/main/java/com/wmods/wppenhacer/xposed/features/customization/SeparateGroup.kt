@@ -4,10 +4,13 @@ import android.annotation.SuppressLint
 import android.content.SharedPreferences
 import android.os.Bundle
 import android.view.MenuItem
+import android.view.ViewGroup
 import android.widget.BaseAdapter
 import com.highcapable.kavaref.KavaRef.Companion.resolve
 import com.highcapable.yukihookapi.extension.kavaref.hook
 import com.wmods.wppenhacer.xposed.core.Feature
+import com.wmods.wppenhacer.xposed.core.ViewHookDispatcher
+import com.wmods.wppenhacer.xposed.core.WppCore
 import com.wmods.wppenhacer.xposed.core.components.FMessageWpp
 import com.wmods.wppenhacer.xposed.core.components.WaContactWpp
 import com.wmods.wppenhacer.xposed.core.db.MessageStore
@@ -24,6 +27,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.luckypray.dexkit.query.enums.StringMatchType
 import java.lang.ref.WeakReference
+import java.util.WeakHashMap
 import java.util.concurrent.ConcurrentHashMap
 import java.util.function.Predicate
 import java.util.regex.Pattern
@@ -37,6 +41,9 @@ class SeparateGroup(loader: ClassLoader, preferences: SharedPreferences) :
 
     @Volatile
     private var unreadChatsSnapshot: List<Any>? = null
+
+    private val switches = WeakHashMap<Any, HomeChatSwitch>()
+    private var lastCounts: UnseenChatCounts? = null
 
     companion object {
         const val CHATS = 200
@@ -119,6 +126,52 @@ class SeparateGroup(loader: ClassLoader, preferences: SharedPreferences) :
 
         // Modifying tab list order
         hookTabList()
+
+        // The tab stays when the switch cannot be shown
+        runCatching { hookSwitch() }.onFailure { logDebug(it) }
+    }
+
+    private fun hookSwitch() {
+        val pagerClass = WppCore.tabsPagerClass
+        val viewPagerClass = classLoader.loadClass("androidx.viewpager.widget.ViewPager")
+        val int = Int::class.javaPrimitiveType!!
+        val currentItem = viewPagerClass.getMethod("getCurrentItem")
+        val showPage = viewPagerClass.declaredMethods.single {
+            it.returnType == Void.TYPE && it.parameterTypes.contentEquals(
+                arrayOf(int, Boolean::class.javaPrimitiveType)
+            )
+        }.apply { isAccessible = true }
+
+        ViewHookDispatcher.onAttachedToWindow(this) { view ->
+            if (!pagerClass.isInstance(view)) return@onAttachedToWindow
+            val switch = switches.getOrPut(view) {
+                HomeChatSwitch(view as ViewGroup, currentItem, showPage)
+            }
+            lastCounts?.let(switch::setCounts)
+            switch.attach()
+        }
+        ViewHookDispatcher.onDetachedFromWindow(this) { view ->
+            if (pagerClass.isInstance(view)) switches[view]?.detach()
+        }
+
+        pagerClass.resolve().firstMethod {
+            name = "setCurrentItem"
+            parameters(int)
+            superclass()
+        }.hook {
+            before {
+                if (switches[instance]?.isFalseTap(args[0] as Int) == true) result = null
+            }
+        }
+
+        Unobfuscator.loadBottomNavigationViewClass(classLoader).resolve().optional(silent = true)
+            .firstMethodOrNull {
+                name = "setSelectedItemId"
+                parameters(int)
+                superclass()
+            }?.hook {
+                after { switches.values.forEach { it.syncBar() } }
+            }
     }
 
     override fun getPluginName(): String {
@@ -158,21 +211,27 @@ class SeparateGroup(loader: ClassLoader, preferences: SharedPreferences) :
                 badgeScope.launch {
                     val unseenChatCounts = getUnseenChatCounts()
                     withContext(Dispatchers.Main) {
+                        lastCounts = unseenChatCounts
+                        switches.values.forEach { it.setCounts(unseenChatCounts) }
+                        // With the switch one tab stands for both.
+                        val shared = switches.values.any { it.isActive }
+                        val chatCount = unseenChatCounts.chatCount +
+                                if (shared) unseenChatCounts.groupCount else 0
                         if (tabs.contains(CHATS) && aliveTab(CHATS) != null) {
-                            val chatsBadge = if (unseenChatCounts.chatCount <= 0) {
+                            val chatsBadge = if (chatCount <= 0) {
                                 ReflectionUtils.getStaticObjectField(emptyBadgeClass, "A00")
                             } else {
                                 val params =
                                     ReflectionUtils.initArray(badgeWrapperConstructor.parameterTypes)
                                 params[0] =
-                                    badgeItemConstructor.newInstance(unseenChatCounts.chatCount)
+                                    badgeItemConstructor.newInstance(chatCount)
                                 badgeWrapperConstructor.newInstance(*params)
                             }
                             invokeOriginal(
                                 args[0], chatsBadge, tabs.indexOf(CHATS)
                             )
                         }
-                        if (tabs.contains(GROUPS) && aliveTab(GROUPS) != null) {
+                        if (!shared && tabs.contains(GROUPS) && aliveTab(GROUPS) != null) {
                             val chatsBadge = if (unseenChatCounts.groupCount <= 0) {
                                 ReflectionUtils.getStaticObjectField(emptyBadgeClass, "A00")
                             } else {

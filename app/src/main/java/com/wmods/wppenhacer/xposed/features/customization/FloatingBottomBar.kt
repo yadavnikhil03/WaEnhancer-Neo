@@ -3,7 +3,9 @@ package com.wmods.wppenhacer.xposed.features.customization
 import android.content.SharedPreferences
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
+import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
+import android.os.Build
 import android.util.TypedValue
 import android.view.Gravity
 import android.view.View
@@ -11,9 +13,11 @@ import android.view.ViewGroup
 import android.view.ViewOutlineProvider
 import android.view.ViewTreeObserver
 import android.widget.FrameLayout
+import androidx.annotation.RequiresApi
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
+import com.wmods.wppenhacer.ui.widget.GlassBarLayout
 import com.wmods.wppenhacer.xposed.core.Feature
 import com.wmods.wppenhacer.xposed.core.ViewHookDispatcher
 import com.wmods.wppenhacer.xposed.utils.Utils
@@ -25,12 +29,15 @@ class FloatingBottomBar(loader: ClassLoader, preferences: SharedPreferences) :
     Feature(loader, preferences) {
 
     companion object {
-        private const val CORNER_RADIUS_DP = 24f
+        private const val CORNER_RADIUS_DP = 64f
         private const val SIDE_MARGIN_DP = 12f
         private const val BOTTOM_MARGIN_DP = 16f
         private const val ELEVATION_DP = 4f
         private const val BACKGROUND_ALPHA = 0.90f
         private const val STROKE_ALPHA = 0.40f
+        private const val GLASS_SIDE_MARGIN_DP = 16f
+        private const val GLASS_BOTTOM_MARGIN_DP = 4f
+        private const val OLD_DEFAULT_RADIUS_DP = 24
         private const val FAB_GAP_DP = 8f
         private val FAB_RESOURCE_NAMES = arrayOf("fab", "fab_second", "extended_mini_fab")
     }
@@ -116,6 +123,11 @@ class FloatingBottomBar(loader: ClassLoader, preferences: SharedPreferences) :
         try {
             val container = bar.parent as? ViewGroup ?: return false
             val rootView = findRootView(bar) ?: return false
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                setupGlassBar(rootView, container, bar)
+                trackFabs(rootView)
+                return true
+            }
             if (container.parent === rootView) {
                 updateOverlayLayout(rootView, container, bar)
                 applyTransparentShadowStyle(container, bar)
@@ -209,24 +221,8 @@ class FloatingBottomBar(loader: ClassLoader, preferences: SharedPreferences) :
         }
 
         val barColor = resolveBarColor(bar)
-        val transparentColor = (barColor and 0x00FFFFFF) or
-                ((BACKGROUND_ALPHA * 255).toInt() shl 24)
-        val strokeColor = if (isLightColor(barColor)) {
-            Color.argb((STROKE_ALPHA * 255).toInt(), 0, 0, 0)
-        } else {
-            Color.argb((STROKE_ALPHA * 255).toInt(), 255, 255, 255)
-        }
-        val radiusDp =
-            xprefs.getInt("floating_bottom_bar_radius", CORNER_RADIUS_DP.toInt()).toFloat()
-        val radius = Utils.dipToPixels(radiusDp).toFloat()
-
-        val background = GradientDrawable().apply {
-            shape = GradientDrawable.RECTANGLE
-            cornerRadius = radius
-            setColor(transparentColor)
-            setStroke(Utils.dipToPixels(1.5f), strokeColor)
-        }
-        bar.background = background
+        val radius = cornerRadius()
+        bar.background = createPlainBackground(barColor, radius)
         bar.outlineProvider = ViewOutlineProvider.BACKGROUND
         bar.clipToOutline = true
         bar.elevation = Utils.dipToPixels(ELEVATION_DP).toFloat()
@@ -246,6 +242,97 @@ class FloatingBottomBar(loader: ClassLoader, preferences: SharedPreferences) :
 
         stripBottomInset(bar)
         installPaddingGuard(bar)
+    }
+
+    private fun cornerRadius(): Float {
+        val radius = xprefs.getInt("floating_bottom_bar_radius", CORNER_RADIUS_DP.toInt())
+        // The settings screen stored the old default without being asked to.
+        val chosen = if (radius == OLD_DEFAULT_RADIUS_DP) CORNER_RADIUS_DP else radius.toFloat()
+        return Utils.dipToPixels(chosen).toFloat()
+    }
+
+    /** Real glass needs Android 12. Older versions keep the translucent bar. */
+    @RequiresApi(Build.VERSION_CODES.S)
+    private fun setupGlassBar(rootView: FrameLayout, container: ViewGroup, bar: ViewGroup) {
+        val glass = container.parent as? GlassBarLayout ?: run {
+            val oldParent = container.parent as? ViewGroup
+            val layout = GlassBarLayout(bar.context, rootView, bar, resolveBarColor(bar), cornerRadius())
+            oldParent?.removeView(container)
+            layout.addView(
+                container,
+                FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
+                )
+            )
+            rootView.addView(layout, FrameLayout.LayoutParams(0, 0))
+            rootView.clipChildren = false
+            container.setBackgroundColor(Color.TRANSPARENT)
+            container.clipChildren = false
+            container.clipToPadding = false
+            hideDivider(container)
+            bar.background = null
+            bar.elevation = 0f
+            oldParent?.let { extendContent(it, rootView) }
+            layout
+        }
+        val side = Utils.dipToPixels(GLASS_SIDE_MARGIN_DP)
+        val bottom = navigationBarInset(rootView) + Utils.dipToPixels(GLASS_BOTTOM_MARGIN_DP)
+        glass.layoutParams = FrameLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM
+        ).apply { setMargins(side, 0, side, bottom) }
+        (bar.layoutParams as? ViewGroup.MarginLayoutParams)?.let { params ->
+            params.width = ViewGroup.LayoutParams.MATCH_PARENT
+            params.height = ViewGroup.LayoutParams.WRAP_CONTENT
+            params.setMargins(0, 0, 0, 0)
+            bar.layoutParams = params
+        }
+        stripBottomInset(bar)
+        installPaddingGuard(bar)
+    }
+
+    /**
+     * WhatsApp ends its pages above the system navigation bar. They have to reach the edge of the
+     * screen, or a plain strip stays below the glass. Other paddings, as for the keyboard, are kept.
+     */
+    private fun extendContent(start: View, rootView: View) {
+        var view: View? = start
+        while (view != null && view !== rootView) {
+            val current: View = view
+            val strip = {
+                val inset = navigationBarInset(current)
+                if (inset > 0 && current.paddingBottom == inset) {
+                    current.setPaddingRelative(
+                        current.paddingStart, current.paddingTop, current.paddingEnd, 0
+                    )
+                }
+                val params = current.layoutParams as? ViewGroup.MarginLayoutParams
+                if (inset > 0 && params?.bottomMargin == inset) {
+                    params.bottomMargin = 0
+                    current.layoutParams = params
+                }
+            }
+            strip()
+            current.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> current.post(strip) }
+            view = current.parent as? View
+        }
+    }
+
+    private fun hideDivider(container: ViewGroup) {
+        val dividerId = Utils.getID("bottom_nav_divider", "id")
+        if (dividerId > 0) container.findViewById<View>(dividerId)?.visibility = View.GONE
+    }
+
+    private fun createPlainBackground(barColor: Int, radius: Float): Drawable {
+        val stroke = if (isLightColor(barColor)) 0 else 255
+        return GradientDrawable().apply {
+            shape = GradientDrawable.RECTANGLE
+            cornerRadius = radius
+            setColor((barColor and 0x00FFFFFF) or ((BACKGROUND_ALPHA * 255).toInt() shl 24))
+            setStroke(
+                Utils.dipToPixels(1.5f),
+                Color.argb((STROKE_ALPHA * 255).toInt(), stroke, stroke, stroke)
+            )
+        }
     }
 
     private fun stripBottomInset(bar: ViewGroup) {
@@ -308,7 +395,10 @@ class FloatingBottomBar(loader: ClassLoader, preferences: SharedPreferences) :
             it.isAttachedToWindow && it.isShown && it.rootView === fab.rootView
         } ?: return
         val barLocation = IntArray(2)
-        bar.getLocationOnScreen(barLocation)
+        // The glass is lower than the bar inside of it.
+        val glass = (bar.parent as? View)?.parent as? View
+        val top = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && glass is GlassBarLayout) glass else bar
+        top.getLocationOnScreen(barLocation)
         val limit = barLocation[1] - Utils.dipToPixels(FAB_GAP_DP).toFloat()
         val stack = (fab.parent as? ViewGroup)?.let { parent ->
             (0 until parent.childCount).map(parent::getChildAt).filter {

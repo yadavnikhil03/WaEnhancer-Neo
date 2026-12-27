@@ -9,7 +9,7 @@ import android.util.LruCache
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
-import android.widget.TextView
+import com.wmods.wppenhacer.R
 import com.wmods.wppenhacer.xposed.core.Feature
 import com.wmods.wppenhacer.xposed.core.components.FMessageWpp
 import com.wmods.wppenhacer.xposed.core.db.MessageHistoryStore
@@ -21,6 +21,8 @@ import java.util.concurrent.atomic.AtomicBoolean
 
 private const val JID_CACHE_SIZE = 30
 private const val REFRESH_DEBOUNCE_MS = 80L
+private const val SEEN_COLOR = 0xFF34C759.toInt()
+private const val UNSEEN_COLOR = 0xFFFF5A52.toInt()
 
 private val CACHE_LOCK = Any()
 
@@ -83,7 +85,7 @@ private fun clearBubbleView(viewGroup: ViewGroup) {
     viewGroup.findViewById<ImageView>(Utils.getID("view_once_control_icon", "id"))
         ?.colorFilter = null
     viewGroup.findViewById<ViewGroup>(Utils.getID("date_wrapper", "id"))
-        ?.findViewWithTag<TextView>("seen_view")
+        ?.findViewWithTag<View>("seen_view")
         ?.visibility = View.GONE
 }
 
@@ -107,12 +109,14 @@ private fun updateBubbleView(fmessage: FMessageWpp, viewGroup: ViewGroup) {
 
     val dateWrapper = viewGroup.findViewById<ViewGroup>(Utils.getID("date_wrapper", "id"))
     if (dateWrapper != null) {
-        var status = dateWrapper.findViewWithTag("seen_view") as? TextView
+        var status = dateWrapper.findViewWithTag("seen_view") as? ImageView
         if (status == null) {
-            status = TextView(viewGroup.context).apply {
+            status = ImageView(viewGroup.context).apply {
                 tag = "seen_view"
-                textSize = 8f
-                dateWrapper.addView(this)
+                val size = Utils.dipToPixels(16)
+                val params = ViewGroup.MarginLayoutParams(size, size)
+                params.marginStart = Utils.dipToPixels(3)
+                dateWrapper.addView(this, params)
             }
         }
         val viewedMessage = getCachedStatus(jid, messageId, MessageHistoryStore.ReceiptType.READ)
@@ -121,7 +125,8 @@ private fun updateBubbleView(fmessage: FMessageWpp, viewGroup: ViewGroup) {
             status.visibility = View.GONE
         } else {
             status.visibility = View.VISIBLE
-            status.text = if (viewedMessage) "\uD83D\uDFE2" else "\uD83D\uDD34"
+            status.setImageResource(if (viewedMessage) R.drawable.ic_seen else R.drawable.ic_unseen)
+            status.setColorFilter(if (viewedMessage) SEEN_COLOR else UNSEEN_COLOR)
         }
     }
 }

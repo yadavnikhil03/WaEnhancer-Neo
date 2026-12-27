@@ -66,7 +66,7 @@
     <string name="downloadviewonce">下载阅后即焚媒体</string>
     <string name="downloadviewonce_sum">显示按钮用于下载阅后即焚媒体</string>
     <string name="separate_groups">聊天分组</string>
-    <string name="separate_groups_sum">按以下方式划分聊天：群组、私聊、动态、通话、社区</string>
+    <string name="separate_groups_sum">在主屏幕顶部切换聊天和群组，各自拥有独立的列表和未读数</string>
     <string name="blueonreply">回复消息后发送蓝色勾号（已读回执）</string>
     <string name="blueonreply_sum">回复消息后发送蓝色勾号（已读回执）\n（注意：必须启用“不发送蓝色勾号”功能）</string>
     <string name="hide_archived_chat">隐藏已归档的聊天</string>
@@ -491,7 +491,7 @@
     <string name="jump_first_message_sum">Add a button to skip the first message in the conversations screen</string>
     <string name="copy_selection_message_title">复制消息选区</string>
     <string name="copy_selection_message_sum">添加按钮以选择并复制消息的特定部分</string>
-    <string name="copy_selection_action">✂ 复制选区</string>
+    <string name="copy_selection_action">复制选区</string>
     <string name="copy_selection_dialog_title">复制文本</string>
     <string name="picker_loading_contacts">Loading contacts…</string>
     <string name="mode_all">All</string>
@@ -543,7 +543,7 @@
     <string name="restore_stickers_user_suffix">（用户 %d）</string>
     <string name="restore_stickers_loading">正在读取贴纸数据库…</string>
     <string name="restore_stickers_preview">将有 %1$d 个贴纸恢复到收藏。\n\n已保存的贴纸：%2$d\n已在收藏中：%3$d</string>
-    <string name="restore_stickers_warning">⚠️ 此设备上保存的所有贴纸都会显示为收藏，包括您从未收藏过的贴纸。WAE 无法撤销此操作，您需要在 WhatsApp 中手动移除。\n\nWhatsApp 将被关闭。</string>
+    <string name="restore_stickers_warning">此设备上保存的所有贴纸都会显示为收藏，包括您从未收藏过的贴纸。WAE 无法撤销此操作，您需要在 WhatsApp 中手动移除。\n\nWhatsApp 将被关闭。</string>
     <string name="restore_stickers_confirm">恢复</string>
     <string name="restore_stickers_nothing">所有已保存的贴纸都已在收藏中。</string>
     <string name="restore_stickers_success">已恢复 %d 个贴纸到收藏。</string>
@@ -601,4 +601,13 @@
     <string name="receipt_time_ago">%s前</string>
     <string name="download_cover_photo_question">下载封面照片？</string>
     <string name="cover_photo_original_unavailable">原图不可用，正在保存显示的图片</string>
+    <string name="supported_versions">支持的版本：%1$s</string>
+    <string name="color_preset_mono">黑白</string>
+    <string name="app_state_checking">正在检查连接…</string>
+    <string name="looks">外观</string>
+    <string name="looks_sum">轻点一下即可设置 WhatsApp 的颜色、气泡和底部栏。下方的每项设置仍可单独更改。</string>
+    <string name="looks_own">你的设置</string>
+    <string name="looks_restart">重启 WhatsApp 以查看新外观。</string>
+    <string name="ios_style">iOS 风格</string>
+    <string name="ios_style_sum">让 WhatsApp 的所有界面呈现 iOS 外观：字体、大标题、玻璃按钮、开关、圆角气泡、列表分隔线和消息输入框</string>
 </resources>

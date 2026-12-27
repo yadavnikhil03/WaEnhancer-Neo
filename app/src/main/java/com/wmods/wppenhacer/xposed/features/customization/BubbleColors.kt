@@ -5,6 +5,7 @@ import android.graphics.PorterDuff
 import android.graphics.PorterDuffColorFilter
 import android.graphics.drawable.Drawable
 import androidx.core.graphics.toColorInt
+import com.wmods.wppenhacer.utils.Looks
 import com.wmods.wppenhacer.xposed.core.Feature
 import com.wmods.wppenhacer.xposed.core.devkit.Unobfuscator.loadBallonBorderDrawable
 import com.wmods.wppenhacer.xposed.core.devkit.Unobfuscator.loadBallonDateDrawable
@@ -27,16 +28,18 @@ class BubbleColors(loader: ClassLoader, preferences: SharedPreferences) :
         val manualColors = if (bubbleColor) BubbleColorSettings.Colors(
             xprefs.getInt("bubble_left", 0), xprefs.getInt("bubble_right", 0)
         ) else null
+        val darkOnly = manualColors != null &&
+                Looks.areDarkBubbles(manualColors.left, manualColors.right)
         val palettes = HashMap<Boolean, BubbleColorSettings.Colors>()
         fun currentColors(): BubbleColorSettings.Colors {
             val nightMode = DesignUtils.isNightMode()
             return palettes.getOrPut(nightMode) {
                 BubbleColorSettings.resolve(
-                    manualColors, properties, monetEnabled, nightMode
+                    manualColors.takeIf { nightMode || !darkOnly }, properties, monetEnabled, nightMode
                 ) { color ->
                     val resolved = DesignUtils.checkSystemColor(color)
                     if (DesignUtils.isValidColor(resolved)) resolved.toColorInt() else 0
-                }!!
+                } ?: BubbleColorSettings.Colors(0, 0)
             }
         }
 

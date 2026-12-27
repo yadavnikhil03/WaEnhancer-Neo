@@ -3,6 +3,7 @@ package com.wmods.wppenhacer.xposed.features.general
 import android.content.SharedPreferences
 import android.view.ViewGroup
 import android.widget.ImageView
+import android.widget.TextView
 import com.wmods.wppenhacer.R
 import com.wmods.wppenhacer.xposed.core.Feature
 import com.wmods.wppenhacer.xposed.core.components.FMessageWpp
@@ -131,7 +132,10 @@ class CaptureDevice(classLoader: ClassLoader, xprefs: SharedPreferences) : Featu
         }
         if (target.parent !== dateWrapper) {
             (target.parent as? ViewGroup)?.removeView(target)
-            dateWrapper.addView(target, 0)
+            val size = Utils.dipToPixels(16)
+            val params = ViewGroup.MarginLayoutParams(size, size)
+            params.marginEnd = Utils.dipToPixels(3)
+            dateWrapper.addView(target, 0, params)
         }
 
         target.setImageResource(
@@ -141,6 +145,9 @@ class CaptureDevice(classLoader: ClassLoader, xprefs: SharedPreferences) : Featu
                 R.drawable.linked_device
             }
         )
+        // The icons are white, which can't be seen on a light bubble.
+        view.findViewById<TextView>(Utils.getID("date", "id"))
+            ?.let { target.setColorFilter(it.currentTextColor) }
     }
 
     private fun removeDeviceIndicator(indicator: ImageView?) {

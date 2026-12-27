@@ -37,6 +37,19 @@ jobs:
           echo "version=$VERSION" >> $GITHUB_OUTPUT
           echo "tag=$VERSION-$SHA8" >> $GITHUB_OUTPUT
 
+      # Only the section of this version, so a release doesn't repeat the older changes.
+      - name: Get release notes
+        env:
+          VERSION: ${{ steps.vars.outputs.version }}
+        run: |
+          awk -v heading="[$VERSION]" '
+            { sub(/\r$/, "") }
+            /^\[[0-9]/ { found = ($0 == heading); next }
+            found
+          ' changelog.txt | sed '/./,$!d' > release-notes.txt
+          [ -s release-notes.txt ] || { echo "::error::No [$VERSION] section in changelog.txt"; exit 1; }
+          cat release-notes.txt
+
       - name: Set up signing key
         env:
           KEY_STORE: ${{ secrets.KEY_STORE }}
@@ -77,7 +90,7 @@ jobs:
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           name: WaEnhancer Neo ${{ steps.vars.outputs.version }}
-          body_path: changelog.txt
+          body_path: release-notes.txt
           fail_on_unmatched_files: true
           target_commitish: ${{ github.sha }}
           files: |

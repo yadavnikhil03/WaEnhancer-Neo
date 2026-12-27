@@ -24,12 +24,12 @@ An open-source Xposed module that adds privacy, message, media and theme setting
 | **Privacy** | Hide blue ticks, typing, recording and status views; freeze last seen; per-contact privacy; call blocking |
 | **Messages** | Keep deleted messages, show edit history with changes highlighted, remove the forward limit, double tap to react, Google Translate |
 | **Media** | Download statuses and view once media, HD photos and videos, voice message transcription, dictation, call recording |
-| **Home screen** | Separate groups, chat filters, Instagram-style status, toolbar button order, hide tabs |
-| **Customization** | Colors, chat bubbles, wallpaper, CSS themes, DPI, floating bottom bar |
+| **Home screen** | Switch between chats and groups in the title bar, chat filters, Instagram-style status, toolbar button order, hide tabs |
+| **Customization** | Looks that change everything in one tap, such as iOS 27 or Material You; colors, chat bubbles, wallpaper, CSS themes, DPI, floating glass bottom bar |
 
-| Home | Privacy | Search |
-| --- | --- | --- |
-| <img src="website/img/home.webp" alt="Home tab" width="240"> | <img src="website/img/privacy.webp" alt="Privacy tab" width="240"> | <img src="website/img/search.webp" alt="Settings search" width="240"> |
+| Home | Privacy | Looks | Search |
+| --- | --- | --- | --- |
+| <img src="website/img/home.webp" alt="Home tab" width="190"> | <img src="website/img/privacy.webp" alt="Privacy tab in the light theme" width="190"> | <img src="website/img/looks.webp" alt="Looks for WhatsApp in the Customize tab" width="190"> | <img src="website/img/search.webp" alt="Settings search" width="190"> |
 
 Guides: [install and fix problems](https://yadavnikhil03.github.io/WaEnhancer-Neo/install/) · [hide blue ticks](https://yadavnikhil03.github.io/WaEnhancer-Neo/hide-blue-ticks/) · [keep deleted messages](https://yadavnikhil03.github.io/WaEnhancer-Neo/deleted-messages/) · [transcribe voice messages](https://yadavnikhil03.github.io/WaEnhancer-Neo/transcribe-voice-messages/) · [CSS themes](https://yadavnikhil03.github.io/WaEnhancer-Neo/themes/)
 
@@ -92,5 +92,7 @@ Thanks also to [chiteroman](https://github.com/chiteroman) (Bootloader Spoofer),
 ## License and legal
 
 [GPL-3.0](LICENSE), the same as the original project. Derivative works must also publish their source under GPL-3.0.
+
+The app uses the [Inter Tight](https://github.com/rsms/inter-tight) font, under the [SIL Open Font License 1.1](licenses/OFL-1.1.txt).
 
 This repository contains no WhatsApp or Meta source code and distributes no WhatsApp APKs. The module does not unlock paid features or weaken WhatsApp's encryption. The project is not affiliated with WhatsApp or Meta.

@@ -4,7 +4,6 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <!-- Main content -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent">
@@ -25,7 +24,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/list_view"
-                style="@style/Widget.MaterialComponents.Chip.Choice"
+                style="@style/Widget.Neo.Chip"
                 android:checked="true" />
 
             <com.google.android.material.chip.Chip
@@ -33,8 +32,22 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/group_by_contact"
-                style="@style/Widget.MaterialComponents.Chip.Choice" />
+                style="@style/Widget.Neo.Chip" />
         </com.google.android.material.chip.ChipGroup>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_sort"
+            style="@style/Widget.Material3.Button.IconButton.Filled.Tonal"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginEnd="16dp"
+            android:contentDescription="@string/sort_by"
+            app:backgroundTint="?attr/colorSurfaceContainer"
+            app:icon="@drawable/ic_sort"
+            app:iconTint="?attr/colorOnSurface"
+            app:layout_constraintBottom_toBottomOf="@id/chip_group_view_mode"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/chip_group_view_mode" />
 
         <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
             android:id="@+id/swipe_refresh"
@@ -48,35 +61,30 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:clipToPadding="false"
-                android:paddingBottom="80dp"
+                android:scrollbars="none"
+                android:paddingHorizontal="16dp"
+                android:paddingTop="14dp"
                 app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
 
         </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 
         <TextView
             android:id="@+id/empty_view"
+            android:layout_marginTop="96dp"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:drawablePadding="16dp"
+            android:textColor="?attr/colorOnSurfaceVariant"
+            app:drawableTint="?attr/colorOnSurfaceVariant"
             android:text="@string/no_recordings_found"
             android:gravity="center"
             android:textAppearance="?attr/textAppearanceHeadline6"
             android:visibility="gone"
             app:drawableTopCompat="@drawable/ic_recording"
-            app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintTop_toBottomOf="@id/chip_group_view_mode" />
 
-        <com.google.android.material.floatingactionbutton.FloatingActionButton
-            android:id="@+id/fab_sort"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_margin="16dp"
-            android:contentDescription="@string/sort_by"
-            android:src="@android:drawable/ic_menu_sort_by_size"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
         <!-- Selection Action Bar (initially hidden) -->
         <LinearLayout
             android:id="@+id/selection_bar"
@@ -84,11 +92,13 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             android:layout_height="56dp"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginTop="12dp"
             android:clickable="true"
             android:focusable="true"
             android:elevation="8dp"
             app:layout_constraintTop_toTopOf="parent"
-            android:background="?attr/colorPrimary"
+            android:background="@drawable/bg_selection_bar"
             android:gravity="center_vertical"
             android:orientation="horizontal"
             android:paddingHorizontal="16dp"
@@ -118,7 +128,7 @@
                 android:layout_width="40dp"
                 android:layout_height="40dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
-                android:src="@android:drawable/ic_menu_agenda"
+                android:src="@drawable/ic_select_all"
                 android:contentDescription="@string/select_all"
                 app:tint="?attr/colorOnPrimary" />
 
@@ -127,7 +137,7 @@
                 android:layout_width="40dp"
                 android:layout_height="40dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
-                android:src="@android:drawable/ic_menu_share"
+                android:src="@drawable/ic_share"
                 android:contentDescription="@string/share"
                 app:tint="?attr/colorOnPrimary" />
 
@@ -136,7 +146,7 @@
                 android:layout_width="40dp"
                 android:layout_height="40dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
-                android:src="@android:drawable/ic_menu_delete"
+                android:src="@drawable/ic_delete"
                 android:contentDescription="@string/delete"
                 app:tint="?attr/colorOnPrimary" />
         </LinearLayout>

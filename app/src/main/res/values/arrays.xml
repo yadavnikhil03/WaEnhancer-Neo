@@ -112,6 +112,7 @@
         <item>monet</item>
     </string-array>
     <string-array name="wae_color_preset_entries">
+        <item>@string/color_preset_mono</item>
         <item>@string/color_preset_green</item>
         <item>@string/color_preset_blue</item>
         <item>@string/color_preset_cyan</item>
@@ -121,6 +122,7 @@
         <item>@string/color_preset_pink</item>
     </string-array>
     <string-array name="wae_color_preset_values">
+        <item>mono</item>
         <item>green</item>
         <item>blue</item>
         <item>cyan</item>

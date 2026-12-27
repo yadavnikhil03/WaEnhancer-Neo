@@ -1042,6 +1042,10 @@ object FeatureCatalog {
     ) {
         val category = SearchableFeature.Category.CUSTOMIZATION
         add(
+            catalog, context, "looks", R.string.looks, R.string.looks_sum,
+            category, fragment, null, "theme", "look", "ios", "glass", "amoled", "material you", "dark"
+        )
+        add(
             catalog,
             context,
             "changecolor",

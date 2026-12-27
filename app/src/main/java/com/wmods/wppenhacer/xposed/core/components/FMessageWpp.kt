@@ -245,8 +245,11 @@ class FMessageWpp(fMessage: Any?) {
         }
     }
 
+    val isViewOnceVoice: Boolean
+        get() = mediaType == 82
+
     val isViewOnce: Boolean
-        get() = (mediaType == 82 || mediaType == 42 || mediaType == 43)
+        get() = (isViewOnceVoice || mediaType == 42 || mediaType == 43)
 
     /*
      * Represents the key of a WhatsApp message, containing identifiers for the message.

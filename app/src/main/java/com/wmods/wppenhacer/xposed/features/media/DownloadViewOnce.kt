@@ -4,6 +4,10 @@ import android.content.SharedPreferences
 import android.text.TextUtils
 import android.view.Menu
 import android.view.MenuItem
+import android.view.View
+import android.view.ViewGroup
+import android.widget.ImageView
+import android.widget.TextView
 import android.widget.Toast
 import com.highcapable.kavaref.KavaRef.Companion.resolve
 import com.highcapable.yukihookapi.extension.kavaref.hook
@@ -13,6 +17,7 @@ import com.wmods.wppenhacer.xposed.core.WppCore.viewOnceViewerActivityClass
 import com.wmods.wppenhacer.xposed.core.components.FMessageWpp
 import com.wmods.wppenhacer.xposed.core.components.FMessageWpp.UserJid
 import com.wmods.wppenhacer.xposed.core.devkit.Unobfuscator.loadViewOnceDownloadMenuMethod
+import com.wmods.wppenhacer.xposed.features.listeners.ConversationItemListener
 import com.wmods.wppenhacer.xposed.utils.ReflectionUtils
 import com.wmods.wppenhacer.xposed.utils.Utils
 import java.io.File
@@ -55,6 +60,7 @@ class DownloadViewOnce(classLoader: ClassLoader, preferences: SharedPreferences)
                     }
                 }
             }
+            if (xprefs.getBoolean("viewonce", false)) addVoiceDownloadButton()
             // View Once Activity
             viewOnceViewerActivityClass.resolve().firstMethod {
                 name = "onCreateOptionsMenu"
@@ -96,11 +102,53 @@ class DownloadViewOnce(classLoader: ClassLoader, preferences: SharedPreferences)
         }
     }
 
+    /** With "Unlimited View Once", voice messages play in the chat and never open the viewer. */
+    private fun addVoiceDownloadButton() {
+        val dateWrapperId = Utils.getID("date_wrapper", "id")
+        val dateId = Utils.getID("date", "id")
+        ConversationItemListener.addListener { fMessage, row ->
+            val current = row.findViewWithTag<ImageView>(VOICE_DOWNLOAD_TAG)
+            if (!fMessage.isViewOnceVoice || fMessage.key.isFromMe) {
+                current?.visibility = View.GONE
+                return@addListener
+            }
+            val button = current ?: ImageView(row.context).apply {
+                tag = VOICE_DOWNLOAD_TAG
+                setImageResource(R.drawable.download)
+                contentDescription = Utils.getString(R.string.download)
+                val size = Utils.dipToPixels(18)
+                val dateWrapper = row.findViewById<ViewGroup>(dateWrapperId) ?: return@addListener
+                dateWrapper.addView(this, 0, ViewGroup.LayoutParams(size, size))
+            }
+            button.visibility = View.VISIBLE
+            // The icon is white, which can't be seen on a light bubble.
+            row.findViewById<TextView>(dateId)?.let { button.setColorFilter(it.currentTextColor) }
+            button.setOnClickListener {
+                CompletableFuture.runAsync {
+                    try {
+                        val file = fMessage.mediaFile
+                        if (file == null || !file.exists()) {
+                            Utils.showToast(
+                                Utils.getString(R.string.download_not_available),
+                                Toast.LENGTH_LONG
+                            )
+                            return@runAsync
+                        }
+                        downloadFile(fMessage.key.remoteJid, file)
+                    } catch (e: Exception) {
+                        Utils.showToast(e.message, Toast.LENGTH_LONG)
+                    }
+                }
+            }
+        }
+    }
+
     override fun getPluginName(): String {
         return "Download View Once"
     }
 
     companion object {
+        private const val VOICE_DOWNLOAD_TAG = "view_once_voice_download"
 
         private fun downloadFile(userJid: UserJid?, file: File) {
             val dest = Utils.getDestination("View Once")

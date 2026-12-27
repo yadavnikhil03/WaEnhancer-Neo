@@ -4,6 +4,17 @@
 
     <PreferenceCategory
         app:iconSpaceReserved="false"
+        app:title="@string/looks">
+
+        <com.wmods.wppenhacer.preference.LooksPreference
+            app:key="looks"
+            app:summary="@string/looks_sum"
+            app:title="@string/looks" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        app:iconSpaceReserved="false"
         app:title="@string/general">
 
         <rikka.material.preference.MaterialSwitchPreference
@@ -86,6 +97,11 @@
             app:key="hidetabs"
             app:summary="@string/hide_tabs_on_home_sum"
             app:title="@string/hide_tabs_on_home" />
+
+        <rikka.material.preference.MaterialSwitchPreference
+            app:key="ios_style"
+            app:summary="@string/ios_style_sum"
+            app:title="@string/ios_style" />
 
         <rikka.material.preference.MaterialSwitchPreference
             android:defaultValue="true"
@@ -185,7 +201,7 @@
             app:title="@string/floating_bottom_bar" />
 
         <SeekBarPreference
-            android:defaultValue="24"
+            android:defaultValue="64"
             android:max="64"
             app:dependency="floating_bottom_bar"
             app:key="floating_bottom_bar_radius"

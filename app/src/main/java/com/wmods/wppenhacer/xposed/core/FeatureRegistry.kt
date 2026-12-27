@@ -13,6 +13,7 @@ import com.wmods.wppenhacer.xposed.features.customization.NativeFloatingNavigati
 import com.wmods.wppenhacer.xposed.features.customization.HideSeenView
 import com.wmods.wppenhacer.xposed.features.customization.HideTabs
 import com.wmods.wppenhacer.xposed.features.customization.IGStatus
+import com.wmods.wppenhacer.xposed.features.customization.IosStyle
 import com.wmods.wppenhacer.xposed.features.customization.SeparateGroup
 import com.wmods.wppenhacer.xposed.features.customization.ShowOnline
 import com.wmods.wppenhacer.xposed.features.general.AboutContactPicker
@@ -97,6 +98,7 @@ internal object FeatureRegistry {
         ActivityController::class.java,
         CustomThemeV2::class.java,
         FloatingBottomBar::class.java,
+        IosStyle::class.java,
         NativeFloatingNavigation::class.java,
         ChatLimit::class.java,
         SeparateGroup::class.java,

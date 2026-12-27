@@ -2,7 +2,6 @@ package com.wmods.wppenhacer.activities
 
 import org.json.JSONArray
 import android.annotation.SuppressLint
-import android.app.AlertDialog
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
@@ -13,18 +12,18 @@ import android.view.MenuItem
 import android.webkit.WebChromeClient
 import android.webkit.WebView
 import android.webkit.WebViewClient
-import android.widget.EditText
 import android.widget.FrameLayout
-import android.widget.LinearLayout
 import android.widget.Toast
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.widget.Toolbar
 import androidx.lifecycle.lifecycleScope
 import androidx.preference.PreferenceManager
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.wmods.wppenhacer.R
 import com.wmods.wppenhacer.activities.base.BaseActivity
 import com.wmods.wppenhacer.preference.ThemePreference
+import com.wmods.wppenhacer.ui.widget.DialogField
 import com.wmods.wppenhacer.xposed.utils.Utils
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -51,6 +50,8 @@ class TextEditorActivity : BaseActivity() {
 
         val toolbar = findViewById<Toolbar>(R.id.toolbar)
         setSupportActionBar(toolbar)
+        toolbar.setNavigationOnClickListener { finish() }
+        toolbar.setNavigationContentDescription(androidx.appcompat.R.string.abc_action_bar_up_description)
 
         val wv = WebView(this).apply {
             settings.javaScriptEnabled = true
@@ -244,25 +245,12 @@ class TextEditorActivity : BaseActivity() {
 
     private fun onUriSelected(uri: Uri?) {
         if (uri == null) return
-        val linearLayout = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            layoutParams = LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                LinearLayout.LayoutParams.MATCH_PARENT
-            )
-        }
-        val input = EditText(this).apply {
-            hint = "example.png"
-            layoutParams = LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT
-            )
-        }
-        linearLayout.addView(input)
-        AlertDialog.Builder(this)
+        val field = DialogField(this)
+        field.input.hint = "example.png"
+        MaterialAlertDialogBuilder(this)
             .setTitle(R.string.enter_image_file_name)
             .setPositiveButton("OK") { _, _ ->
-                val fileName = input.text.toString()
+                val fileName = field.input.text.toString()
                 if (fileName.endsWith(".png")) {
                     copyFromUri(fileName, uri)
                 } else {
@@ -270,7 +258,7 @@ class TextEditorActivity : BaseActivity() {
                 }
             }
             .setNegativeButton(R.string.cancel, null)
-            .setView(linearLayout)
+            .setView(field)
             .show()
     }
 

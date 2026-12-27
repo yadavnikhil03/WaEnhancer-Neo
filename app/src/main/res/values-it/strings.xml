@@ -66,7 +66,7 @@
     <string name="downloadviewonce">Download Visualizza una volta</string>
     <string name="downloadviewonce_sum">Mostra un pulsante per scaricare i media visualizzabili una volta sola</string>
     <string name="separate_groups">Gruppi separati</string>
-    <string name="separate_groups_sum">Separa le tue chat per: Chat private, Gruppi, Aggiornamenti, Community, Chiamate</string>
+    <string name="separate_groups_sum">Passa tra chat e gruppi nella parte alta della schermata principale, ognuno con il proprio elenco e il numero di non letti</string>
     <string name="blueonreply">Invia spunte blu alla risposta</string>
     <string name="blueonreply_sum">Invia le spunte blu dopo aver risposto ad un messaggio (NOTA: Deve essere attivo \"Nascondi spunte blu\")</string>
     <string name="hide_archived_chat">Nascondi Chat archiviate</string>
@@ -494,7 +494,7 @@
     <string name="jump_first_message_sum">Aggiungi un pulsante per saltare il primo messaggio nella schermata delle conversazioni</string>
     <string name="copy_selection_message_title">Copia selezione messaggio</string>
     <string name="copy_selection_message_sum">Aggiunge un pulsante per selezionare e copiare una parte specifica di un messaggio</string>
-    <string name="copy_selection_action">✂ Copia selezione</string>
+    <string name="copy_selection_action">Copia selezione</string>
     <string name="copy_selection_dialog_title">Copia testo</string>
     <string name="picker_loading_contacts">Caricamento contatti…</string>
     <string name="mode_all">Tutto</string>
@@ -546,7 +546,7 @@
     <string name="restore_stickers_user_suffix">(utente %d)</string>
     <string name="restore_stickers_loading">Lettura del database degli sticker…</string>
     <string name="restore_stickers_preview">%1$d sticker verranno ripristinati nei Preferiti.\n\nSticker salvati: %2$d\nGià nei Preferiti: %3$d</string>
-    <string name="restore_stickers_warning">⚠️ Tutti gli sticker salvati su questo dispositivo appariranno come preferiti, compresi quelli che non hai mai aggiunto ai Preferiti. WAE non può annullare questa operazione, dovrai rimuoverli manualmente in WhatsApp.\n\nWhatsApp verrà chiuso.</string>
+    <string name="restore_stickers_warning">Tutti gli sticker salvati su questo dispositivo appariranno come preferiti, compresi quelli che non hai mai aggiunto ai Preferiti. WAE non può annullare questa operazione, dovrai rimuoverli manualmente in WhatsApp.\n\nWhatsApp verrà chiuso.</string>
     <string name="restore_stickers_confirm">Ripristina</string>
     <string name="restore_stickers_nothing">Tutti gli sticker salvati sono già nei Preferiti.</string>
     <string name="restore_stickers_success">%d sticker ripristinati nei Preferiti.</string>
@@ -673,4 +673,13 @@
     <string name="receipt_time_ago">%s fa</string>
     <string name="download_cover_photo_question">Scaricare la foto di copertina?</string>
     <string name="cover_photo_original_unavailable">Originale non disponibile, viene salvata l\'immagine mostrata</string>
+    <string name="supported_versions">Supportate: %1$s</string>
+    <string name="color_preset_mono">Bianco e nero</string>
+    <string name="app_state_checking">Verifica della connessione…</string>
+    <string name="looks">Stili</string>
+    <string name="looks_sum">Un tocco imposta colori, fumetti e barra inferiore di WhatsApp. Puoi comunque modificare ogni impostazione qui sotto.</string>
+    <string name="looks_own">Le tue impostazioni</string>
+    <string name="looks_restart">Riavvia WhatsApp per vedere il nuovo stile.</string>
+    <string name="ios_style">Stile iOS</string>
+    <string name="ios_style_sum">Dà a tutte le schermate di WhatsApp l\'aspetto di iOS: carattere, titoli grandi, pulsanti in vetro, interruttori, fumetti rotondi, linee degli elenchi e campo messaggio</string>
 </resources>

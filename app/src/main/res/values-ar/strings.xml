@@ -66,7 +66,7 @@
     <string name="downloadviewonce">تحميل عرض مرة واحدة</string>
     <string name="downloadviewonce_sum">إظهار زر لتنزيل العرض مرة واحدة</string>
     <string name="separate_groups">مجموعات منفصلة</string>
-    <string name="separate_groups_sum">قم بفصل دردشاتك حسب: المجموعات، الدردشات الخاصة، الحالة، المكالمات، المجتمعات</string>
+    <string name="separate_groups_sum">التبديل بين الدردشات والمجموعات أعلى الشاشة الرئيسية، ولكل منها قائمتها وعدد الرسائل غير المقروءة</string>
     <string name="blueonreply">أرسل علامة زرقاء عند الرد</string>
     <string name="blueonreply_sum">إرسال علامات الصح الزرقاء بعد الرد على رسالة(ملاحظة: يجب أن يكون خِيار \"إخفاء العلامات الزرقاء\" نشطًا)</string>
     <string name="hide_archived_chat">إخفاء المحادثة المؤرشفة</string>
@@ -94,7 +94,7 @@
     <string name="capture_device_title">إظهار جهاز المرسل</string>
     <string name="capture_device_sum">إظهار مؤشر ما إذا كانت الرسالة قد تم إرسالها من هاتف أو جهاز مرتبط</string>
     <string name="dnd_message">عند تشغيل وضع الطائرة لن تتمكن من إرسال الرسائل أو استقبالها</string>
-    <string name="dnd_mode_title">وضع الطائرة✈️</string>
+    <string name="dnd_mode_title">وضع الطائرة</string>
     <string name="activate">تفعيل</string>
     <string name="cancel">إلغاء</string>
     <string name="edited_history">سِجِلّ التعديلات</string>
@@ -124,16 +124,16 @@
     <string name="tools">أدوات</string>
     <string name="title_home">الصفحة الرئيسية</string>
     <string name="privacy">الخصوصية</string>
-    <string name="module_enabled">تم تمكين الوحدة🇸🇾تعريب عبدالله تريسي🇸🇾</string>
+    <string name="module_enabled">تم تمكين الوحدة · تعريب عبدالله تريسي</string>
     <string name="version_s">الإصدار %s</string>
-    <string name="module_disabled">الوحدة معطلة🚫</string>
+    <string name="module_disabled">الوحدة معطلة</string>
     <string name="whatsapp_in_background">واتساب في الخلفية</string>
     <string name="whatsapp_is_not_running_or_has_not_been_activated_in_lsposed">لا يعمل Whatsapp أو لم يتم تفعيله في Lsposed</string>
     <string name="business_is_not_running_or_has_not_been_activated_in_lsposed">واتساب أعمال لا يعمل أو لم يتم تفعيل أداة Lsposed </string>
     <string name="restart_wpp">من الضروري إعادة تشغيل WhatsApp لتفعيل التغييرات في Wa Encer. هل تريد إعادة التشغيل؟</string>
     <string name="version_s_not_listed">الإصدار %s غير مدرج في الإصدارات المدعومة!\nالرجاء استخدام إصدار WhatsApp المدعوم!</string>
     <string name="media">الوسائط</string>
-    <string name="show_button_to_send_blue_tick">إظهار أيقونة لإرسال علامة زرقاء✔️✔️</string>
+    <string name="show_button_to_send_blue_tick">إظهار أيقونة لإرسال علامة زرقاء</string>
     <string name="show_button_to_send_blue_tick_sum">إظهار أيقونة لإرسال علامة زرقاء (ضع علامة كمقروء/مشاهدة)</string>
     <string name="send_blue_tick">وضع علامة كمقروء/مشاهدة</string>
     <string name="business_in_background">واتساب أعمال في الخلفية</string>
@@ -367,7 +367,7 @@
     <string name="custom_reaction_sum">حدد رد الفعل الذي سيتم إرساله عند النقر المزدوج على الرسالة</string>
     <string name="hide_audio_seen">إخفاء الصوت المرئي</string>
     <string name="hide_audio_seen_sum">يخفي إرسال القراءة الصوتية عند الاستماع إليها</string>
-    <string name="ghost_mode">وضع الشبح 👻</string>
+    <string name="ghost_mode">وضع الشبح</string>
     <string name="ghost_mode_message">يجعلك وضع الشبح غير مرئي، حيث يخفي العلامة الزرقاء (القصص والرسائل والمجموعات) والعلامة الثانية وآخر ظهور لك عن جميع جهات الاتصال</string>
     <string name="disable">تعطيل</string>
     <string name="enable">تمكين</string>
@@ -494,7 +494,7 @@
     <string name="jump_first_message_sum">إضافة خِيار لتخطي الرسالة الأولى في شاشة المحادثات</string>
     <string name="copy_selection_message_title">إضافة نسخ مقطع الرسالة</string>
     <string name="copy_selection_message_sum">أضف زراً لتحديد ونسخ جزء معين من الرسالة</string>
-    <string name="copy_selection_action">✂ نسخ تحديد</string>
+    <string name="copy_selection_action">نسخ تحديد</string>
     <string name="copy_selection_dialog_title">نسخ النص</string>
     <string name="picker_loading_contacts">جار تحميل جهات الاتصال…</string>
     <string name="mode_all">الكل</string>
@@ -546,7 +546,7 @@
     <string name="restore_stickers_user_suffix">(المستخدم %d)</string>
     <string name="restore_stickers_loading">جارٍ قراءة قاعدة بيانات الملصقات…</string>
     <string name="restore_stickers_preview">سيتم استعادة %1$d ملصق إلى المفضلة.\n\nالملصقات المحفوظة: %2$d\nموجودة بالفعل في المفضلة: %3$d</string>
-    <string name="restore_stickers_warning">⚠️ ستظهر جميع الملصقات المحفوظة على هذا الجهاز كمفضلة، بما في ذلك الملصقات التي لم تضفها إلى المفضلة أبدًا. لا يمكن لـ WAE التراجع عن ذلك، وسيتعين عليك إزالتها يدويًا في واتساب.\n\nسيتم إغلاق واتساب.</string>
+    <string name="restore_stickers_warning">ستظهر جميع الملصقات المحفوظة على هذا الجهاز كمفضلة، بما في ذلك الملصقات التي لم تضفها إلى المفضلة أبدًا. لا يمكن لـ WAE التراجع عن ذلك، وسيتعين عليك إزالتها يدويًا في واتساب.\n\nسيتم إغلاق واتساب.</string>
     <string name="restore_stickers_confirm">استعادة</string>
     <string name="restore_stickers_nothing">جميع الملصقات المحفوظة موجودة بالفعل في المفضلة.</string>
     <string name="restore_stickers_success">تمت استعادة %d ملصق إلى المفضلة.</string>
@@ -604,4 +604,13 @@
     <string name="receipt_time_ago">منذ %s</string>
     <string name="download_cover_photo_question">هل تريد تنزيل صورة الغلاف؟</string>
     <string name="cover_photo_original_unavailable">الصورة الأصلية غير متاحة، يتم حفظ الصورة المعروضة</string>
+    <string name="supported_versions">المدعوم: %1$s</string>
+    <string name="color_preset_mono">أبيض وأسود</string>
+    <string name="app_state_checking">جارٍ التحقق من الاتصال…</string>
+    <string name="looks">المظاهر</string>
+    <string name="looks_sum">بنقرة واحدة تُضبط ألوان واتساب والفقاعات والشريط السفلي. لا يزال بإمكانك تغيير كل إعداد أدناه.</string>
+    <string name="looks_own">إعداداتك</string>
+    <string name="looks_restart">أعد تشغيل واتساب لرؤية المظهر الجديد.</string>
+    <string name="ios_style">نمط iOS</string>
+    <string name="ios_style_sum">يمنح كل شاشات واتساب مظهر iOS: الخط والعناوين الكبيرة والأزرار الزجاجية والمفاتيح والفقاعات المستديرة وخطوط القائمة وحقل الرسالة</string>
 </resources>

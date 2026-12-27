@@ -1,6 +1,6 @@
 package com.wmods.wppenhacer.ui.fragments
 
-import android.app.AlertDialog
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
@@ -8,7 +8,7 @@ import android.os.Environment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.PopupMenu
+import androidx.appcompat.widget.PopupMenu
 import android.widget.Toast
 import androidx.core.content.FileProvider
 import androidx.fragment.app.Fragment
@@ -20,6 +20,7 @@ import com.wmods.wppenhacer.adapter.RecordingsAdapter
 import com.wmods.wppenhacer.databinding.FragmentRecordingsBinding
 import com.wmods.wppenhacer.model.Recording
 import com.wmods.wppenhacer.ui.dialogs.AudioPlayerDialog
+import com.wmods.wppenhacer.ui.widget.padForTabBar
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -50,6 +51,7 @@ class RecordingsFragment : Fragment(), RecordingsAdapter.OnRecordingActionListen
         adapter = RecordingsAdapter(this)
         binding.recyclerView.layoutManager = LinearLayoutManager(requireContext())
         binding.recyclerView.adapter = adapter
+        binding.recyclerView.padForTabBar()
 
         adapter.setSelectionChangeListener { count ->
             if (count > 0) {
@@ -64,7 +66,7 @@ class RecordingsFragment : Fragment(), RecordingsAdapter.OnRecordingActionListen
         binding.btnSelectAll.setOnClickListener { adapter.selectAll() }
         binding.btnShareSelected.setOnClickListener { shareSelectedRecordings() }
         binding.btnDeleteSelected.setOnClickListener { deleteSelectedRecordings() }
-        binding.fabSort.setOnClickListener { showSortMenu() }
+        binding.btnSort.setOnClickListener { showSortMenu() }
 
         binding.swipeRefresh.setOnRefreshListener {
             loadRecordings()
@@ -187,7 +189,7 @@ class RecordingsFragment : Fragment(), RecordingsAdapter.OnRecordingActionListen
     }
 
     private fun showSortMenu() {
-        val popup = PopupMenu(requireContext(), binding.fabSort)
+        val popup = PopupMenu(requireContext(), binding.btnSort)
         popup.menu.add(0, 1, 0, R.string.sort_date)
         popup.menu.add(0, 2, 0, R.string.sort_name)
         popup.menu.add(0, 3, 0, R.string.sort_duration)
@@ -211,7 +213,7 @@ class RecordingsFragment : Fragment(), RecordingsAdapter.OnRecordingActionListen
     }
 
     override fun onDelete(recording: Recording) {
-        AlertDialog.Builder(requireContext())
+        MaterialAlertDialogBuilder(requireContext())
             .setTitle(R.string.delete_confirmation)
             .setMessage(recording.file.name)
             .setPositiveButton(android.R.string.yes) { _, _ ->
@@ -293,7 +295,7 @@ class RecordingsFragment : Fragment(), RecordingsAdapter.OnRecordingActionListen
         val selected = adapter.selectedRecordings
         if (selected.isEmpty()) return
 
-        AlertDialog.Builder(requireContext())
+        MaterialAlertDialogBuilder(requireContext())
             .setTitle(R.string.delete_confirmation)
             .setMessage(getString(R.string.delete_multiple_confirmation, selected.size))
             .setPositiveButton(android.R.string.yes) { _, _ ->

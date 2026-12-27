@@ -68,7 +68,7 @@
     <string name="downloadviewonce">Download View Once</string>
     <string name="downloadviewonce_sum">Show button to download view once media</string>
     <string name="separate_groups">Separate Groups</string>
-    <string name="separate_groups_sum">Separate your chats by: Groups, Private Chats, Status, Calls, Communities</string>
+    <string name="separate_groups_sum">Switch between chats and groups at the top of the home screen, each with its own list and unread count</string>
     <string name="blueonreply">Send Blue Ticks upon Reply</string>
     <string name="blueonreply_sum">Sends blue ticks after replying to a message\n(NOTE: Must have \"Hide Blue Ticks\" active)</string>
     <string name="hide_archived_chat">Hide Archived Chats</string>
@@ -527,7 +527,7 @@
     <string name="jump_first_message_sum">Add a button to skip the first message in the conversations screen</string>
     <string name="copy_selection_message_title">Copy Message Selection</string>
     <string name="copy_selection_message_sum">Add a button to select and copy a specific part of a message</string>
-    <string name="copy_selection_action">✂ Copy Selection</string>
+    <string name="copy_selection_action">Copy Selection</string>
     <string name="copy_selection_dialog_title">Copy Text</string>
     <string name="picker_loading_contacts">Loading contacts…</string>
     <string name="mode_all">All</string>
@@ -630,7 +630,7 @@
     <string name="restore_stickers_user_suffix">(user %d)</string>
     <string name="restore_stickers_loading">Reading stickers database…</string>
     <string name="restore_stickers_preview">%1$d stickers will be restored to Favorites.\n\nSaved stickers: %2$d\nAlready in Favorites: %3$d</string>
-    <string name="restore_stickers_warning">⚠️ Every sticker saved on this device will appear as a favorite, including stickers you never added to Favorites. WAE cannot undo this, you will have to remove them manually in WhatsApp.\n\nWhatsApp will be closed.</string>
+    <string name="restore_stickers_warning">Every sticker saved on this device will appear as a favorite, including stickers you never added to Favorites. WAE cannot undo this, you will have to remove them manually in WhatsApp.\n\nWhatsApp will be closed.</string>
     <string name="restore_stickers_confirm">Restore</string>
     <string name="restore_stickers_nothing">All saved stickers are already in Favorites.</string>
     <string name="restore_stickers_success">%d stickers restored to Favorites.</string>
@@ -682,4 +682,5 @@
     <string name="receipt_time_ago">%s ago</string>
     <string name="download_cover_photo_question">Download the cover photo?</string>
     <string name="cover_photo_original_unavailable">Original not available, saving the image shown</string>
+    <string name="view_once_message">View once</string>
 </resources>

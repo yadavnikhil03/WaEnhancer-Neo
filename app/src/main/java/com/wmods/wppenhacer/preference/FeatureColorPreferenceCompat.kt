@@ -23,6 +23,11 @@ class FeatureColorPreferenceCompat(context: Context, attrs: AttributeSet?) :
     override fun getPersistedInt(defaultReturnValue: Int): Int =
         savedColor.takeIf { it != DEFAULT_COLOR } ?: defaultReturnValue
 
+    /** Shows the stored color after it was changed somewhere else. */
+    fun refresh() {
+        if (savedColor == DEFAULT_COLOR) notifyChanged() else saveValue(savedColor)
+    }
+
     private fun resetColor() {
         persistInt(DEFAULT_COLOR)
         notifyChanged()

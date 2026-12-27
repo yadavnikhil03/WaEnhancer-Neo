@@ -27,6 +27,9 @@ class UpdateChecker(private val mActivity: Activity) : Runnable {
             return hash.isNotEmpty() && !BuildConfig.VERSION_NAME.contains(hash, ignoreCase = true)
         }
 
+        /** The dialog shows text only, so screenshots in the release notes are left out. */
+        private val IMAGE = Regex("""!\[[^\]]*]\([^)]*\)""")
+
         private val httpClient: OkHttpClient by lazy {
             OkHttpClient.Builder()
                 .connectTimeout(10, TimeUnit.SECONDS)
@@ -91,14 +94,14 @@ class UpdateChecker(private val mActivity: Activity) : Runnable {
             val formattedDate = formatPublishedDate(publishedAt)
 
             val message = buildString {
-                append("📦 **Version:** `").append(hash).append("`\n")
+                append("**Version:** `").append(hash).append("`\n")
                 if (formattedDate.isNotEmpty()) {
-                    append("📅 **Released:** ").append(formattedDate).append("\n")
+                    append("**Released:** ").append(formattedDate).append("\n")
                 }
-                append("\n### What's New\n\n").append(changelog)
+                append("\n### What's New\n\n").append(changelog.replace(IMAGE, "").trim())
             }
 
-            dialog.setTitle("🎉 New Update Available!")
+            dialog.setTitle("New update available")
             dialog.setMessage(markwon.toMarkdown(message))
             dialog.setNegativeButton("Ignore") { dialog, _ ->
                 WppCore.setPrivString("ignored_version", hash)

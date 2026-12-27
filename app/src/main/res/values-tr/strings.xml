@@ -66,7 +66,7 @@
     <string name="downloadviewonce">Bir kez görüntülenenleri indir</string>
     <string name="downloadviewonce_sum">Bir kez görüntülenen medyaları indirmek için düğme göster</string>
     <string name="separate_groups">Grupları ayır</string>
-    <string name="separate_groups_sum">Sohbetlerinizi şuna göre ayırın: Gruplar, Özel Sohbetler, Durum, Aramalar, Topluluklar</string>
+    <string name="separate_groups_sum">Ana ekranın üstünde sohbetler ve gruplar arasında geçiş yapın; her birinin kendi listesi ve okunmamış sayısı vardır</string>
     <string name="blueonreply">Mavi tikleri yanıttan sonra gönder</string>
     <string name="blueonreply_sum">Mesajı yanıtladıktan sonra mavi tikleri gönderir\n(NOT: \"Mavi Tikleri Gizle\" etkin olmalıdır)</string>
     <string name="hide_archived_chat">Arşivlenmiş sohbetleri gizle</string>
@@ -494,7 +494,7 @@
     <string name="jump_first_message_sum">Sohbetler ekranına ilk mesaja atlama düğmesi ekle</string>
     <string name="copy_selection_message_title">Mesaj Seçimini Kopyala</string>
     <string name="copy_selection_message_sum">Bir mesajın belirli bir bölümünü seçip kopyalamak için düğme ekler</string>
-    <string name="copy_selection_action">✂ Seçimi Kopyala</string>
+    <string name="copy_selection_action">Seçimi Kopyala</string>
     <string name="copy_selection_dialog_title">Metin Kopyala</string>
     <string name="picker_loading_contacts">Loading contacts…</string>
     <string name="mode_all">All</string>
@@ -546,7 +546,7 @@
     <string name="restore_stickers_user_suffix">(kullanıcı %d)</string>
     <string name="restore_stickers_loading">Çıkartma veritabanı okunuyor…</string>
     <string name="restore_stickers_preview">%1$d çıkartma Favorilere geri yüklenecek.\n\nKayıtlı çıkartmalar: %2$d\nZaten Favorilerde: %3$d</string>
-    <string name="restore_stickers_warning">⚠️ Bu cihazda kayıtlı tüm çıkartmalar, hiç Favorilere eklemedikleriniz dahil, favori olarak görünecek. WAE bunu geri alamaz, bunları WhatsApp içinde elle kaldırmanız gerekir.\n\nWhatsApp kapatılacak.</string>
+    <string name="restore_stickers_warning">Bu cihazda kayıtlı tüm çıkartmalar, hiç Favorilere eklemedikleriniz dahil, favori olarak görünecek. WAE bunu geri alamaz, bunları WhatsApp içinde elle kaldırmanız gerekir.\n\nWhatsApp kapatılacak.</string>
     <string name="restore_stickers_confirm">Geri yükle</string>
     <string name="restore_stickers_nothing">Kayıtlı tüm çıkartmalar zaten Favorilerde.</string>
     <string name="restore_stickers_success">%d çıkartma Favorilere geri yüklendi.</string>
@@ -604,4 +604,13 @@
     <string name="receipt_time_ago">%s önce</string>
     <string name="download_cover_photo_question">Kapak fotoğrafı indirilsin mi?</string>
     <string name="cover_photo_original_unavailable">Orijinal mevcut değil, gösterilen görüntü kaydediliyor</string>
+    <string name="supported_versions">Desteklenen: %1$s</string>
+    <string name="color_preset_mono">Siyah beyaz</string>
+    <string name="app_state_checking">Bağlantı kontrol ediliyor…</string>
+    <string name="looks">Görünümler</string>
+    <string name="looks_sum">Tek dokunuş WhatsApp renklerini, baloncukları ve alt çubuğu ayarlar. Aşağıdaki her ayarı yine de değiştirebilirsiniz.</string>
+    <string name="looks_own">Sizin ayarlarınız</string>
+    <string name="looks_restart">Yeni görünümü görmek için WhatsApp\'ı yeniden başlatın.</string>
+    <string name="ios_style">iOS stili</string>
+    <string name="ios_style_sum">WhatsApp\'ın tüm ekranlarına iOS görünümü verir: yazı tipi, büyük başlıklar, cam düğmeler, anahtarlar, yuvarlak baloncuklar, liste çizgileri ve mesaj alanı</string>
 </resources>

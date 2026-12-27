@@ -134,6 +134,7 @@ class GeneralFragment : BaseFragment() {
                     preview.starred
                 ) + "\n\n" + getString(R.string.restore_stickers_warning)
                 MaterialAlertDialogBuilder(requireContext())
+                    .setIcon(R.drawable.ic_neo_alert)
                     .setTitle(R.string.restore_stickers)
                     .setMessage(message)
                     .setPositiveButton(R.string.restore_stickers_confirm) { _, _ -> applyStickerRestore(target) }
