@@ -32,6 +32,28 @@
     <string name="about_contributors_desc">WaEnhancer Neo is developed and maintained by yadavnikhil03, with code from everyone in the project\'s history.</string>
     <string name="about_maintainer" translatable="false">yadavnikhil03</string>
     <string name="about_all_contributors">All contributors</string>
-    <string name="license_credit">Includes code from WaEnhancer, © Dev4Mod and contributors, under GPL-3.0. Provided without warranty.</string>
+    <string name="license_credit">Includes code from WaEnhancer, © Dev4Mod and contributors, under GPL-3.0, and code from WaEnhancerX, © Mubashar Dev and the WaEnhancerX Organization, under Apache-2.0. Provided without warranty.</string>
     <string name="view_license">View license</string>
+
+    <string name="parallel_download">Faster large downloads</string>
+    <string name="parallel_download_sum">Experimental. Downloads media over 6 MB with several connections at once. These connect directly and do not use a proxy set in WhatsApp</string>
+    <string name="voice_dictation">Dictate messages</string>
+    <string name="voice_dictation_sum">Adds a button to the message field: tap it, speak, and tap again to turn your speech into text. The audio is sent to the selected provider</string>
+    <string name="voice_dictation_recording">Recording. Tap the button again to finish.</string>
+    <string name="voice_dictation_no_permission">Allow WhatsApp to use the microphone first</string>
+    <string name="voice_dictation_record_failed">Could not start recording</string>
+    <string name="voice_dictation_too_short">The recording is too short</string>
+    <string name="voice_dictation_no_speech">No speech detected</string>
+    <string name="transcription_provider_custom">Custom server (OpenAI-compatible)</string>
+    <string name="custom_transcription_url">Custom server address</string>
+    <string name="custom_transcription_url_sum">Full HTTPS address of an OpenAI-compatible service, such as https://example.com/v1/audio/transcriptions</string>
+    <string name="custom_transcription_url_invalid">the custom server address must start with https://</string>
+    <string name="custom_transcription_key">Custom server API key</string>
+    <string name="custom_transcription_key_sum">Leave empty if the server does not need one</string>
+    <string name="custom_transcription_model">Custom server model</string>
+    <string name="custom_transcription_model_sum">Uses whisper-1 when empty</string>
+    <string name="transcription_language">Transcription language</string>
+    <string name="transcription_language_sum">Language code such as en, hi or pt. Leave empty to detect it automatically</string>
+    <string name="time_pattern">Custom time format</string>
+    <string name="time_pattern_sum">For example HH:mm:ss or dd/MM HH:mm. Replaces the two options above. Leave empty to turn it off</string>
 </resources>

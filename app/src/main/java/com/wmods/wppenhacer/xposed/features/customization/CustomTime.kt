@@ -23,7 +23,9 @@ class CustomTime(loader: ClassLoader, preferences: SharedPreferences) :
         } else {
             if (secondsToTime) "HH:mm:ss" else "HH:mm"
         }
-        val formatter = DateTimeFormatter.ofPattern(pattern, Locale.US)
+        val formatter = TimePattern.parse(
+            xprefs.getString("time_pattern", null), Locale.getDefault(), ZoneId.systemDefault()
+        ) ?: DateTimeFormatter.ofPattern(pattern, Locale.US)
             .withZone(ZoneId.systemDefault())
         val defaultTimeTemplate = textInHour == "[TIME]"
         val hasTimeToken = textInHour.contains("[TIME]")

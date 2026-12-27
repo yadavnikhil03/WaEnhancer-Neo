@@ -42,6 +42,7 @@ import com.wmods.wppenhacer.xposed.features.media.DownloadProfile
 import com.wmods.wppenhacer.xposed.features.media.DownloadViewOnce
 import com.wmods.wppenhacer.xposed.features.media.MediaPreview
 import com.wmods.wppenhacer.xposed.features.media.MediaQuality
+import com.wmods.wppenhacer.xposed.features.media.ParallelDownload
 import com.wmods.wppenhacer.xposed.features.media.StatusDownload
 import com.wmods.wppenhacer.xposed.features.media.UnsupportedAudioTranscode
 import com.wmods.wppenhacer.xposed.features.media.VideoNoteDownloader
@@ -62,6 +63,7 @@ import com.wmods.wppenhacer.xposed.features.others.MinorFixes
 import com.wmods.wppenhacer.xposed.features.others.Stickers
 import com.wmods.wppenhacer.xposed.features.others.TextStatusComposer
 import com.wmods.wppenhacer.xposed.features.others.ToastViewer
+import com.wmods.wppenhacer.xposed.features.others.VoiceDictation
 import com.wmods.wppenhacer.xposed.features.privacy.AntiWa
 import com.wmods.wppenhacer.xposed.features.privacy.CallPrivacy
 import com.wmods.wppenhacer.xposed.features.privacy.CustomPrivacy
@@ -153,6 +155,8 @@ internal object FeatureRegistry {
         VideoNoteDownloader::class.java,
         StatusExpirationTime::class.java,
         CaptureDevice::class.java,
+        VoiceDictation::class.java,
+        ParallelDownload::class.java,
         ContextMenuActionProvider::class.java
     )
 }
