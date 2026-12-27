@@ -128,6 +128,33 @@ class MessageStore private constructor() {
         return ""
     }
 
+    /** The jid itself and the one linked to it (phone number or @lid), or nothing if it is unknown. */
+    fun getLinkedJids(rawJid: String): List<String> {
+        val db = sqLiteDatabase ?: return emptyList()
+        val sql = """
+            SELECT raw_string FROM jid WHERE raw_string=?
+            UNION
+            SELECT phone.raw_string FROM jid lid
+            INNER JOIN jid_map ON jid_map.lid_row_id = lid._id
+            INNER JOIN jid phone ON phone._id = jid_map.jid_row_id
+            WHERE lid.raw_string=?
+            UNION
+            SELECT lid.raw_string FROM jid phone
+            INNER JOIN jid_map ON jid_map.jid_row_id = phone._id
+            INNER JOIN jid lid ON lid._id = jid_map.lid_row_id
+            WHERE phone.raw_string=?
+        """.trimIndent()
+        val jids = ArrayList<String>()
+        try {
+            db.rawQuery(sql, arrayOf(rawJid, rawJid, rawJid)).use { cursor ->
+                while (cursor.moveToNext()) cursor.getString(0)?.let(jids::add)
+            }
+        } catch (e: Exception) {
+            YukiLog.log(e)
+        }
+        return jids
+    }
+
     fun getOriginalMessageKey(id: Long): String {
         val db = sqLiteDatabase ?: return ""
         var message = ""

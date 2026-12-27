@@ -6,6 +6,7 @@
 * Fixed WhatsApp 2.27.10 and newer being treated as supported
 * Fixed options showing the old and the new choice together, and "%s" in the search results
 * Fixed the CSS editor adding an invisible character when saving
+* Fixed the edited message history showing numbers instead of names for mentions
 
 [NEO]
 * First release of Neo as its own app, based on WaEnhancer. Versions now start at 1.0.0
