@@ -853,6 +853,62 @@ object Unobfuscator {
         }
     }
 
+    /**
+     * The methods that create the chat row of a view once voice message and of a normal voice
+     * message, in this order. Both have the same parameters.
+     */
+    @Throws(Exception::class)
+    @JvmStatic
+    fun loadVoiceRowFactoryMethods(classLoader: ClassLoader): Array<Method> {
+        return UnobfuscatorCache.getInstance().getMethods(classLoader) {
+            val messageClass = loadFMessageClass(classLoader)
+            val viewerFragment = findFirstClassUsingName(
+                classLoader,
+                StringMatchType.EndsWith,
+                ".ViewOnceAudioFragment"
+            )
+            // The full screen viewer shows the normal voice row.
+            val rowConstructor = bridge.findMethod {
+                matcher {
+                    declaredClass(viewerFragment.name)
+                    name = "onViewCreated"
+                }
+            }.single().invokes.first { invoke ->
+                invoke.isConstructor && invoke.getConstructorInstance(classLoader).let { constructor ->
+                    View::class.java.isAssignableFrom(constructor.declaringClass) &&
+                            constructor.parameterTypes.any { messageClass.isAssignableFrom(it) }
+                }
+            }
+            val voiceMessage = rowConstructor.getConstructorInstance(classLoader).parameterTypes
+                .first { messageClass.isAssignableFrom(it) }
+            val viewOnceVoiceMessage = loadViewOnceMethod(classLoader)
+                .map { it.declaringClass }
+                .first { it != voiceMessage && voiceMessage.isAssignableFrom(it) }
+
+            val voiceFactory = rowConstructor.callers.first { caller ->
+                caller.isMethod && caller.paramTypeNames.lastOrNull() == messageClass.name &&
+                        View::class.java.isAssignableFrom(
+                            caller.getMethodInstance(classLoader).returnType
+                        )
+            }
+            val viewOnceFactory = bridge.findMethod {
+                matcher {
+                    name = voiceFactory.name
+                    returnType = voiceFactory.returnTypeName
+                    paramTypes(*voiceFactory.paramTypeNames.toTypedArray())
+                }
+            }.first { factory ->
+                factory.invokes.any {
+                    it.isConstructor && it.paramTypeNames.contains(viewOnceVoiceMessage.name)
+                }
+            }
+            arrayOf(
+                viewOnceFactory.getMethodInstance(classLoader),
+                voiceFactory.getMethodInstance(classLoader)
+            )
+        }
+    }
+
     @Throws(Exception::class)
     @JvmStatic
     fun loadViewOnceDownloadMenuMethod(classLoader: ClassLoader): Method {
