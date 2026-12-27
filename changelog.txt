@@ -1,3 +1,6 @@
+[1.0.2]
+* View once voice messages now play in the chat instead of a full screen viewer, with "Unlimited View Once" enabled. With "Download View Once" also enabled, the download button is next to the time
+
 [1.0.1]
 * Fixed automatic transcription not starting for voice messages you send on WhatsApp 2.27.1.71
 * Fixed "Hide Channels" and "Remove Channel Recommendations" doing nothing on WhatsApp 2.27.1.71
@@ -7,6 +10,8 @@
 * Fixed options showing the old and the new choice together, and "%s" in the search results
 * Fixed the CSS editor adding an invisible character when saving
 * Fixed the edited message history showing numbers instead of names for mentions
+
+[1.0.0]
 
 [NEO]
 * First release of Neo as its own app, based on WaEnhancer. Versions now start at 1.0.0
