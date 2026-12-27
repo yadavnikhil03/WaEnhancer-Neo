@@ -149,7 +149,7 @@ object FeatureLoader : YukiBaseHooker() {
         pref: SharedPreferences,
         versionName: String
     ) {
-        val isSupported = supportedVersions.any { versionName.startsWith(it.replace(".xx", "")) }
+        val isSupported = SupportedVersions.contains(supportedVersions, versionName)
         if (isSupported) return
 
         disableExpirationVersion(application.classLoader)

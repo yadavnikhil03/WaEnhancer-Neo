@@ -78,7 +78,9 @@ object FeatureCatalog {
                     when (parser.getAttributeName(index)) {
                         "key" -> key = parser.getAttributeValue(index)
                         "title" -> title = readText(context, parser, index)
-                        "summary" -> summary = readText(context, parser, index)
+                        // "%s" is a placeholder for the selected option.
+                        "summary" -> summary =
+                            readText(context, parser, index).takeIf { it != "%s" }
                     }
                 }
                 if (key != null && title != null) add(ScreenItem(key, title, summary))

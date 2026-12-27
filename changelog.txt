@@ -1,3 +1,11 @@
+[1.0.1]
+* Fixed automatic transcription not starting for voice messages you send on WhatsApp 2.27.1.71
+* Fixed voice messages being sent to custom transcription servers in a file format that some of them reject, and wrong word timings
+* Fixed a possible crash in the Recordings tab on Android 9
+* Fixed WhatsApp 2.27.10 and newer being treated as supported
+* Fixed options showing the old and the new choice together, and "%s" in the search results
+* Fixed the CSS editor adding an invisible character when saving
+
 [NEO]
 * First release of Neo as its own app, based on WaEnhancer. Versions now start at 1.0.0
 * New package name, io.github.yadavnikhil03.neo: it installs as a new app, also if you have Neo 1.7.2. Export your settings, uninstall the old version, install this one, import your settings and enable the module again in LSPosed or Vector. If you use Hide My App List, allow the new package name for WhatsApp there

@@ -40,19 +40,16 @@ data class Recording(
             return
         }
 
+        // It can only be used as AutoCloseable since Android 10.
+        val retriever = MediaMetadataRetriever()
         try {
-            MediaMetadataRetriever().use { retriever ->
-                retriever.setDataSource(file.absolutePath)
-                val timeStr =
-                    retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)
-                duration = if (!timeStr.isNullOrEmpty()) {
-                    timeStr.toLongOrNull() ?: 0L
-                } else {
-                    0L
-                }
-            }
+            retriever.setDataSource(file.absolutePath)
+            duration = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)
+                ?.toLongOrNull() ?: 0L
         } catch (_: Exception) {
             duration = 0
+        } finally {
+            runCatching { retriever.release() }
         }
     }
 

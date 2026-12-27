@@ -75,10 +75,10 @@ class TranscriptionClient(private val prefs: SharedPreferences) {
     }
 
     private fun audioForm(file: File, model: String): MultipartBody.Builder {
-        val type = if (file.extension.equals("m4a", true)) "audio/mp4" else "audio/ogg"
+        val (name, type) = uploadFormat(file.name)
         val form = MultipartBody.Builder()
             .setType(MultipartBody.FORM)
-            .addFormDataPart("file", file.name, file.asRequestBody(type.toMediaType()))
+            .addFormDataPart("file", name, file.asRequestBody(type.toMediaType()))
             .addFormDataPart("model", model)
         language?.let { form.addFormDataPart("language", it) }
         return form
@@ -164,6 +164,20 @@ class TranscriptionClient(private val prefs: SharedPreferences) {
                 .followSslRedirects(false)
                 .build()
         }
+
+        /**
+         * The file name and type to send. OpenAI rejects WhatsApp's ".opus" voice messages by their
+         * name, although they are Ogg files that it can read.
+         */
+        internal fun uploadFormat(fileName: String): Pair<String, String> =
+            when (fileName.substringAfterLast('.', "").lowercase()) {
+                "m4a", "mp4" -> fileName to "audio/mp4"
+                "mp3" -> fileName to "audio/mpeg"
+                "wav" -> fileName to "audio/wav"
+                "ogg" -> fileName to "audio/ogg"
+                "opus" -> "${fileName.substringBeforeLast('.')}.ogg" to "audio/ogg"
+                else -> fileName to "application/octet-stream"
+            }
 
         /** Null means the provider detects the language. */
         internal fun normalizeLanguage(value: String): String? =

@@ -115,12 +115,14 @@ abstract class BasePreferenceFragment : PreferenceFragmentCompat(),
     /** Shows the selected option under the description, so the row does not need to be opened. */
     private fun showCurrentValue(preference: ListPreference) {
         if (preference.summaryProvider != null) return
+        // A "%s" summary is the selected option itself, not a description.
         val description = preference.summary?.toString().orEmpty()
+            .takeIf { it != preference.entry?.toString() }.orEmpty()
         val color = MaterialColors.getColor(requireContext(), R.attr.colorPrimary, 0)
         preference.summaryProvider = Preference.SummaryProvider<ListPreference> { list ->
             val entry = list.entry?.toString().orEmpty()
             SpannableStringBuilder(description).apply {
-                if (entry.isEmpty() || entry == description) return@apply
+                if (entry.isEmpty()) return@apply
                 if (isNotEmpty()) append('\n')
                 val start = length
                 append(entry)
