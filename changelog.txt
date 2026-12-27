@@ -4,6 +4,7 @@
 * Automatic transcription now includes view once voice messages, with "Unlimited View Once" enabled
 * "Floating Bottom Bar" in WhatsApp is now a slim glass capsule on Android 12 and later: the chats behind it show through, the highlight slides between the tabs and can be dragged to switch tabs, and the bar shrinks to its icons while you scroll down
 * New "Looks" at the top of Customize: one tap sets the colors, bubbles and bottom bar of WhatsApp together, such as iOS 27, Material You or AMOLED. iOS 27 also turns on the new "iOS style": font, large titles, glass buttons, switches, round bubbles and message field of iOS in all of WhatsApp. Your own setup is kept as "Your setup", so you can go back to it
+* "Show Sender Device" has new phone and computer icons in the color of the message time
 * Fixed the home screen showing WhatsApp as not connected for a while although it was
 
 ![The new design](https://raw.githubusercontent.com/yadavnikhil03/WaEnhancer-Neo/master/website/img/new-design.webp)
