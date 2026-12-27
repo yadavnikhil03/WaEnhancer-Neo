@@ -32,6 +32,35 @@ $apksigner = Join-Path $tools.FullName 'apksigner.bat'
 $match = Select-String -Path "$root\README.md" -Pattern 'SHA-256: ([0-9A-F:]{95})'
 $expected = $match.Matches[0].Groups[1].Value.Replace(':', '').ToLower()
 
+# An environment variable, because command lines are visible to other programs.
+function Set-PasswordVariable([securestring]$Password) {
+    $env:NEO_KS_PASS = (New-Object Management.Automation.PSCredential 'key', $Password).GetNetworkCredential().Password
+}
+
+function Test-KeyStorePassword([securestring]$Password) {
+    if ($Password.Length -eq 0) { return $false }
+    try {
+        Set-PasswordVariable $Password
+        & "$env:JAVA_HOME\bin\keytool.exe" -list -keystore $KeyStore -storepass:env NEO_KS_PASS | Out-Null
+        return $LASTEXITCODE -eq 0
+    } finally {
+        Remove-Item Env:NEO_KS_PASS -ErrorAction SilentlyContinue
+    }
+}
+
+$password = $null
+if (-not $AskPassword -and (Test-Path $passwordFile)) { $password = Import-Clixml $passwordFile }
+if (-not $password -or -not (Test-KeyStorePassword $password)) {
+    for ($try = 1; ; $try++) {
+        $password = Read-Host 'Keystore password' -AsSecureString
+        if (Test-KeyStorePassword $password) { break }
+        if ($try -eq 3) { throw 'The password is empty or wrong.' }
+        Write-Host 'The password is empty or wrong. Try again.'
+    }
+    if (-not $AskPassword) { $password | Export-Clixml $passwordFile }
+}
+
+Write-Host 'Password accepted. Testing and building, this takes a few minutes...'
 Push-Location $root
 try {
     & .\gradlew.bat testWhatsappDebugUnitTest assembleWhatsappRelease --console=plain -q
@@ -43,21 +72,12 @@ $apk = Get-ChildItem "$root\app\build\outputs\apk\whatsapp\release\*.apk" |
     Where-Object { $_.Name.Contains($commit) } | Select-Object -First 1
 if (-not $apk) { throw "No APK found for commit $commit." }
 
-$save = $false
-if (-not $AskPassword -and (Test-Path $passwordFile)) {
-    $password = Import-Clixml $passwordFile
-} else {
-    $password = Read-Host 'Keystore password' -AsSecureString
-    $save = -not $AskPassword
-}
-
 $output = "$HOME\Downloads\Neo-test-$commit.apk"
 $unverified = "$output.tmp"
 try {
-    # An environment variable, because command lines are visible to other programs.
-    $env:NEO_KS_PASS = (New-Object Management.Automation.PSCredential 'key', $password).GetNetworkCredential().Password
+    Set-PasswordVariable $password
     & $apksigner sign --ks $KeyStore --ks-pass env:NEO_KS_PASS --v4-signing-enabled false --out $unverified $apk.FullName
-    if ($LASTEXITCODE -ne 0) { throw "Signing failed. If the saved password is wrong, delete $passwordFile" }
+    if ($LASTEXITCODE -ne 0) { throw 'Signing failed.' }
 } finally {
     Remove-Item Env:NEO_KS_PASS -ErrorAction SilentlyContinue
 }
@@ -68,7 +88,6 @@ if ($LASTEXITCODE -ne 0 -or -not ($certificate -match "SHA-256 digest: $expected
     throw 'The signature does not match the fingerprint in README.md. The APK was deleted.'
 }
 Move-Item $unverified $output -Force
-if ($save) { $password | Export-Clixml $passwordFile }
 Write-Host "Signed and verified: $output"
 
 if ($Install) {
