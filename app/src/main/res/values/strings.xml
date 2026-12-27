@@ -527,7 +527,7 @@
     <string name="jump_first_message_sum">Add a button to skip the first message in the conversations screen</string>
     <string name="copy_selection_message_title">Copy Message Selection</string>
     <string name="copy_selection_message_sum">Add a button to select and copy a specific part of a message</string>
-    <string name="copy_selection_action">✂ Copy Selection</string>
+    <string name="copy_selection_action">Copy Selection</string>
     <string name="copy_selection_dialog_title">Copy Text</string>
     <string name="picker_loading_contacts">Loading contacts…</string>
     <string name="mode_all">All</string>
@@ -630,7 +630,7 @@
     <string name="restore_stickers_user_suffix">(user %d)</string>
     <string name="restore_stickers_loading">Reading stickers database…</string>
     <string name="restore_stickers_preview">%1$d stickers will be restored to Favorites.\n\nSaved stickers: %2$d\nAlready in Favorites: %3$d</string>
-    <string name="restore_stickers_warning">⚠️ Every sticker saved on this device will appear as a favorite, including stickers you never added to Favorites. WAE cannot undo this, you will have to remove them manually in WhatsApp.\n\nWhatsApp will be closed.</string>
+    <string name="restore_stickers_warning">Every sticker saved on this device will appear as a favorite, including stickers you never added to Favorites. WAE cannot undo this, you will have to remove them manually in WhatsApp.\n\nWhatsApp will be closed.</string>
     <string name="restore_stickers_confirm">Restore</string>
     <string name="restore_stickers_nothing">All saved stickers are already in Favorites.</string>
     <string name="restore_stickers_success">%d stickers restored to Favorites.</string>

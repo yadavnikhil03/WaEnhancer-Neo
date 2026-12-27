@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+    android:interpolator="@anim/soft_landing">
+    <translate android:duration="270" android:fromXDelta="-10%p" android:toXDelta="0" />
+    <alpha android:duration="140" android:fromAlpha="0" android:interpolator="@android:interpolator/linear" android:toAlpha="1" />
+</set>

@@ -1,6 +1,12 @@
 [1.0.2]
+* New design for the app: black and white by default, with a new font, a floating glass tab bar, larger quick settings, icons instead of emojis and new animations. The other colors are still under General > General > Preset color
 * View once voice messages now play in the chat instead of a full screen viewer, with "Unlimited View Once" enabled. An icon next to the time marks them. With "Download View Once" also enabled, the download button is next to the time
 * Automatic transcription now includes view once voice messages, with "Unlimited View Once" enabled
+* "Floating Bottom Bar" in WhatsApp is now a slim glass capsule on Android 12 and later: the chats behind it show through, the highlight slides between the tabs and can be dragged to switch tabs, and the bar shrinks to its icons while you scroll down
+* New "Looks" at the top of Customize: one tap sets the colors, bubbles and bottom bar of WhatsApp together, such as iOS 27, Material You or AMOLED. iOS 27 also turns on the new "iOS style": font, large titles, glass buttons, switches, round bubbles and message field of iOS in all of WhatsApp. Your own setup is kept as "Your setup", so you can go back to it
+* Fixed the home screen showing WhatsApp as not connected for a while although it was
+
+![The new design](https://raw.githubusercontent.com/yadavnikhil03/WaEnhancer-Neo/master/website/img/new-design.webp)
 
 [1.0.1]
 * Fixed automatic transcription not starting for voice messages you send on WhatsApp 2.27.1.71

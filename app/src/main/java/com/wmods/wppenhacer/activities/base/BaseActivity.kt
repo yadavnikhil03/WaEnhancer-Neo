@@ -15,7 +15,15 @@ open class BaseActivity : AppCompatActivity() {
         )
         theme.applyStyle(R.style.ThemeOverlay, true)
         applyThemeOverlay()
+        theme.applyStyle(R.style.ThemeOverlay_Neo, true)
         super.onCreate(savedInstanceState)
+    }
+
+    override fun finish() {
+        super.finish()
+        if (isTaskRoot) return
+        @Suppress("DEPRECATION")
+        overridePendingTransition(R.anim.slide_in_left, R.anim.slide_out_right)
     }
 
     private fun applyThemeOverlay() {
@@ -23,7 +31,7 @@ open class BaseActivity : AppCompatActivity() {
         val colorMode = prefs.getString("wae_color_mode", "preset")
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && colorMode == "monet") return
 
-        val colorPreset = prefs.getString("wae_color_preset", "green")
+        val colorPreset = prefs.getString("wae_color_preset", "mono")
         theme.applyStyle(resolveColorOverlay(colorPreset), true)
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
             theme.applyStyle(R.style.ThemeOverlay_LegacyTextColors, true)
@@ -37,6 +45,7 @@ open class BaseActivity : AppCompatActivity() {
         "orange" -> R.style.ThemeOverlay_MaterialOrange
         "red" -> R.style.ThemeOverlay_MaterialRed
         "pink" -> R.style.ThemeOverlay_MaterialPink
-        else -> R.style.ThemeOverlay_MaterialGreen
+        "green" -> R.style.ThemeOverlay_MaterialGreen
+        else -> R.style.ThemeOverlay_MaterialMono
     }
 }

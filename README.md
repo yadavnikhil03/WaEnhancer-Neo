@@ -93,4 +93,6 @@ Thanks also to [chiteroman](https://github.com/chiteroman) (Bootloader Spoofer),
 
 [GPL-3.0](LICENSE), the same as the original project. Derivative works must also publish their source under GPL-3.0.
 
+The app uses the [Inter Tight](https://github.com/rsms/inter-tight) font, under the [SIL Open Font License 1.1](licenses/OFL-1.1.txt).
+
 This repository contains no WhatsApp or Meta source code and distributes no WhatsApp APKs. The module does not unlock paid features or weaken WhatsApp's encryption. The project is not affiliated with WhatsApp or Meta.

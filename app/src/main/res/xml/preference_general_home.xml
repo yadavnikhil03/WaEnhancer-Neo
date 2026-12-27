@@ -21,7 +21,7 @@
             app:title="@string/wae_color_mode" />
 
         <ListPreference
-            app:defaultValue="green"
+            app:defaultValue="mono"
             app:entries="@array/wae_color_preset_entries"
             app:entryValues="@array/wae_color_preset_values"
             app:key="wae_color_preset"

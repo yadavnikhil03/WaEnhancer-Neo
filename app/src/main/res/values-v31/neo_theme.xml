@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Neo.Start" parent="AppTheme">
+        <item name="android:windowBackground">@color/neo_background</item>
+        <item name="android:windowSplashScreenBackground">@color/neo_background</item>
+        <item name="android:statusBarColor">@color/neo_background</item>
+        <item name="android:navigationBarColor">@color/neo_background</item>
+    </style>
+</resources>

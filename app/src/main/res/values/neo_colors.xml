@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="neo_background">#F2F2F4</color>
+    <color name="neo_surface_low">#F9F9FA</color>
+    <color name="neo_surface">#FFFFFF</color>
+    <color name="neo_surface_high">#E8E8EB</color>
+    <color name="neo_surface_highest">#DCDCE1</color>
+    <color name="neo_on_surface">#0C0C0D</color>
+    <color name="neo_on_surface_variant">#5E5E66</color>
+    <color name="neo_outline">#A9A9B1</color>
+    <color name="neo_outline_variant">#DEDEE3</color>
+
+    <color name="neo_mono_primary">#111113</color>
+    <color name="neo_mono_on_primary">#FFFFFF</color>
+    <color name="neo_mono_container">#DCDCE1</color>
+    <color name="neo_mono_on_container">#111113</color>
+    <color name="neo_mono_secondary">#4A4A51</color>
+
+    <color name="neo_glass_tint">#A6FFFFFF</color>
+    <color name="neo_glass_pill">#1A000000</color>
+    <item name="neo_glass_rim" format="float" type="dimen">0.55</item>
+    <item name="neo_glass_shade" format="float" type="dimen">0.10</item>
+
+    <color name="neo_fade_center">#8CF2F2F4</color>
+    <color name="neo_fade_end">#00F2F2F4</color>
+</resources>

@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Look of the app's own screens. AppTheme is also used inside WhatsApp, so it stays as it is. -->
+    <style name="ThemeOverlay.Neo" parent="">
+        <item name="android:colorBackground">@color/neo_background</item>
+        <item name="android:windowBackground">@color/neo_background</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="colorOnBackground">@color/neo_on_surface</item>
+        <item name="colorSurface">@color/neo_background</item>
+        <item name="colorSurfaceDim">@color/neo_background</item>
+        <item name="colorSurfaceBright">@color/neo_surface_high</item>
+        <item name="colorSurfaceVariant">@color/neo_surface_high</item>
+        <item name="colorSurfaceContainerLowest">@color/neo_background</item>
+        <item name="colorSurfaceContainerLow">@color/neo_surface_low</item>
+        <item name="colorSurfaceContainer">@color/neo_surface</item>
+        <item name="colorSurfaceContainerHigh">@color/neo_surface_high</item>
+        <item name="colorSurfaceContainerHighest">@color/neo_surface_highest</item>
+        <item name="colorOnSurface">@color/neo_on_surface</item>
+        <item name="colorOnSurfaceVariant">@color/neo_on_surface_variant</item>
+        <item name="colorOutline">@color/neo_outline</item>
+        <item name="colorOutlineVariant">@color/neo_outline_variant</item>
+        <item name="android:textColorPrimary">@color/neo_on_surface</item>
+        <item name="android:textColorSecondary">@color/neo_on_surface_variant</item>
+
+        <item name="textAppearanceDisplaySmall">@style/TextAppearance.Neo.Display</item>
+        <item name="textAppearanceHeadlineLarge">@style/TextAppearance.Neo.Display</item>
+        <item name="textAppearanceHeadlineMedium">@style/TextAppearance.Neo.Headline</item>
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.Neo.HeadlineSmall</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.Neo.Title</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.Neo.TitleMedium</item>
+        <item name="textAppearanceTitleSmall">@style/TextAppearance.Neo.TitleSmall</item>
+        <item name="textAppearanceBodyLarge">@style/TextAppearance.Neo.BodyLarge</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.Neo.Body</item>
+        <item name="textAppearanceBodySmall">@style/TextAppearance.Neo.BodySmall</item>
+        <item name="textAppearanceLabelLarge">@style/TextAppearance.Neo.Label</item>
+        <item name="textAppearanceLabelMedium">@style/TextAppearance.Neo.LabelMedium</item>
+        <item name="textAppearanceHeadline6">@style/TextAppearance.Neo.Title</item>
+        <item name="textAppearanceSubtitle1">@style/TextAppearance.Neo.BodyLarge</item>
+        <item name="textAppearanceBody2">@style/TextAppearance.Neo.Body</item>
+        <item name="textAppearanceCaption">@style/TextAppearance.Neo.BodySmall</item>
+
+        <item name="homeAsUpIndicator">@drawable/ic_neo_back</item>
+        <item name="toolbarStyle">@style/Widget.Neo.Toolbar</item>
+        <item name="actionButtonStyle">@style/Widget.Neo.ActionButton</item>
+        <item name="actionOverflowButtonStyle">@style/Widget.Neo.ActionButton.Overflow</item>
+        <item name="toolbarNavigationButtonStyle">@style/Widget.Neo.NavigationButton</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.Neo.Dialog</item>
+        <item name="alertDialogTheme">@style/ThemeOverlay.Neo.AlertDialog</item>
+        <item name="android:alertDialogTheme">@style/ThemeOverlay.Neo.AlertDialog</item>
+        <item name="popupMenuBackground">@drawable/bg_popup</item>
+    </style>
+
+    <style name="Widget.Neo.Toolbar" parent="Widget.Material3.Toolbar">
+        <item name="titleTextAppearance">@style/TextAppearance.Neo.Title</item>
+        <item name="titleTextColor">?attr/colorOnSurface</item>
+        <item name="android:minHeight">?attr/actionBarSize</item>
+        <item name="contentInsetStart">12dp</item>
+        <item name="contentInsetStartWithNavigation">0dp</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">12dp</item>
+    </style>
+
+    <!-- Dialogs opened by list and text settings. -->
+    <style name="ThemeOverlay.Neo.AlertDialog" parent="ThemeOverlay.Material3.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/bg_dialog_window</item>
+        <item name="android:colorBackground">@color/neo_surface</item>
+        <item name="colorSurface">@color/neo_surface</item>
+        <item name="android:fontFamily">@font/neo_medium</item>
+        <item name="android:windowTitleStyle">@style/MaterialAlertDialog.Neo.Title</item>
+    </style>
+
+    <style name="ThemeOverlay.Neo.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorSurfaceContainerHigh">@color/neo_surface</item>
+        <item name="android:fontFamily">@font/neo_medium</item>
+        <item name="shapeAppearanceCornerExtraLarge">@style/ShapeAppearance.Neo.Dialog</item>
+        <item name="materialAlertDialogTitleTextStyle">@style/MaterialAlertDialog.Neo.Title</item>
+    </style>
+
+    <style name="ShapeAppearance.Neo.Dialog" parent="ShapeAppearance.Material3.Corner.ExtraLarge">
+        <item name="cornerSize">32dp</item>
+    </style>
+
+    <style name="MaterialAlertDialog.Neo.Title" parent="MaterialAlertDialog.Material3.Title.Text">
+        <item name="android:textAppearance">@style/TextAppearance.Neo.HeadlineSmall</item>
+        <item name="android:fontFamily">@font/neo_bold</item>
+    </style>
+
+    <!-- The accent that matches the neutral surfaces. -->
+    <style name="ThemeOverlay.MaterialMono" parent="ThemeOverlay.Material3">
+        <item name="colorPrimary">@color/neo_mono_primary</item>
+        <item name="colorOnPrimary">@color/neo_mono_on_primary</item>
+        <item name="colorPrimaryContainer">@color/neo_mono_container</item>
+        <item name="colorOnPrimaryContainer">@color/neo_mono_on_container</item>
+        <item name="colorSecondary">@color/neo_mono_secondary</item>
+        <item name="colorOnSecondary">@color/neo_mono_on_primary</item>
+        <item name="colorSecondaryContainer">@color/neo_mono_container</item>
+        <item name="colorOnSecondaryContainer">@color/neo_mono_on_container</item>
+        <item name="colorTertiary">@color/neo_mono_secondary</item>
+        <item name="colorOnTertiary">@color/neo_mono_on_primary</item>
+        <item name="colorTertiaryContainer">@color/neo_mono_container</item>
+        <item name="colorOnTertiaryContainer">@color/neo_mono_on_container</item>
+        <item name="colorAccent">@color/neo_mono_primary</item>
+        <item name="android:colorAccent">@color/neo_mono_primary</item>
+    </style>
+
+    <!-- Shown by the system while the app starts, before the theme is applied in code. -->
+    <style name="Theme.Neo.Start" parent="AppTheme">
+        <item name="android:windowBackground">@color/neo_background</item>
+        <item name="android:statusBarColor">@color/neo_background</item>
+        <item name="android:navigationBarColor">@color/neo_background</item>
+    </style>
+
+    <!-- region Type -->
+    <style name="TextAppearance.Neo.Display" parent="TextAppearance.Material3.HeadlineLarge">
+        <item name="fontFamily">@font/neo_bold</item>
+        <item name="android:fontFamily">@font/neo_bold</item>
+        <item name="android:textSize">@dimen/large_title_size</item>
+        <item name="android:letterSpacing">-0.02</item>
+        <item name="lineHeight">42sp</item>
+        <item name="android:lineHeight">42sp</item>
+    </style>
+
+    <style name="TextAppearance.Neo.Headline" parent="TextAppearance.Neo.Display">
+        <item name="android:textSize">30sp</item>
+        <item name="lineHeight">34sp</item>
+        <item name="android:lineHeight">34sp</item>
+    </style>
+
+    <style name="TextAppearance.Neo.HeadlineSmall" parent="TextAppearance.Neo.Display">
+        <item name="android:textSize">24sp</item>
+        <item name="android:letterSpacing">-0.015</item>
+        <item name="lineHeight">29sp</item>
+        <item name="android:lineHeight">29sp</item>
+    </style>
+
+    <style name="TextAppearance.Neo.Title" parent="TextAppearance.Neo.Display">
+        <item name="android:textSize">20sp</item>
+        <item name="android:letterSpacing">-0.01</item>
+        <item name="lineHeight">25sp</item>
+        <item name="android:lineHeight">25sp</item>
+    </style>
+
+    <style name="TextAppearance.Neo.TitleMedium" parent="TextAppearance.Material3.TitleMedium">
+        <item name="fontFamily">@font/neo_semibold</item>
+        <item name="android:fontFamily">@font/neo_semibold</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="lineHeight">22sp</item>
+        <item name="android:lineHeight">22sp</item>
+    </style>
+
+    <style name="TextAppearance.Neo.TitleSmall" parent="TextAppearance.Neo.TitleMedium">
+        <item name="android:textSize">15sp</item>
+        <item name="lineHeight">19sp</item>
+        <item name="android:lineHeight">19sp</item>
+    </style>
+
+    <style name="TextAppearance.Neo.BodyLarge" parent="TextAppearance.Neo.TitleMedium">
+        <item name="android:textSize">16sp</item>
+        <item name="lineHeight">21sp</item>
+        <item name="android:lineHeight">21sp</item>
+    </style>
+
+    <style name="TextAppearance.Neo.Body" parent="TextAppearance.Material3.BodyMedium">
+        <item name="fontFamily">@font/neo_medium</item>
+        <item name="android:fontFamily">@font/neo_medium</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:letterSpacing">0.005</item>
+        <item name="lineHeight">19sp</item>
+        <item name="android:lineHeight">19sp</item>
+    </style>
+
+    <style name="TextAppearance.Neo.BodySmall" parent="TextAppearance.Neo.Body">
+        <item name="android:textSize">12.5sp</item>
+        <item name="lineHeight">17sp</item>
+        <item name="android:lineHeight">17sp</item>
+    </style>
+
+    <style name="TextAppearance.Neo.Label" parent="TextAppearance.Material3.LabelLarge">
+        <item name="fontFamily">@font/neo_semibold</item>
+        <item name="android:fontFamily">@font/neo_semibold</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <style name="TextAppearance.Neo.LabelMedium" parent="TextAppearance.Neo.Label">
+        <item name="android:textSize">13sp</item>
+    </style>
+
+    <!-- Versions, states and other details. -->
+    <style name="TextAppearance.Neo.Mono" parent="TextAppearance.Material3.BodySmall">
+        <item name="fontFamily">monospace</item>
+        <item name="android:fontFamily">monospace</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="lineHeight">17sp</item>
+        <item name="android:lineHeight">17sp</item>
+    </style>
+    <!-- endregion -->
+
+    <!-- region Widgets -->
+    <style name="Widget.Neo.ActionButton" parent="Widget.AppCompat.ActionButton">
+        <item name="android:background">@drawable/bg_circle_button</item>
+        <item name="android:minWidth">48dp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:maxHeight">48dp</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">12dp</item>
+        <item name="android:stateListAnimator">@animator/press_scale</item>
+    </style>
+
+    <style name="Widget.Neo.ActionButton.Overflow" parent="Widget.AppCompat.ActionButton.Overflow">
+        <item name="android:background">@drawable/bg_circle_button</item>
+        <item name="android:minWidth">48dp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:maxHeight">48dp</item>
+        <item name="android:tint">?attr/colorOnSurface</item>
+        <item name="android:stateListAnimator">@animator/press_scale</item>
+    </style>
+
+    <style name="Widget.Neo.NavigationButton" parent="Widget.AppCompat.Toolbar.Button.Navigation">
+        <item name="android:background">@drawable/bg_circle_button</item>
+        <item name="android:minWidth">48dp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:maxHeight">48dp</item>
+        <item name="android:scaleType">center</item>
+        <item name="android:stateListAnimator">@animator/press_scale</item>
+    </style>
+
+    <style name="Widget.Neo.Card" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">?attr/colorSurfaceContainer</item>
+        <item name="cardCornerRadius">@dimen/neo_card_radius</item>
+        <item name="cardElevation">0dp</item>
+        <item name="strokeWidth">0dp</item>
+    </style>
+
+    <style name="Widget.Neo.Card.Clickable">
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:stateListAnimator">@animator/press_scale</item>
+    </style>
+
+    <style name="Widget.Neo.Chip" parent="Widget.Material3.Chip.Filter">
+        <item name="chipBackgroundColor">@color/chip_background</item>
+        <item name="chipStrokeWidth">0dp</item>
+        <item name="android:textColor">@color/chip_text</item>
+        <item name="checkedIconVisible">false</item>
+        <item name="chipCornerRadius">20dp</item>
+        <item name="chipMinHeight">40dp</item>
+        <item name="chipStartPadding">10dp</item>
+        <item name="chipEndPadding">10dp</item>
+    </style>
+
+    <style name="ShapeAppearance.Neo.Logo" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">22dp</item>
+    </style>
+
+    <style name="AboutLink">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="android:layout_marginTop">2dp</item>
+        <item name="android:background">?attr/selectableItemBackground</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingStart">20dp</item>
+        <item name="android:paddingEnd">20dp</item>
+        <item name="android:drawablePadding">16dp</item>
+        <item name="android:textAppearance">?attr/textAppearanceBodyLarge</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="drawableTint">?attr/colorOnSurfaceVariant</item>
+    </style>
+    <!-- endregion -->
+</resources>

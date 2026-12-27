@@ -18,10 +18,9 @@
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
             android:background="@drawable/toolbar_background"
-            app:logo="@mipmap/launcher"
+            app:navigationIcon="@drawable/ic_neo_back"
             app:title="CSS Editor"
-            app:titleCentered="false"
-            app:titleTextAppearance="@style/ToolbarTitleStyle" />
+            app:titleTextColor="?attr/colorOnSurface" />
 
     </com.google.android.material.appbar.AppBarLayout>
 

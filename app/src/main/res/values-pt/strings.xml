@@ -503,7 +503,7 @@
     <string name="jump_first_message_sum">Adicione uma opção para ir ao topo de uma conversa</string>
     <string name="copy_selection_message_title">Copiar seleção de mensagem</string>
     <string name="copy_selection_message_sum">Adiciona um botão para selecionar e copiar uma parte específica de uma mensagem</string>
-    <string name="copy_selection_action">✂ Copiar seleção</string>
+    <string name="copy_selection_action">Copiar seleção</string>
     <string name="copy_selection_dialog_title">Copiar texto</string>
     <string name="picker_loading_contacts">Carregando contatos…</string>
     <string name="mode_all">Todos</string>
@@ -555,7 +555,7 @@
     <string name="restore_stickers_user_suffix">(usuário %d)</string>
     <string name="restore_stickers_loading">Lendo o banco de figurinhas…</string>
     <string name="restore_stickers_preview">%1$d figurinhas serão restauradas para os Favoritos.\n\nFigurinhas salvas: %2$d\nJá nos Favoritos: %3$d</string>
-    <string name="restore_stickers_warning">⚠️ Todas as figurinhas salvas neste aparelho vão aparecer como favoritas, inclusive as que você nunca favoritou. O WAE não consegue desfazer isso, será preciso removê-las manualmente no WhatsApp.\n\nO WhatsApp será fechado.</string>
+    <string name="restore_stickers_warning">Todas as figurinhas salvas neste aparelho vão aparecer como favoritas, inclusive as que você nunca favoritou. O WAE não consegue desfazer isso, será preciso removê-las manualmente no WhatsApp.\n\nO WhatsApp será fechado.</string>
     <string name="restore_stickers_confirm">Restaurar</string>
     <string name="restore_stickers_nothing">Todas as figurinhas salvas já estão nos Favoritos.</string>
     <string name="restore_stickers_success">%d figurinhas restauradas para os Favoritos.</string>
@@ -613,4 +613,13 @@
     <string name="receipt_time_ago">há %s</string>
     <string name="download_cover_photo_question">Baixar a foto de capa?</string>
     <string name="cover_photo_original_unavailable">Original indisponível, salvando a imagem exibida</string>
+    <string name="supported_versions">Compatível: %1$s</string>
+    <string name="color_preset_mono">Preto e branco</string>
+    <string name="app_state_checking">Verificando conexão…</string>
+    <string name="looks">Estilos</string>
+    <string name="looks_sum">Um toque define as cores, os balões e a barra inferior do WhatsApp. Você ainda pode alterar cada configuração abaixo.</string>
+    <string name="looks_own">Sua configuração</string>
+    <string name="looks_restart">Reinicie o WhatsApp para ver o novo estilo.</string>
+    <string name="ios_style">Estilo iOS</string>
+    <string name="ios_style_sum">Dá a todas as telas do WhatsApp a aparência do iOS: fonte, títulos grandes, botões de vidro, interruptores, balões redondos, linhas de lista e campo de mensagem</string>
 </resources>

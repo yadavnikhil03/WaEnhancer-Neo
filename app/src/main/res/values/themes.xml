@@ -55,29 +55,27 @@
 
     <style name="ModernButton" parent="Widget.Material3.Button">
         <item name="android:minHeight">@dimen/button_height</item>
-        <item name="android:minWidth">@dimen/button_min_width</item>
-        <item name="cornerRadius">@dimen/card_radius_medium</item>
+        <item name="android:paddingStart">20dp</item>
+        <item name="android:paddingEnd">20dp</item>
         <item name="android:textAllCaps">false</item>
-        <item name="android:letterSpacing">0.02</item>
+        <item name="android:stateListAnimator">@animator/press_scale</item>
     </style>
 
     <style name="ModernButton.Outlined" parent="Widget.Material3.Button.OutlinedButton">
         <item name="android:minHeight">@dimen/button_height</item>
-        <item name="android:minWidth">@dimen/button_min_width</item>
-        <item name="cornerRadius">@dimen/card_radius_medium</item>
+        <item name="strokeColor">?attr/colorOutlineVariant</item>
         <item name="android:textAllCaps">false</item>
+        <item name="android:stateListAnimator">@animator/press_scale</item>
     </style>
 
-    <style name="BottomNavStyle" parent="Widget.Material3.BottomNavigationView">
-        <item name="itemActiveIndicatorStyle">@style/NavActiveIndicator</item>
-        <item name="labelVisibilityMode">labeled</item>
-        <item name="android:minHeight">@dimen/nav_bar_height</item>
-        <item name="elevation">0dp</item>
-    </style>
-
-    <style name="NavActiveIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
-        <item name="android:color">?colorPrimaryContainer</item>
-        <item name="shapeAppearance">@style/ShapeAppearance.Material3.Corner.Full</item>
+    <style name="ModernButton.Tonal" parent="Widget.Material3.Button.TonalButton">
+        <item name="android:minHeight">@dimen/button_height</item>
+        <item name="android:paddingStart">20dp</item>
+        <item name="android:paddingEnd">20dp</item>
+        <item name="backgroundTint">?attr/colorSurfaceContainerHigh</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:stateListAnimator">@animator/press_scale</item>
     </style>
 
 </resources>

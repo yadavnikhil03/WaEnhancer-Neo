@@ -503,7 +503,7 @@ Harap gunakan versi WhatsApp yang didukung!</string>
     <string name="jump_first_message_sum">Tambahkan tombol untuk pergi ke pesan pertama di layar percakapan</string>
     <string name="copy_selection_message_title">Salin Pilihan Pesan</string>
     <string name="copy_selection_message_sum">Tambahkan tombol untuk memilih dan menyalin bagian tertentu dari pesan</string>
-    <string name="copy_selection_action">✂ Salin Pilihan</string>
+    <string name="copy_selection_action">Salin Pilihan</string>
     <string name="copy_selection_dialog_title">Salin Teks</string>
     <string name="picker_loading_contacts">Memuat kontak…</string>
     <string name="mode_all">Semua</string>
@@ -555,7 +555,7 @@ Harap gunakan versi WhatsApp yang didukung!</string>
     <string name="restore_stickers_user_suffix">(pengguna %d)</string>
     <string name="restore_stickers_loading">Membaca database stiker…</string>
     <string name="restore_stickers_preview">%1$d stiker akan dipulihkan ke Favorit.\n\nStiker tersimpan: %2$d\nSudah di Favorit: %3$d</string>
-    <string name="restore_stickers_warning">⚠️ Semua stiker yang tersimpan di perangkat ini akan muncul sebagai favorit, termasuk stiker yang tidak pernah Anda tambahkan ke Favorit. WAE tidak dapat membatalkannya, Anda harus menghapusnya secara manual di WhatsApp.\n\nWhatsApp akan ditutup.</string>
+    <string name="restore_stickers_warning">Semua stiker yang tersimpan di perangkat ini akan muncul sebagai favorit, termasuk stiker yang tidak pernah Anda tambahkan ke Favorit. WAE tidak dapat membatalkannya, Anda harus menghapusnya secara manual di WhatsApp.\n\nWhatsApp akan ditutup.</string>
     <string name="restore_stickers_confirm">Pulihkan</string>
     <string name="restore_stickers_nothing">Semua stiker tersimpan sudah ada di Favorit.</string>
     <string name="restore_stickers_success">%d stiker dipulihkan ke Favorit.</string>
@@ -613,4 +613,13 @@ Harap gunakan versi WhatsApp yang didukung!</string>
     <string name="receipt_time_ago">%s yang lalu</string>
     <string name="download_cover_photo_question">Unduh foto sampul?</string>
     <string name="cover_photo_original_unavailable">Asli tidak tersedia, menyimpan gambar yang ditampilkan</string>
+    <string name="supported_versions">Didukung: %1$s</string>
+    <string name="color_preset_mono">Hitam putih</string>
+    <string name="app_state_checking">Memeriksa koneksi…</string>
+    <string name="looks">Tampilan</string>
+    <string name="looks_sum">Satu ketukan mengatur warna, gelembung, dan bilah bawah WhatsApp. Setiap setelan di bawah tetap bisa diubah.</string>
+    <string name="looks_own">Setelan Anda</string>
+    <string name="looks_restart">Mulai ulang WhatsApp untuk melihat tampilan baru.</string>
+    <string name="ios_style">Gaya iOS</string>
+    <string name="ios_style_sum">Memberi semua layar WhatsApp tampilan iOS: font, judul besar, tombol kaca, sakelar, gelembung bulat, garis daftar, dan kolom pesan</string>
 </resources>

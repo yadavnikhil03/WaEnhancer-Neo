@@ -126,7 +126,7 @@
     <string name="privacy">Privacidad</string>
     <string name="module_enabled">Módulo Activado</string>
     <string name="version_s">Versión %s</string>
-    <string name="module_disabled">Módulo Desactivado❗\nVe a LSPosed y actívalo</string>
+    <string name="module_disabled">Módulo Desactivado\nVe a LSPosed y actívalo</string>
     <string name="whatsapp_in_background">WhatsApp activo en segundo plano</string>
     <string name="whatsapp_is_not_running_or_has_not_been_activated_in_lsposed">WhatsApp no esta abierto o no se ha activado en LSPosed</string>
     <string name="business_is_not_running_or_has_not_been_activated_in_lsposed">Business no está abierto o no se ha activado en Lsposed</string>
@@ -494,7 +494,7 @@
     <string name="jump_first_message_sum">Agrega un botón para omitir el primer mensaje en la pantalla de conversaciones</string>
     <string name="copy_selection_message_title">Copiar selección de mensaje</string>
     <string name="copy_selection_message_sum">Agrega un botón para seleccionar y copiar una parte específica de una mensaje</string>
-    <string name="copy_selection_action">✂ Copiar selección</string>
+    <string name="copy_selection_action">Copiar selección</string>
     <string name="copy_selection_dialog_title">Copiar texto</string>
     <string name="picker_loading_contacts">Cargando contactos…</string>
     <string name="mode_all">Todos</string>
@@ -546,7 +546,7 @@
     <string name="restore_stickers_user_suffix">(usuario %d)</string>
     <string name="restore_stickers_loading">Leyendo la base de datos de stickers…</string>
     <string name="restore_stickers_preview">Se restaurarán %1$d stickers a Favoritos.\n\nStickers guardados: %2$d\nYa en Favoritos: %3$d</string>
-    <string name="restore_stickers_warning">⚠️ Todos los stickers guardados en este dispositivo aparecerán como favoritos, incluidos los que nunca añadiste a Favoritos. WAE no puede deshacer esto, tendrás que quitarlos manualmente en WhatsApp.\n\nWhatsApp se cerrará.</string>
+    <string name="restore_stickers_warning">Todos los stickers guardados en este dispositivo aparecerán como favoritos, incluidos los que nunca añadiste a Favoritos. WAE no puede deshacer esto, tendrás que quitarlos manualmente en WhatsApp.\n\nWhatsApp se cerrará.</string>
     <string name="restore_stickers_confirm">Restaurar</string>
     <string name="restore_stickers_nothing">Todos los stickers guardados ya están en Favoritos.</string>
     <string name="restore_stickers_success">%d stickers restaurados a Favoritos.</string>
@@ -604,4 +604,13 @@
     <string name="receipt_time_ago">hace %s</string>
     <string name="download_cover_photo_question">¿Descargar la foto de portada?</string>
     <string name="cover_photo_original_unavailable">Original no disponible, se guarda la imagen mostrada</string>
+    <string name="supported_versions">Compatibles: %1$s</string>
+    <string name="color_preset_mono">Blanco y negro</string>
+    <string name="app_state_checking">Comprobando la conexión…</string>
+    <string name="looks">Estilos</string>
+    <string name="looks_sum">Un toque ajusta los colores, las burbujas y la barra inferior de WhatsApp. Aún puedes cambiar cada ajuste por separado más abajo.</string>
+    <string name="looks_own">Tu configuración</string>
+    <string name="looks_restart">Reinicia WhatsApp para ver el nuevo estilo.</string>
+    <string name="ios_style">Estilo iOS</string>
+    <string name="ios_style_sum">Da a todas las pantallas de WhatsApp el aspecto de iOS: fuente, títulos grandes, botones de cristal, interruptores, burbujas redondas, líneas de lista y campo de mensaje</string>
 </resources>

@@ -9,7 +9,6 @@
     <dimen name="card_radius_xl">24dp</dimen>
 
     <dimen name="card_elevation_low">2dp</dimen>
-    <dimen name="card_elevation_medium">4dp</dimen>
     <dimen name="card_elevation_high">8dp</dimen>
 
     <dimen name="spacing_xs">4dp</dimen>
@@ -19,7 +18,6 @@
     <dimen name="spacing_xl">32dp</dimen>
 
     <dimen name="button_height">48dp</dimen>
-    <dimen name="button_min_width">120dp</dimen>
 
     <dimen name="icon_size_small">20dp</dimen>
     <dimen name="icon_size_medium">24dp</dimen>
@@ -28,6 +26,11 @@
     <dimen name="status_card_min_height">72dp</dimen>
     <dimen name="status_icon_size">28dp</dimen>
 
-    <dimen name="nav_bar_height">64dp</dimen>
     <dimen name="nav_icon_size">24dp</dimen>
+
+    <dimen name="neo_card_radius">26dp</dimen>
+    <dimen name="tab_bar_clearance">88dp</dimen>
+    <dimen name="tab_bar_margin">16dp</dimen>
+    <dimen name="neo_glass_elevation">5dp</dimen>
+    <dimen name="large_title_size">38sp</dimen>
 </resources>

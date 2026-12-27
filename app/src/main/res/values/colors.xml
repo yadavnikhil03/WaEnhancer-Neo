@@ -33,8 +33,8 @@
     <color name="whatsapp_teal">#075E54</color>
 
     <color name="surface_elevated">#FAFAFA</color>
-    <color name="surface_container">#F5F5F5</color>
-    <color name="surface_container_high">#EEEEEE</color>
+    <color name="surface_container">@color/neo_surface</color>
+    <color name="surface_container_high">@color/neo_surface_high</color>
 
     <color name="nav_indicator">#E8F5E9</color>
     <color name="nav_background">#FFFFFF</color>
@@ -47,14 +47,14 @@
     <color name="status_inactive">#FF5252</color>
     <color name="status_warning">#FFAB40</color>
 
-    <color name="text_primary">#212121</color>
-    <color name="text_secondary">#757575</color>
+    <color name="text_primary">@color/neo_on_surface</color>
+    <color name="text_secondary">@color/neo_on_surface_variant</color>
     <color name="text_tertiary">#9E9E9E</color>
     <color name="text_on_gradient">#FFFFFF</color>
 
     <color name="background_color">#FAFAFA</color>
     <color name="surface_color">#FFFFFF</color>
-    <color name="primary_color">#00796B</color>
+    <color name="primary_color">@color/neo_on_surface</color>
 
     <color name="log_info">#424242</color>
     <color name="log_success">#18733D</color>

@@ -435,13 +435,17 @@ object WppCore {
         )
     }
 
+    // Asked for with every message bubble, so the search must not be repeated.
+    private val themeMethod by lazy {
+        ReflectionUtils.findMethodUsingFilterIfExists(mStartUpConfig!!.javaClass) { method ->
+            method.parameterCount == 0 && method.returnType == Int::class.javaPrimitiveType
+        }
+    }
+
     @JvmStatic
     fun getDefaultTheme(): Int {
         if (mStartUpConfig != null) {
-            val result =
-                ReflectionUtils.findMethodUsingFilterIfExists(mStartUpConfig!!.javaClass) { method ->
-                    method.parameterCount == 0 && method.returnType == Int::class.javaPrimitiveType
-                }
+            val result = themeMethod
             if (result != null) {
                 val value = ReflectionUtils.callMethod(result, mStartUpConfig)
                 if (value != null) return value as Int

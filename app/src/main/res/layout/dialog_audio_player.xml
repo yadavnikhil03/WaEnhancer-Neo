@@ -19,8 +19,7 @@
             android:layout_toStartOf="@+id/btn_close"
             android:layout_centerVertical="true"
             android:text="Recording"
-            android:textSize="16sp"
-            android:textStyle="bold"
+            android:textAppearance="@style/TextAppearance.Neo.TitleMedium"
             android:maxLines="1"
             android:ellipsize="middle"
             android:textColor="?android:textColorPrimary" />
@@ -54,7 +53,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="0:00"
-            android:textSize="12sp"
+            android:textAppearance="@style/TextAppearance.Neo.Mono"
             android:textColor="?android:textColorSecondary" />
 
         <View
@@ -67,7 +66,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="0:00"
-            android:textSize="12sp"
+            android:textAppearance="@style/TextAppearance.Neo.Mono"
             android:textColor="?android:textColorSecondary" />
     </LinearLayout>
 
@@ -80,6 +79,7 @@
         android:background="@drawable/circle_button_background"
         android:src="@drawable/ic_play"
         android:contentDescription="@string/play_pause"
-        android:padding="16dp" />
+        android:padding="18dp"
+        android:tint="@color/neo_background" />
 
 </LinearLayout>

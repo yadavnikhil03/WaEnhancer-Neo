@@ -1,13 +1,19 @@
 package com.wmods.wppenhacer.ui.fragments
 
 import com.wmods.wppenhacer.databinding.ItemHomeStatusBinding
+import com.wmods.wppenhacer.databinding.ItemQuickTileBinding
+import com.wmods.wppenhacer.ui.widget.StatusDotView
+import com.wmods.wppenhacer.ui.widget.padForTabBar
+import com.wmods.wppenhacer.ui.widget.riseInChildren
+import com.google.android.material.color.MaterialColors
+import android.animation.ArgbEvaluator
+import android.animation.ValueAnimator
+import android.view.HapticFeedbackConstants
+import android.widget.LinearLayout
+import androidx.core.view.updateLayoutParams
 import com.wmods.wppenhacer.activities.SearchActivity
 import com.wmods.wppenhacer.UpdateChecker
-import com.google.android.material.chip.Chip
-import androidx.core.view.children
-import androidx.annotation.DrawableRes
 import androidx.annotation.ColorRes
-import android.content.res.ColorStateList
 import android.content.ActivityNotFoundException
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -18,11 +24,13 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import androidx.core.app.ActivityOptionsCompat
 import androidx.core.content.ContextCompat
 import androidx.core.content.edit
 import androidx.lifecycle.lifecycleScope
@@ -66,6 +74,8 @@ class HomeFragment : BaseFragment() {
     /** Version reported by each hooked app that answered since this screen was opened. */
     private val connectedVersions = HashMap<String, String?>()
 
+    private var answerDeadline = 0L
+
     private val statusReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
             val packageName = when (intent.getStringExtra("PKG")) {
@@ -106,16 +116,23 @@ class HomeFragment : BaseFragment() {
         }
 
         binding.searchCard.setOnClickListener {
-            startActivity(Intent(requireContext(), SearchActivity::class.java))
+            val options = ActivityOptionsCompat.makeCustomAnimation(
+                requireContext(),
+                R.anim.slide_in_right,
+                R.anim.slide_out_left
+            )
+            startActivity(Intent(requireContext(), SearchActivity::class.java), options.toBundle())
         }
         binding.exportBtn.setOnClickListener { saveConfigs(requireContext()) }
         binding.importBtn.setOnClickListener { importConfigs(requireContext()) }
         binding.resetBtn.setOnClickListener { confirmReset(requireContext()) }
         binding.diagBtn.setOnClickListener { showDiagnosticsDialog() }
 
+        binding.nestedScrollView.padForTabBar()
         createQuickSettings(inflater)
         showDeviceInfo()
         checkForUpdates()
+        if (savedInstanceState == null) binding.content.riseInChildren()
 
         return binding.root
     }
@@ -123,8 +140,26 @@ class HomeFragment : BaseFragment() {
     override fun onResume() {
         super.onResume()
         refreshQuickSettings()
+        askApps()
+        awaitAnswer(ANSWER_TIMEOUT)
+    }
+
+    /**
+     * Asks the hooked apps to report themselves. Android holds back normal broadcasts to apps that
+     * sleep in the background, for half a minute or more, so this one has foreground priority.
+     */
+    private fun askApps() {
+        requireContext().sendBroadcast(
+            Intent("${BuildConfig.APPLICATION_ID}.CHECK_WPP")
+                .addFlags(Intent.FLAG_RECEIVER_FOREGROUND)
+        )
+    }
+
+    /** Until the time is up, an app that did not answer is being checked, not disconnected. */
+    private fun awaitAnswer(timeout: Long) {
+        answerDeadline = SystemClock.elapsedRealtime() + timeout
         renderStatus()
-        requireContext().sendBroadcast(Intent("${BuildConfig.APPLICATION_ID}.CHECK_WPP"))
+        binding.root.postDelayed({ if (_binding != null) renderStatus() }, timeout + 50)
     }
 
     /** Called by the search screen for the actions that live on this tab. */
@@ -140,28 +175,31 @@ class HomeFragment : BaseFragment() {
 
     // region Status
 
-    private enum class Health(@param:DrawableRes val icon: Int, @param:ColorRes val color: Int) {
-        OK(R.drawable.ic_round_check_circle_24, R.color.log_success),
-        WARNING(R.drawable.ic_round_warning_24, R.color.log_warning),
-        ERROR(R.drawable.ic_round_error_outline_24, R.color.log_error)
+    private enum class Health(@param:ColorRes val color: Int) {
+        OK(R.color.log_success),
+        WARNING(R.color.log_warning),
+        ERROR(R.color.log_error),
+        CHECKING(R.color.neo_on_surface_variant)
     }
 
     private fun ItemHomeStatusBinding.show(health: Health, titleText: String, summaryText: String) {
-        icon.setImageResource(health.icon)
-        icon.imageTintList =
-            ColorStateList.valueOf(ContextCompat.getColor(root.context, health.color))
+        dot.show(health)
         title.text = titleText
         summary.text = summaryText
     }
 
+    private fun StatusDotView.show(health: Health, pulse: Boolean = false) =
+        show(ContextCompat.getColor(context, health.color), pulse)
+
     private fun renderStatus() {
         val active = YukiHook.Status.isModuleActive
-        binding.rowModule.show(
-            if (active) Health.OK else Health.ERROR,
-            getString(if (active) R.string.module_enabled else R.string.module_disabled),
-            if (active) getString(R.string.version_s, BuildConfig.VERSION_NAME)
-            else getString(R.string.module_disabled_help)
-        )
+        with(binding.rowModule) {
+            dot.show(if (active) Health.OK else Health.ERROR, pulse = active)
+            label.text = BuildConfig.VERSION_NAME
+            title.setText(if (active) R.string.module_enabled else R.string.module_disabled)
+            summary.setText(R.string.module_disabled_help)
+            summary.visibility = if (active) View.GONE else View.VISIBLE
+        }
         renderApp(
             binding.rowWpp,
             FeatureLoader.PACKAGE_WPP,
@@ -208,11 +246,19 @@ class HomeFragment : BaseFragment() {
             supported -> getString(R.string.app_version_s_supported, version)
             else -> getString(R.string.app_version_s_unsupported, version)
         }
+        val checking = !connected && SystemClock.elapsedRealtime() < answerDeadline
         row.show(
-            if (connected && supported) Health.OK else Health.WARNING,
+            when {
+                checking -> Health.CHECKING
+                connected && supported -> Health.OK
+                else -> Health.WARNING
+            },
             label,
-            if (connected) versionText
-            else "$versionText\n${getString(R.string.app_state_inactive)}"
+            when {
+                connected -> versionText
+                checking -> "$versionText\n${getString(R.string.app_state_checking)}"
+                else -> "$versionText\n${getString(R.string.app_state_inactive)}"
+            }
         )
 
         row.action.visibility = View.VISIBLE
@@ -221,7 +267,7 @@ class HomeFragment : BaseFragment() {
             row.action.setOnClickListener {
                 App.instance.restartApp(packageName)
                 connectedVersions.remove(packageName)
-                renderStatus()
+                awaitAnswer(RESTART_TIMEOUT)
             }
         } else {
             row.action.setText(R.string.open)
@@ -236,49 +282,97 @@ class HomeFragment : BaseFragment() {
         version != null && SupportedVersions.contains(supportedVersions, version)
 
     private fun showDeviceInfo() {
-        binding.deviceInfo.text = getString(
-            R.string.device_info_value,
-            Build.MANUFACTURER,
-            Build.MODEL,
-            Build.VERSION.RELEASE,
-            Build.VERSION.SDK_INT
-        )
-        binding.supportedWpp.visibility = if (App.isOriginalPackage) View.VISIBLE else View.GONE
-        binding.supportedWpp.text = getString(
-            R.string.supported_versions_s,
-            getString(R.string.whatsapp_app_label),
-            resources.getStringArray(R.array.supported_versions_wpp).joinToString()
-        )
-        binding.supportedBusiness.text = getString(
-            R.string.supported_versions_s,
-            getString(R.string.whatsapp_business_package),
-            resources.getStringArray(R.array.supported_versions_business).joinToString()
-        )
+        binding.deviceModel.text =
+            getString(R.string.device_model_value, Build.MANUFACTURER, Build.MODEL)
+        binding.androidVersion.text =
+            getString(R.string.android_version_value, Build.VERSION.RELEASE, Build.VERSION.SDK_INT)
+        binding.infoWpp.visibility = if (App.isOriginalPackage) View.VISIBLE else View.GONE
+        binding.supportedWpp.text = supportedVersions(R.array.supported_versions_wpp)
+        binding.supportedBusiness.text = supportedVersions(R.array.supported_versions_business)
     }
+
+    private fun supportedVersions(versions: Int): String =
+        getString(R.string.supported_versions, resources.getStringArray(versions).joinToString())
 
     // endregion
 
     // region Quick settings
 
+    private inner class QuickTile(val key: String, val binding: ItemQuickTileBinding) {
+        private var shade = 0f
+        private var animator: ValueAnimator? = null
+
+        fun show(checked: Boolean, animate: Boolean) {
+            binding.root.isChecked = checked
+            binding.state.setText(
+                if (checked) androidx.preference.R.string.v7_preference_on
+                else androidx.preference.R.string.v7_preference_off
+            )
+            animator?.cancel()
+            val target = if (checked) 1f else 0f
+            if (!animate) {
+                paint(target)
+                return
+            }
+            animator = ValueAnimator.ofFloat(shade, target).apply {
+                duration = 180
+                addUpdateListener { paint(it.animatedValue as Float) }
+                start()
+            }
+        }
+
+        private fun paint(value: Float) {
+            shade = value
+            fun blend(off: Int, on: Int) = ArgbEvaluator().evaluate(
+                value,
+                MaterialColors.getColor(binding.root, off),
+                MaterialColors.getColor(binding.root, on)
+            ) as Int
+            binding.root.setCardBackgroundColor(blend(R.attr.colorSurfaceContainer, R.attr.colorPrimary))
+            binding.title.setTextColor(blend(R.attr.colorOnSurface, R.attr.colorOnPrimary))
+            binding.state.setTextColor(blend(R.attr.colorOnSurfaceVariant, R.attr.colorOnPrimary))
+        }
+    }
+
+    private val quickTiles = mutableListOf<QuickTile>()
+
     private fun createQuickSettings(inflater: LayoutInflater) {
         val prefs = PreferenceManager.getDefaultSharedPreferences(requireContext())
-        QUICK_SETTINGS.forEach { (key, title) ->
-            val chip = inflater.inflate(R.layout.item_quick_chip, binding.quickChips, false) as Chip
-            chip.tag = key
-            chip.setText(title)
-            // The state comes from the preferences, not from the saved view state.
-            chip.isSaveEnabled = false
-            chip.isChecked = prefs.getBoolean(key, false)
-            chip.setOnClickListener { prefs.edit { putBoolean(key, chip.isChecked) } }
-            binding.quickChips.addView(chip)
+        val gap = (10 * resources.displayMetrics.density).toInt()
+        quickTiles.clear()
+        QUICK_SETTINGS.chunked(2).forEach { pair ->
+            val row = LinearLayout(requireContext()).apply { clipChildren = false }
+            pair.forEachIndexed { index, (key, title) ->
+                val tile = QuickTile(key, ItemQuickTileBinding.inflate(inflater, row, false))
+                if (index > 0) {
+                    tile.binding.root.updateLayoutParams<LinearLayout.LayoutParams> { marginStart = gap }
+                }
+                tile.binding.title.setText(title)
+                // The state comes from the preferences, not from the saved view state.
+                tile.binding.root.isSaveEnabled = false
+                tile.show(prefs.getBoolean(key, false), animate = false)
+                tile.binding.root.setOnClickListener {
+                    val checked = !prefs.getBoolean(key, false)
+                    it.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+                    prefs.edit { putBoolean(key, checked) }
+                    tile.show(checked, animate = true)
+                }
+                quickTiles += tile
+                row.addView(tile.binding.root)
+            }
+            binding.quickTiles.addView(
+                row,
+                LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT
+                ).apply { bottomMargin = gap }
+            )
         }
     }
 
     private fun refreshQuickSettings() {
         val prefs = PreferenceManager.getDefaultSharedPreferences(requireContext())
-        binding.quickChips.children.filterIsInstance<Chip>().forEach { chip ->
-            chip.isChecked = prefs.getBoolean(chip.tag as String, false)
-        }
+        quickTiles.forEach { it.show(prefs.getBoolean(it.key, false), animate = false) }
     }
 
     // endregion
@@ -643,10 +737,14 @@ class HomeFragment : BaseFragment() {
 
     override fun onDestroyView() {
         super.onDestroyView()
+        quickTiles.clear()
         _binding = null
     }
 
     private companion object {
+        const val ANSWER_TIMEOUT = 2500L
+        const val RESTART_TIMEOUT = 10_000L
+
         val QUICK_SETTINGS = listOf(
             "hideread" to R.string.hideread,
             "hideread_group" to R.string.hideread_group,

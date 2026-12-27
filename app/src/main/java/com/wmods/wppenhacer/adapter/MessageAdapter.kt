@@ -44,12 +44,24 @@ class MessageAdapter(
         timestampView.alpha = 0.75f
         timestampView.setTypeface(null, Typeface.ITALIC)
         timestampView.setTextColor(DesignUtils.getPrimaryTextColor())
+        showPencil(timestampView, message.timestamp != 0L)
         timestampView.text = if (message.timestamp == 0L) {
             context.getString(R.string.message_original)
         } else {
-            "✏️ ${Utils.getDateTimeFromMillis(message.timestamp)}"
+            Utils.getDateTimeFromMillis(message.timestamp)
         }
         return row
+    }
+
+    private fun showPencil(view: TextView, visible: Boolean) {
+        val icon = if (!visible) null else runCatching {
+            context.getDrawable(R.drawable.ic_neo_pencil)?.mutate()?.apply {
+                setTint(DesignUtils.getPrimaryTextColor())
+                setBounds(0, 0, Utils.dipToPixels(13), Utils.dipToPixels(13))
+            }
+        }.getOrNull()
+        view.compoundDrawablePadding = Utils.dipToPixels(5)
+        view.setCompoundDrawablesRelative(icon, null, null, null)
     }
 
     /** Marks what this version added and removed compared to the one before it. */

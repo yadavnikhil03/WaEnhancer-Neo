@@ -15,7 +15,6 @@ import android.util.AttributeSet
 import android.view.LayoutInflater
 import android.view.View
 import android.widget.Button
-import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
@@ -28,6 +27,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.wmods.wppenhacer.App
 import com.wmods.wppenhacer.R
 import com.wmods.wppenhacer.activities.TextEditorActivity
+import com.wmods.wppenhacer.ui.widget.DialogField
 import com.wmods.wppenhacer.utils.FilePicker
 import com.wmods.wppenhacer.xposed.utils.Utils
 import java.io.File
@@ -137,12 +137,12 @@ class ThemePreference(context: Context, attrs: AttributeSet?) : Preference(conte
         ?: emptyList()
 
     private fun showCreateNewThemeDialog() {
-        val input = EditText(context)
+        val field = DialogField(context)
         MaterialAlertDialogBuilder(context)
             .setTitle(R.string.new_theme_name)
-            .setView(input)
+            .setView(field)
             .setPositiveButton(R.string.create) { _, _ ->
-                val folderName = input.text.toString()
+                val folderName = field.input.text.toString()
                 if (!TextUtils.isEmpty(folderName)) createNewFolder(folderName)
             }
             .setNegativeButton(R.string.cancel, null)

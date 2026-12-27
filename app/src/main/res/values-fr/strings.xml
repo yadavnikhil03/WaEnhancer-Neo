@@ -494,7 +494,7 @@
     <string name="jump_first_message_sum">Add a button to skip the first message in the conversations screen</string>
     <string name="copy_selection_message_title">Copier la sélection du message</string>
     <string name="copy_selection_message_sum">Ajouter un bouton pour sélectionner et copier une partie spécifique d\'un message</string>
-    <string name="copy_selection_action">✂ Copier la sélection</string>
+    <string name="copy_selection_action">Copier la sélection</string>
     <string name="copy_selection_dialog_title">Copier le texte</string>
     <string name="picker_loading_contacts">Loading contacts…</string>
     <string name="mode_all">All</string>
@@ -546,7 +546,7 @@
     <string name="restore_stickers_user_suffix">(utilisateur %d)</string>
     <string name="restore_stickers_loading">Lecture de la base des autocollants…</string>
     <string name="restore_stickers_preview">%1$d autocollants seront restaurés dans les Favoris.\n\nAutocollants enregistrés : %2$d\nDéjà dans les Favoris : %3$d</string>
-    <string name="restore_stickers_warning">⚠️ Tous les autocollants enregistrés sur cet appareil apparaîtront comme favoris, y compris ceux que vous n\'avez jamais ajoutés aux Favoris. WAE ne peut pas annuler cette action, vous devrez les retirer manuellement dans WhatsApp.\n\nWhatsApp sera fermé.</string>
+    <string name="restore_stickers_warning">Tous les autocollants enregistrés sur cet appareil apparaîtront comme favoris, y compris ceux que vous n\'avez jamais ajoutés aux Favoris. WAE ne peut pas annuler cette action, vous devrez les retirer manuellement dans WhatsApp.\n\nWhatsApp sera fermé.</string>
     <string name="restore_stickers_confirm">Restaurer</string>
     <string name="restore_stickers_nothing">Tous les autocollants enregistrés sont déjà dans les Favoris.</string>
     <string name="restore_stickers_success">%d autocollants restaurés dans les Favoris.</string>
@@ -604,4 +604,13 @@
     <string name="receipt_time_ago">il y a %s</string>
     <string name="download_cover_photo_question">Télécharger la photo de couverture ?</string>
     <string name="cover_photo_original_unavailable">Original indisponible, enregistrement de l\'image affichée</string>
+    <string name="supported_versions">Prises en charge : %1$s</string>
+    <string name="color_preset_mono">Noir et blanc</string>
+    <string name="app_state_checking">Vérification de la connexion…</string>
+    <string name="looks">Styles</string>
+    <string name="looks_sum">Un appui règle les couleurs, les bulles et la barre inférieure de WhatsApp. Chaque réglage reste modifiable ci-dessous.</string>
+    <string name="looks_own">Vos réglages</string>
+    <string name="looks_restart">Redémarrez WhatsApp pour voir le nouveau style.</string>
+    <string name="ios_style">Style iOS</string>
+    <string name="ios_style_sum">Donne à tous les écrans de WhatsApp l\'apparence d\'iOS : police, grands titres, boutons en verre, interrupteurs, bulles rondes, lignes de liste et champ de message</string>
 </resources>

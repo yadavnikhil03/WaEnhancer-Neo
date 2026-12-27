@@ -36,8 +36,12 @@ import com.wmods.wppenhacer.App
 import com.wmods.wppenhacer.BuildConfig
 import com.wmods.wppenhacer.R
 import com.wmods.wppenhacer.activities.MainActivity
+import com.wmods.wppenhacer.preference.FeatureColorPreferenceCompat
 import com.wmods.wppenhacer.preference.FloatSeekBarPreference
+import com.wmods.wppenhacer.preference.LooksPreference
 import com.wmods.wppenhacer.xposed.utils.Utils
+import com.google.android.material.transition.MaterialSharedAxis
+import com.wmods.wppenhacer.ui.widget.padForTabBar
 import rikka.material.preference.MaterialSwitchPreference
 import java.util.Objects
 
@@ -48,6 +52,18 @@ abstract class BasePreferenceFragment : PreferenceFragmentCompat(),
     protected var mPrefs: SharedPreferences? = null
     private val prefs: SharedPreferences
         get() = checkNotNull(mPrefs)
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        // Opening a sub-screen slides it in, going back slides it out again.
+        enterTransition = pageTransition(forward = true)
+        exitTransition = pageTransition(forward = true)
+        returnTransition = pageTransition(forward = false)
+        reenterTransition = pageTransition(forward = false)
+    }
+
+    private fun pageTransition(forward: Boolean) =
+        MaterialSharedAxis(MaterialSharedAxis.X, forward).setDuration(250)
 
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         mPrefs = PreferenceManager.getDefaultSharedPreferences(requireContext())
@@ -67,15 +83,15 @@ abstract class BasePreferenceFragment : PreferenceFragmentCompat(),
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        (view as? ViewGroup)?.isTransitionGroup = true
         setDivider(null)
         listView.addItemDecoration(GroupedRowDecoration(requireContext()) {
             visiblePreferences(preferenceScreen)
         })
         listView.clipToPadding = false
-        listView.updatePadding(
-            top = resources.getDimensionPixelSize(R.dimen.spacing_small),
-            bottom = resources.getDimensionPixelSize(R.dimen.spacing_large)
-        )
+        listView.updatePadding(top = resources.getDimensionPixelSize(R.dimen.spacing_small))
+        listView.isVerticalScrollBarEnabled = false
+        listView.padForTabBar()
     }
 
     private fun applyRowStyle(group: PreferenceGroup?) {
@@ -102,6 +118,8 @@ abstract class BasePreferenceFragment : PreferenceFragmentCompat(),
 
                 is SeekBarPreference -> preference.layoutResource =
                     R.layout.preference_feature_standard_seekbar
+
+                is LooksPreference -> Unit
 
                 is ColorPreferenceCompat -> preference.layoutResource =
                     R.layout.preference_feature_color
@@ -134,11 +152,26 @@ abstract class BasePreferenceFragment : PreferenceFragmentCompat(),
     override fun onSharedPreferenceChanged(sharedPreferences: SharedPreferences, key: String?) {
         App.instance.sendBroadcast(Intent("${BuildConfig.APPLICATION_ID}.MANUAL_RESTART"))
         if (!isAdded) return
-        // The same switch can be changed from the quick settings on the home tab.
-        val switch = key?.let { findPreference<Preference>(it) } as? TwoStatePreference
-        if (switch != null && sharedPreferences.contains(key)) {
-            val checked = sharedPreferences.getBoolean(key, switch.isChecked)
-            if (switch.isChecked != checked) switch.isChecked = checked
+        // The same setting can be changed from the home tab or by choosing a look.
+        if (key != null && sharedPreferences.contains(key)) {
+            when (val preference = findPreference<Preference>(key)) {
+                is TwoStatePreference -> {
+                    val checked = sharedPreferences.getBoolean(key, preference.isChecked)
+                    if (preference.isChecked != checked) preference.isChecked = checked
+                }
+
+                is ListPreference -> {
+                    val value = sharedPreferences.getString(key, preference.value)
+                    if (preference.value != value) preference.value = value
+                }
+
+                is SeekBarPreference -> {
+                    val value = sharedPreferences.getInt(key, preference.value)
+                    if (preference.value != value) preference.value = value
+                }
+
+                is FeatureColorPreferenceCompat -> preference.refresh()
+            }
         }
         updatePreferenceStates(key)
     }
@@ -331,7 +364,9 @@ abstract class BasePreferenceFragment : PreferenceFragmentCompat(),
     }
 
     private fun highlight(row: View) {
-        val overlay = ColorDrawable(MaterialColors.getColor(row, R.attr.colorPrimary))
+        val color = MaterialColors.getColor(row, R.attr.colorPrimary)
+        val radii = (row.background as? GroupedRowDecoration.RowRipple)?.radii
+        val overlay = if (radii != null) GroupedRowDecoration.rowShape(radii, color) else ColorDrawable(color)
         row.foreground = overlay
         ValueAnimator.ofInt(70, 0).apply {
             startDelay = 400

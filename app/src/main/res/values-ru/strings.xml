@@ -494,7 +494,7 @@
     <string name="jump_first_message_sum">Добавьте кнопку для пропуска первого сообщения в окне сообщений</string>
     <string name="copy_selection_message_title">Копировать фрагмент сообщения</string>
     <string name="copy_selection_message_sum">Добавить кнопку для выбора и копирования определённой части сообщения</string>
-    <string name="copy_selection_action">✂ Копировать выделение</string>
+    <string name="copy_selection_action">Копировать выделение</string>
     <string name="copy_selection_dialog_title">Копировать текст</string>
     <string name="picker_loading_contacts">Loading contacts…</string>
     <string name="mode_all">All</string>
@@ -546,7 +546,7 @@
     <string name="restore_stickers_user_suffix">(пользователь %d)</string>
     <string name="restore_stickers_loading">Чтение базы стикеров…</string>
     <string name="restore_stickers_preview">В Избранное будет восстановлено стикеров: %1$d.\n\nСохранённых стикеров: %2$d\nУже в Избранном: %3$d</string>
-    <string name="restore_stickers_warning">⚠️ Все стикеры, сохранённые на этом устройстве, появятся в Избранном, включая те, которые вы туда никогда не добавляли. WAE не может отменить это, их придётся удалить вручную в WhatsApp.\n\nWhatsApp будет закрыт.</string>
+    <string name="restore_stickers_warning">Все стикеры, сохранённые на этом устройстве, появятся в Избранном, включая те, которые вы туда никогда не добавляли. WAE не может отменить это, их придётся удалить вручную в WhatsApp.\n\nWhatsApp будет закрыт.</string>
     <string name="restore_stickers_confirm">Восстановить</string>
     <string name="restore_stickers_nothing">Все сохранённые стикеры уже в Избранном.</string>
     <string name="restore_stickers_success">Восстановлено стикеров в Избранное: %d.</string>
@@ -604,4 +604,13 @@
     <string name="receipt_time_ago">%s назад</string>
     <string name="download_cover_photo_question">Скачать обложку?</string>
     <string name="cover_photo_original_unavailable">Оригинал недоступен, сохраняется показанное изображение</string>
+    <string name="supported_versions">Поддерживается: %1$s</string>
+    <string name="color_preset_mono">Чёрно-белый</string>
+    <string name="app_state_checking">Проверка подключения…</string>
+    <string name="looks">Стили</string>
+    <string name="looks_sum">Одно нажатие задаёт цвета, пузыри и нижнюю панель WhatsApp. Каждую настройку ниже по-прежнему можно изменить.</string>
+    <string name="looks_own">Ваши настройки</string>
+    <string name="looks_restart">Перезапустите WhatsApp, чтобы увидеть новый стиль.</string>
+    <string name="ios_style">Стиль iOS</string>
+    <string name="ios_style_sum">Придаёт всем экранам WhatsApp вид iOS: шрифт, крупные заголовки, стеклянные кнопки, переключатели, круглые пузыри, линии списка и поле сообщения</string>
 </resources>

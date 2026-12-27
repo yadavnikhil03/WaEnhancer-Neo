@@ -494,7 +494,7 @@
     <string name="jump_first_message_sum">Fügen Sie einen Button hinzu, um die erste Nachricht im Chat-Bildschirm zu überspringen</string>
     <string name="copy_selection_message_title">Nachrichtenauswahl kopieren</string>
     <string name="copy_selection_message_sum">Schaltfläche zum Auswählen und Kopieren eines bestimmten Teils einer Nachricht hinzufügen</string>
-    <string name="copy_selection_action">✂ Auswahl kopieren</string>
+    <string name="copy_selection_action">Auswahl kopieren</string>
     <string name="copy_selection_dialog_title">Text kopieren</string>
     <string name="picker_loading_contacts">Loading contacts…</string>
     <string name="mode_all">All</string>
@@ -546,7 +546,7 @@
     <string name="restore_stickers_user_suffix">(Benutzer %d)</string>
     <string name="restore_stickers_loading">Sticker-Datenbank wird gelesen…</string>
     <string name="restore_stickers_preview">%1$d Sticker werden in die Favoriten wiederhergestellt.\n\nGespeicherte Sticker: %2$d\nBereits in Favoriten: %3$d</string>
-    <string name="restore_stickers_warning">⚠️ Alle auf diesem Gerät gespeicherten Sticker erscheinen als Favoriten, auch solche, die du nie zu den Favoriten hinzugefügt hast. WAE kann das nicht rückgängig machen, du musst sie manuell in WhatsApp entfernen.\n\nWhatsApp wird geschlossen.</string>
+    <string name="restore_stickers_warning">Alle auf diesem Gerät gespeicherten Sticker erscheinen als Favoriten, auch solche, die du nie zu den Favoriten hinzugefügt hast. WAE kann das nicht rückgängig machen, du musst sie manuell in WhatsApp entfernen.\n\nWhatsApp wird geschlossen.</string>
     <string name="restore_stickers_confirm">Wiederherstellen</string>
     <string name="restore_stickers_nothing">Alle gespeicherten Sticker sind bereits in den Favoriten.</string>
     <string name="restore_stickers_success">%d Sticker in die Favoriten wiederhergestellt.</string>
@@ -604,4 +604,13 @@
     <string name="receipt_time_ago">vor %s</string>
     <string name="download_cover_photo_question">Titelbild herunterladen?</string>
     <string name="cover_photo_original_unavailable">Original nicht verfügbar, das angezeigte Bild wird gespeichert</string>
+    <string name="supported_versions">Unterstützt: %1$s</string>
+    <string name="color_preset_mono">Schwarz und Weiß</string>
+    <string name="app_state_checking">Verbindung wird geprüft…</string>
+    <string name="looks">Looks</string>
+    <string name="looks_sum">Ein Tippen stellt Farben, Sprechblasen und untere Leiste von WhatsApp ein. Jede Einstellung unten lässt sich weiterhin einzeln ändern.</string>
+    <string name="looks_own">Deine Einstellungen</string>
+    <string name="looks_restart">Starte WhatsApp neu, um den neuen Look zu sehen.</string>
+    <string name="ios_style">iOS-Stil</string>
+    <string name="ios_style_sum">Gibt allen Seiten von WhatsApp das Aussehen von iOS: Schrift, große Titel, Glasknöpfe, Schalter, runde Sprechblasen, Listenlinien und Nachrichtenfeld</string>
 </resources>

@@ -10,15 +10,14 @@
         android:layout_height="wrap_content"
         android:background="@android:color/transparent"
         android:fitsSystemWindows="true"
-        app:elevation="4dp">
+        app:elevation="0dp">
 
         <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
             android:background="@drawable/toolbar_background"
-            app:navigationIcon="?attr/homeAsUpIndicator"
-            app:titleTextAppearance="@style/ToolbarTitleStyle" />
+            app:navigationIcon="?attr/homeAsUpIndicator" />
     </com.google.android.material.appbar.AppBarLayout>
 
     <androidx.core.widget.NestedScrollView
@@ -37,8 +36,8 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/select_recording_mode"
-                android:textAppearance="?attr/textAppearanceHeadline6"
-                android:textStyle="bold"
+                android:textAppearance="?attr/textAppearanceHeadlineSmall"
+                android:textColor="?attr/colorOnSurface"
                 android:layout_marginBottom="8dp" />
 
             <TextView
@@ -60,24 +59,24 @@
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="16dp"
                     app:cardBackgroundColor="?attr/colorSurfaceContainer"
-                    app:cardCornerRadius="16dp"
+                    app:cardCornerRadius="@dimen/neo_card_radius"
                     app:cardElevation="0dp"
-                    app:strokeColor="?attr/colorOutlineVariant"
-                    app:strokeWidth="1dp">
+                    app:strokeWidth="0dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
-                        android:padding="16dp">
+                        android:padding="20dp">
 
                         <RadioButton
                             android:id="@+id/radio_root"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
+                            android:drawableEnd="@drawable/ic_neo_terminal"
+                            android:drawableTint="?attr/colorOnSurfaceVariant"
                             android:text="@string/root_mode"
-                            android:textAppearance="?attr/textAppearanceSubtitle1"
-                            android:textStyle="bold" />
+                            android:textAppearance="?attr/textAppearanceTitleMedium" />
 
                         <TextView
                             android:layout_width="match_parent"
@@ -107,24 +106,33 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:drawableStart="@drawable/ic_check_circle"
-                                android:drawablePadding="8dp"
+                                android:layout_marginTop="6dp"
+                                android:drawableStart="@drawable/ic_neo_check"
+                                android:drawablePadding="10dp"
+                                android:drawableTint="@color/log_success"
+                                android:gravity="center_vertical"
                                 android:text="@string/root_advantage_1"
                                 android:textAppearance="?attr/textAppearanceCaption" />
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:drawableStart="@drawable/ic_check_circle"
-                                android:drawablePadding="8dp"
+                                android:layout_marginTop="6dp"
+                                android:drawableStart="@drawable/ic_neo_check"
+                                android:drawablePadding="10dp"
+                                android:drawableTint="@color/log_success"
+                                android:gravity="center_vertical"
                                 android:text="@string/root_advantage_2"
                                 android:textAppearance="?attr/textAppearanceCaption" />
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:drawableStart="@drawable/ic_check_circle"
-                                android:drawablePadding="8dp"
+                                android:layout_marginTop="6dp"
+                                android:drawableStart="@drawable/ic_neo_check"
+                                android:drawablePadding="10dp"
+                                android:drawableTint="@color/log_success"
+                                android:gravity="center_vertical"
                                 android:text="@string/root_advantage_3"
                                 android:textAppearance="?attr/textAppearanceCaption" />
                         </LinearLayout>
@@ -134,7 +142,11 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="36dp"
-                            android:layout_marginTop="8dp"
+                            android:layout_marginTop="12dp"
+                            android:drawableStart="@drawable/ic_neo_alert"
+                            android:drawablePadding="10dp"
+                            android:drawableTint="?attr/colorError"
+                            android:gravity="center_vertical"
                             android:text="@string/root_requirement"
                             android:textAppearance="?attr/textAppearanceCaption"
                             android:textColor="?attr/colorError" />
@@ -146,24 +158,24 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     app:cardBackgroundColor="?attr/colorSurfaceContainer"
-                    app:cardCornerRadius="16dp"
+                    app:cardCornerRadius="@dimen/neo_card_radius"
                     app:cardElevation="0dp"
-                    app:strokeColor="?attr/colorOutlineVariant"
-                    app:strokeWidth="1dp">
+                    app:strokeWidth="0dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
-                        android:padding="16dp">
+                        android:padding="20dp">
 
                         <RadioButton
                             android:id="@+id/radio_non_root"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
+                            android:drawableEnd="@drawable/ic_neo_phone"
+                            android:drawableTint="?attr/colorOnSurfaceVariant"
                             android:text="@string/non_root_mode"
-                            android:textAppearance="?attr/textAppearanceSubtitle1"
-                            android:textStyle="bold" />
+                            android:textAppearance="?attr/textAppearanceTitleMedium" />
 
                         <TextView
                             android:layout_width="match_parent"
@@ -193,16 +205,22 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:drawableStart="@drawable/ic_check_circle"
-                                android:drawablePadding="8dp"
+                                android:layout_marginTop="6dp"
+                                android:drawableStart="@drawable/ic_neo_check"
+                                android:drawablePadding="10dp"
+                                android:drawableTint="@color/log_success"
+                                android:gravity="center_vertical"
                                 android:text="@string/non_root_advantage_1"
                                 android:textAppearance="?attr/textAppearanceCaption" />
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:drawableStart="@drawable/ic_check_circle"
-                                android:drawablePadding="8dp"
+                                android:layout_marginTop="6dp"
+                                android:drawableStart="@drawable/ic_neo_check"
+                                android:drawablePadding="10dp"
+                                android:drawableTint="@color/log_success"
+                                android:gravity="center_vertical"
                                 android:text="@string/non_root_advantage_2"
                                 android:textAppearance="?attr/textAppearanceCaption" />
                         </LinearLayout>
@@ -226,8 +244,11 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:drawableStart="@drawable/ic_warning"
-                                android:drawablePadding="8dp"
+                                android:layout_marginTop="6dp"
+                                android:drawableStart="@drawable/ic_neo_alert"
+                                android:drawablePadding="10dp"
+                                android:drawableTint="@color/log_warning"
+                                android:gravity="center_vertical"
                                 android:text="@string/non_root_limitation_1"
                                 android:textAppearance="?attr/textAppearanceCaption" />
                         </LinearLayout>
@@ -241,7 +262,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
                 app:cardBackgroundColor="?attr/colorSurfaceVariant"
-                app:cardCornerRadius="12dp"
+                app:cardCornerRadius="@dimen/neo_card_radius"
                 app:cardElevation="0dp">
 
                 <LinearLayout
@@ -253,7 +274,7 @@
                     <ImageView
                         android:layout_width="24dp"
                         android:layout_height="24dp"
-                        android:src="@android:drawable/ic_dialog_info"
+                        android:src="@drawable/ic_round_error_outline_24"
                         app:tint="?attr/colorPrimary" />
 
                     <TextView
