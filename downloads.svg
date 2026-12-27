@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 280" width="840" height="280" role="img" aria-labelledby="t">
+<title id="t">94 downloads since 27 Dec 2026: 20 GitHub · 74 LSPosed</title>
+<style>
+text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;fill:#0c1f0e}
+.total{font-weight:800;font-size:104px;letter-spacing:-.04em}
+.name{font-weight:700;font-size:24px}
+.note{font-size:19px;fill:#2b4a2d}
+.line{fill:none;stroke:#0f3d15;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 1;animation:draw 1.6s ease-out both}
+.area{fill:url(#a);animation:show 1s 1s both}
+.dot{fill:#0f3d15;stroke:#b8f5b4;stroke-width:3;animation:show .3s 1.4s both}
+.ring{fill:none;stroke:#0f3d15;stroke-width:2;opacity:0;transform-origin:796.0px 56.0px;animation:pulse 2.6s 1.7s ease-out infinite}
+@keyframes draw{from{stroke-dashoffset:1}}
+@keyframes show{from{opacity:0}}
+@keyframes pulse{from{opacity:.7;transform:scale(1)}70%,to{opacity:0;transform:scale(3.2)}}
+@media (prefers-reduced-motion:reduce){.line,.area,.dot,.ring{animation:none}}
+</style>
+<defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2e6c31" stop-opacity=".42"/><stop offset="1" stop-color="#2e6c31" stop-opacity=".04"/></linearGradient></defs>
+<rect width="840" height="280" rx="28" fill="#b8f5b4"/>
+<text x="38" y="130" class="total">94</text>
+<text x="44" y="172" class="name">downloads</text>
+<text x="44" y="206" class="note">20 GitHub · 74 LSPosed</text>
+
+<path d="M400 212H796" stroke="#0c1f0e" stroke-opacity=".25"/>
+<path class="area" d="M400.0 212.0L796.0 56.0V212H400Z"/>
+<path class="line" pathLength="1" d="M400.0 212.0L796.0 56.0"/>
+<circle class="ring" cx="796.0" cy="56.0" r="7"/>
+<circle class="dot" cx="796.0" cy="56.0" r="7"/>
+
+<text x="796" y="242" class="note" text-anchor="end">27 Dec 2026</text>
+</svg>
