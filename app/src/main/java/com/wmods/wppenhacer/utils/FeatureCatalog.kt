@@ -932,23 +932,6 @@ object FeatureCatalog {
         add(
             catalog,
             context,
-            "video_real_resolution",
-            R.string.send_video_in_real_resolution,
-            R.string.send_video_in_real_resolution_sum,
-            category,
-            fragment,
-            null,
-            "video",
-            "resolution",
-            "real"
-        )
-        add(
-            catalog, context, "video_maxfps", R.string.send_video_in_60fps,
-            R.string.send_video_in_60fps_sum, category, fragment, null, "video", "60fps", "fps"
-        )
-        add(
-            catalog,
-            context,
             "call_recording_enable",
             R.string.call_recording_enable,
             R.string.call_recording_enable_sum,

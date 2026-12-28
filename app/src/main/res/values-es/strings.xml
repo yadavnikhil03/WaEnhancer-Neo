@@ -163,10 +163,6 @@
     <string name="enable_confirmation_to_send_sticker_sum">Mostrar un cuadro de diálogo antes de enviar un Sticker</string>
     <string name="increase_video_size_limit">Aumentar el límite de tamaño de vídeo (MB)</string>
     <string name="increase_video_size_limit_sum">Aumentar límite de tamaño de vídeo a 200MB</string>
-    <string name="send_video_in_real_resolution">Enviar vídeo en resolución real</string>
-    <string name="send_video_in_real_resolution_sum">Enviar vídeo en resolución real para el estado, grupo y chats</string>
-    <string name="send_video_in_60fps">Enviar vídeo en 60 fps</string>
-    <string name="send_video_in_60fps_sum">Envía vídeo en 60 fps para estado, grupo y chats</string>
     <string name="status">Estados</string>
     <string name="download_title">Descargas</string>
     <string name="seentick_menu">Mostrar botón en menú de 3 puntos</string>

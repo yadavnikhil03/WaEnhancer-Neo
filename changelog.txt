@@ -8,6 +8,7 @@
 * New "Hide Delivery in Ghost Mode" under Privacy: turn it off if messages arrive late while the screen is off with Ghost Mode on
 * Fixed an error with hidden blue ticks in chats with thousands of messages, and the list of hidden blue ticks growing forever. The newest 2000 per chat are kept
 * Fixed the titles of the switch for chats and groups being cut off
+* Removed "Send Video in Real Resolution" and "Send Video in 60fps", which had no effect. "HD Quality Videos" stays
 
 [1.0.2]
 * New design for the app: black and white by default, with a new font, a floating glass tab bar, larger quick settings, icons instead of emojis and new animations. The other colors are still under General > General > Preset color

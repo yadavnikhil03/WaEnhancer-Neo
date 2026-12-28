@@ -164,10 +164,6 @@
     <string name="enable_confirmation_to_send_sticker_sum">הצג הודעה אזהרה לפני שליחת המדבקה</string>
     <string name="increase_video_size_limit">הגדל את מגבלת גודל הסרטון (MB)</string>
     <string name="increase_video_size_limit_sum">הגדל את מגבלת גודל הווידאו ל-200MB</string>
-    <string name="send_video_in_real_resolution">שלח וידאו ברזולוציה אמיתית</string>
-    <string name="send_video_in_real_resolution_sum">שלח וידאו ברזולוציה אמיתית עבור סטטוס, קבוצות וצ\'אטים</string>
-    <string name="send_video_in_60fps">שלח וידאו ב-60fps</string>
-    <string name="send_video_in_60fps_sum">שלח וידאו ב-60fps עבור סטטוס, קבוצות וצ\'אטים</string>
     <string name="status">סטטוס</string>
     <string name="download_title">הורדה</string>
     <string name="seentick_menu">הצג כפתור בתפריט 3 נקודות</string>

@@ -32,10 +32,7 @@ object FeatureSettings {
         "TagMessage" to listOf("hidetag", "broadcast_tag"),
         "HideTabs" to listOf("hidetabs", "bottom_bar_mode"),
         "IGStatus" to listOf("igstatus", "native_igstatus"),
-        "MediaQuality" to listOf(
-            "imagequality", "videoquality", "video_limit_size", "video_real_resolution",
-            "video_maxfps"
-        ),
+        "MediaQuality" to listOf("imagequality", "videoquality", "video_limit_size"),
         "NewChat" to listOf("newchat"),
         "Others" to listOf(
             "metaai", "always_online", "doubletap2like", "disable_ads", "chatfilter",

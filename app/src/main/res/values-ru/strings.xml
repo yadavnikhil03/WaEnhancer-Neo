@@ -163,10 +163,6 @@
     <string name="enable_confirmation_to_send_sticker_sum">Показать диалог перед отправкой Стикера</string>
     <string name="increase_video_size_limit">Увеличить размер лимита видео (MB)</string>
     <string name="increase_video_size_limit_sum">Увеличить лимит видео до 200 Мб</string>
-    <string name="send_video_in_real_resolution">Отправить видео в реальном разрешении</string>
-    <string name="send_video_in_real_resolution_sum">Отправлять видео в реальном разрешении в статус, группу и чаты</string>
-    <string name="send_video_in_60fps">Отправить видео в 60fps</string>
-    <string name="send_video_in_60fps_sum">Отправлять видео в статус, группу и чаты в 60fps</string>
     <string name="status">Статус</string>
     <string name="download_title">Загрузка</string>
     <string name="seentick_menu">Показать кнопку в 3-х точечном меню</string>

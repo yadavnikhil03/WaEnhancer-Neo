@@ -91,8 +91,6 @@
 - `Baixar Visualização Única`
 - `Vídeos em Qualidade HD`
 - `Imagens em Qualidade HD`
-- `Enviar vídeos em 60FPS`
-- `Enviar vídeos na resolução original`
 - `Aumentar Limite de Tamanho de Vídeo`
 - `Desativar Sensor de Áudio (Proximidade)`
 - `Transcrição de Áudio`

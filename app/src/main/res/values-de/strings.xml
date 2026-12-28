@@ -163,10 +163,6 @@
     <string name="enable_confirmation_to_send_sticker_sum">Eine Bestätigung wird vor dem Senden des Stickers angezeigt</string>
     <string name="increase_video_size_limit">Limit für Videogröße (MB) erhöhen</string>
     <string name="increase_video_size_limit_sum">Videogrößenlimit auf 200MB erhöhen</string>
-    <string name="send_video_in_real_resolution">Videos in Originalauflösung senden</string>
-    <string name="send_video_in_real_resolution_sum">Senden Sie Videos in Originalauflösung für Status, Gruppen oder Chats</string>
-    <string name="send_video_in_60fps">Videos in 60 fps senden</string>
-    <string name="send_video_in_60fps_sum">Sende Videos in 60 fps für Status, Gruppe und Chats</string>
     <string name="status">Status</string>
     <string name="download_title">Herunterladen</string>
     <string name="seentick_menu">Zeige Schaltfläche im 3-Punkt-Menü</string>

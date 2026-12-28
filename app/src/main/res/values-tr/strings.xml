@@ -163,10 +163,6 @@
     <string name="enable_confirmation_to_send_sticker_sum">Çıkartma göndermeden önce onay penceresi göster</string>
     <string name="increase_video_size_limit">Video boyut sınırını artır (MB)</string>
     <string name="increase_video_size_limit_sum">Video boyut sınırını 200 MB\'a yükselt</string>
-    <string name="send_video_in_real_resolution">Videoyu gerçek çözünürlükte gönder</string>
-    <string name="send_video_in_real_resolution_sum">Durum, grup ve sohbetler için videoyu gerçek çözünürlükte gönder</string>
-    <string name="send_video_in_60fps">Videoyu 60 FPS kalitesinde gönder</string>
-    <string name="send_video_in_60fps_sum">Durum, grup ve sohbetler için videoyu 60 FPS kalitesinde gönder</string>
     <string name="status">Durum</string>
     <string name="download_title">İndir</string>
     <string name="seentick_menu">3 nokta menüsünde düğmeyi göster</string>
