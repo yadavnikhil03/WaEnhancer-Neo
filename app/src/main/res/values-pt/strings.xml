@@ -641,4 +641,25 @@
     <string name="looks_restart">Reinicie o WhatsApp para ver o novo estilo.</string>
     <string name="ios_style">Estilo iOS</string>
     <string name="ios_style_sum">Dá a todas as telas do WhatsApp a aparência do iOS: fonte, títulos grandes, botões de vidro, interruptores, balões redondos, linhas de lista e campo de mensagem</string>
+    <string name="health_title">Status dos recursos</string>
+    <string name="health_note">Mostra se cada recurso iniciou sem erros. Recursos desativados não são testados, e um recurso iniciado ainda pode apresentar problemas.</string>
+    <string name="health_loaded">Iniciado</string>
+    <string name="health_not_loaded">Não iniciou</string>
+    <string name="health_all_loaded">Todos os recursos iniciaram</string>
+    <string name="health_stopped">Os recursos estão desativados</string>
+    <string name="health_startup">Início do WaEnhancer Neo</string>
+    <string name="health_affected">Estas configurações não funcionam:</string>
+    <string name="health_and_more">%1$s e mais %2$d</string>
+    <string name="health_row_loaded">Todos os recursos iniciaram. Toque para ver detalhes</string>
+    <string name="health_row_stopped">Os recursos estão desativados. Toque para ver detalhes</string>
+    <plurals name="health_failed">
+        <item quantity="one">%d recurso não iniciou</item>
+        <item quantity="many">%d recursos não iniciaram</item>
+        <item quantity="other">%d recursos não iniciaram</item>
+    </plurals>
+    <plurals name="health_row_failed">
+        <item quantity="one">%d recurso não iniciou. Toque para ver detalhes</item>
+        <item quantity="many">%d recursos não iniciaram. Toque para ver detalhes</item>
+        <item quantity="other">%d recursos não iniciaram. Toque para ver detalhes</item>
+    </plurals>
 </resources>

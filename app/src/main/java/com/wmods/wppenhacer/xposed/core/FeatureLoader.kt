@@ -53,11 +53,18 @@ object FeatureLoader : YukiBaseHooker() {
     lateinit var moduleContext: Context
 
     private val errors = Collections.synchronizedList(ArrayList<LoadError>())
+    private val loadedFeatures = Collections.synchronizedList(ArrayList<String>())
     private var supportedVersions: List<String> = emptyList()
     private var currentVersion: String? = null
     private var lastUpdateCheckScheduledAt = 0L
 
     override fun onHook() {}
+
+    internal fun health() = FeatureHealth.from(
+        loaded = synchronized(loadedFeatures) { loadedFeatures.toList() },
+        errors = synchronized(errors) { errors.toList() },
+        total = FeatureRegistry.features.size
+    )
 
     /**
      * Called from [com.wmods.wppenhacer.WppXposed] right before the host Application's onCreate.
@@ -70,7 +77,7 @@ object FeatureLoader : YukiBaseHooker() {
             load(loader, application, sourceDir, versionName.orEmpty())
         } catch (e: Throwable) {
             YukiLog.log(e)
-            errors.add(LoadError.from("MainFeatures[Critical]", versionName, e))
+            errors.add(LoadError.from(FeatureHealth.STARTUP, versionName, e))
         } finally {
             PluginLoadingNotifier.finish()
             Unobfuscator.releaseDexKitResources()
@@ -255,6 +262,7 @@ object FeatureLoader : YukiBaseHooker() {
                     pluginName = plugin.getPluginName()
                     loadHooker(plugin)
                     plugin.doHook()
+                    loadedFeatures.add(clazz.simpleName)
                 } catch (e: Throwable) {
                     YukiLog.log(e)
                     errors.add(LoadError.from(clazz.simpleName, versionWpp, e))

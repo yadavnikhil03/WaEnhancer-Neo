@@ -632,4 +632,27 @@
     <string name="looks_restart">Перезапустите WhatsApp, чтобы увидеть новый стиль.</string>
     <string name="ios_style">Стиль iOS</string>
     <string name="ios_style_sum">Придаёт всем экранам WhatsApp вид iOS: шрифт, крупные заголовки, стеклянные кнопки, переключатели, круглые пузыри, линии списка и поле сообщения</string>
+    <string name="health_title">Состояние функций</string>
+    <string name="health_note">Показывает, запустилась ли каждая функция без ошибок. Отключённые функции не проверяются, а запущенные всё равно могут работать неправильно.</string>
+    <string name="health_loaded">Запущена</string>
+    <string name="health_not_loaded">Не запустилась</string>
+    <string name="health_all_loaded">Все функции запущены</string>
+    <string name="health_stopped">Функции отключены</string>
+    <string name="health_startup">Запуск WaEnhancer Neo</string>
+    <string name="health_affected">Эти настройки не работают:</string>
+    <string name="health_and_more">%1$s и ещё %2$d</string>
+    <string name="health_row_loaded">Все функции запущены. Нажмите, чтобы узнать подробности</string>
+    <string name="health_row_stopped">Функции отключены. Нажмите, чтобы узнать подробности</string>
+    <plurals name="health_failed">
+        <item quantity="one">%d функция не запустилась</item>
+        <item quantity="few">%d функции не запустились</item>
+        <item quantity="many">%d функций не запустились</item>
+        <item quantity="other">%d функции не запустились</item>
+    </plurals>
+    <plurals name="health_row_failed">
+        <item quantity="one">%d функция не запустилась. Нажмите, чтобы узнать подробности</item>
+        <item quantity="few">%d функции не запустились. Нажмите, чтобы узнать подробности</item>
+        <item quantity="many">%d функций не запустились. Нажмите, чтобы узнать подробности</item>
+        <item quantity="other">%d функции не запустились. Нажмите, чтобы узнать подробности</item>
+    </plurals>
 </resources>

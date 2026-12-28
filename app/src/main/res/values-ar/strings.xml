@@ -632,4 +632,31 @@
     <string name="looks_restart">أعد تشغيل واتساب لرؤية المظهر الجديد.</string>
     <string name="ios_style">نمط iOS</string>
     <string name="ios_style_sum">يمنح كل شاشات واتساب مظهر iOS: الخط والعناوين الكبيرة والأزرار الزجاجية والمفاتيح والفقاعات المستديرة وخطوط القائمة وحقل الرسالة</string>
+    <string name="health_title">حالة الميزات</string>
+    <string name="health_note">يوضح هذا ما إذا كانت كل ميزة قد بدأت بدون أخطاء. الميزة المتوقفة لا يتم اختبارها، وقد لا تعمل الميزة التي بدأت بشكل صحيح دائمًا.</string>
+    <string name="health_loaded">بدأت</string>
+    <string name="health_not_loaded">لم تبدأ</string>
+    <string name="health_all_loaded">بدأت جميع الميزات</string>
+    <string name="health_stopped">الميزات متوقفة</string>
+    <string name="health_startup">بدء WaEnhancer Neo</string>
+    <string name="health_affected">هذه الإعدادات لا تعمل:</string>
+    <string name="health_and_more">%1$s و%2$d أخرى</string>
+    <string name="health_row_loaded">بدأت جميع الميزات. اضغط للتفاصيل</string>
+    <string name="health_row_stopped">الميزات متوقفة. اضغط للتفاصيل</string>
+    <plurals name="health_failed">
+        <item quantity="zero">لم تفشل أي ميزة (%d)</item>
+        <item quantity="one">لم تبدأ ميزة واحدة (%d)</item>
+        <item quantity="two">لم تبدأ ميزتان (%d)</item>
+        <item quantity="few">لم تبدأ %d ميزات</item>
+        <item quantity="many">لم تبدأ %d ميزة</item>
+        <item quantity="other">لم تبدأ %d ميزة</item>
+    </plurals>
+    <plurals name="health_row_failed">
+        <item quantity="zero">لم تفشل أي ميزة (%d). اضغط للتفاصيل</item>
+        <item quantity="one">لم تبدأ ميزة واحدة (%d). اضغط للتفاصيل</item>
+        <item quantity="two">لم تبدأ ميزتان (%d). اضغط للتفاصيل</item>
+        <item quantity="few">لم تبدأ %d ميزات. اضغط للتفاصيل</item>
+        <item quantity="many">لم تبدأ %d ميزة. اضغط للتفاصيل</item>
+        <item quantity="other">لم تبدأ %d ميزة. اضغط للتفاصيل</item>
+    </plurals>
 </resources>

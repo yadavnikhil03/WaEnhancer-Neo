@@ -632,4 +632,23 @@
     <string name="looks_restart">Starte WhatsApp neu, um den neuen Look zu sehen.</string>
     <string name="ios_style">iOS-Stil</string>
     <string name="ios_style_sum">Gibt allen Seiten von WhatsApp das Aussehen von iOS: Schrift, große Titel, Glasknöpfe, Schalter, runde Sprechblasen, Listenlinien und Nachrichtenfeld</string>
+    <string name="health_title">Status der Funktionen</string>
+    <string name="health_note">Hier steht, ob jede Funktion ohne Fehler gestartet ist. Ausgeschaltete Funktionen werden nicht geprüft, und auch gestartete Funktionen können Fehler haben.</string>
+    <string name="health_loaded">Gestartet</string>
+    <string name="health_not_loaded">Nicht gestartet</string>
+    <string name="health_all_loaded">Alle Funktionen sind gestartet</string>
+    <string name="health_stopped">Die Funktionen sind aus</string>
+    <string name="health_startup">Start von WaEnhancer Neo</string>
+    <string name="health_affected">Diese Einstellungen funktionieren nicht:</string>
+    <string name="health_and_more">%1$s und %2$d weitere</string>
+    <string name="health_row_loaded">Alle Funktionen sind gestartet. Für Details tippen</string>
+    <string name="health_row_stopped">Die Funktionen sind aus. Für Details tippen</string>
+    <plurals name="health_failed">
+        <item quantity="one">%d Funktion ist nicht gestartet</item>
+        <item quantity="other">%d Funktionen sind nicht gestartet</item>
+    </plurals>
+    <plurals name="health_row_failed">
+        <item quantity="one">%d Funktion ist nicht gestartet. Für Details tippen</item>
+        <item quantity="other">%d Funktionen sind nicht gestartet. Für Details tippen</item>
+    </plurals>
 </resources>

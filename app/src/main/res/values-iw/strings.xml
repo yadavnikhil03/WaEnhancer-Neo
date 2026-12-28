@@ -633,4 +633,25 @@
     <string name="looks_restart">יש להפעיל מחדש את WhatsApp כדי לראות את המראה החדש.</string>
     <string name="ios_style">סגנון iOS</string>
     <string name="ios_style_sum">נותן לכל המסכים של WhatsApp מראה של iOS: גופן, כותרות גדולות, כפתורי זכוכית, מתגים, בועות עגולות, קווי רשימה ושדה הודעה</string>
+    <string name="health_title">מצב התכונות</string>
+    <string name="health_note">כאן מוצג אם כל תכונה הופעלה ללא שגיאות. תכונה כבויה אינה נבדקת, וגם תכונה שהופעלה עלולה לא לעבוד כראוי.</string>
+    <string name="health_loaded">הופעלה</string>
+    <string name="health_not_loaded">לא הופעלה</string>
+    <string name="health_all_loaded">כל התכונות הופעלו</string>
+    <string name="health_stopped">התכונות כבויות</string>
+    <string name="health_startup">הפעלת WaEnhancer Neo</string>
+    <string name="health_affected">ההגדרות האלה לא עובדות:</string>
+    <string name="health_and_more">%1$s ועוד %2$d</string>
+    <string name="health_row_loaded">כל התכונות הופעלו. יש להקיש לפרטים</string>
+    <string name="health_row_stopped">התכונות כבויות. יש להקיש לפרטים</string>
+    <plurals name="health_failed">
+        <item quantity="one">תכונה אחת לא הופעלה (%d)</item>
+        <item quantity="two">שתי תכונות לא הופעלו (%d)</item>
+        <item quantity="other">%d תכונות לא הופעלו</item>
+    </plurals>
+    <plurals name="health_row_failed">
+        <item quantity="one">תכונה אחת לא הופעלה (%d). יש להקיש לפרטים</item>
+        <item quantity="two">שתי תכונות לא הופעלו (%d). יש להקיש לפרטים</item>
+        <item quantity="other">%d תכונות לא הופעלו. יש להקיש לפרטים</item>
+    </plurals>
 </resources>

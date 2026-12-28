@@ -93,6 +93,10 @@
             android:theme="@style/AppTheme" />
 
         <activity
+            android:name=".activities.FeatureHealthActivity"
+            android:theme="@style/AppTheme" />
+
+        <activity
             android:name=".activities.CrashReportActivity"
             android:exported="true"
             android:theme="@style/AppTheme" />

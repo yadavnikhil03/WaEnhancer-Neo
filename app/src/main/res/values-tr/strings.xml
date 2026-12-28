@@ -632,4 +632,23 @@
     <string name="looks_restart">Yeni görünümü görmek için WhatsApp\'ı yeniden başlatın.</string>
     <string name="ios_style">iOS stili</string>
     <string name="ios_style_sum">WhatsApp\'ın tüm ekranlarına iOS görünümü verir: yazı tipi, büyük başlıklar, cam düğmeler, anahtarlar, yuvarlak baloncuklar, liste çizgileri ve mesaj alanı</string>
+    <string name="health_title">Özellik durumu</string>
+    <string name="health_note">Her özelliğin hatasız başlayıp başlamadığını gösterir. Kapalı özellikler test edilmez ve başlayan bir özellik yine de hatalı çalışabilir.</string>
+    <string name="health_loaded">Başladı</string>
+    <string name="health_not_loaded">Başlamadı</string>
+    <string name="health_all_loaded">Tüm özellikler başladı</string>
+    <string name="health_stopped">Özellikler kapalı</string>
+    <string name="health_startup">WaEnhancer Neo başlangıcı</string>
+    <string name="health_affected">Bu ayarlar çalışmıyor:</string>
+    <string name="health_and_more">%1$s ve %2$d tane daha</string>
+    <string name="health_row_loaded">Tüm özellikler başladı. Ayrıntılar için dokunun</string>
+    <string name="health_row_stopped">Özellikler kapalı. Ayrıntılar için dokunun</string>
+    <plurals name="health_failed">
+        <item quantity="one">%d özellik başlamadı</item>
+        <item quantity="other">%d özellik başlamadı</item>
+    </plurals>
+    <plurals name="health_row_failed">
+        <item quantity="one">%d özellik başlamadı. Ayrıntılar için dokunun</item>
+        <item quantity="other">%d özellik başlamadı. Ayrıntılar için dokunun</item>
+    </plurals>
 </resources>

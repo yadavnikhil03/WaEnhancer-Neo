@@ -701,4 +701,25 @@
     <string name="looks_restart">Riavvia WhatsApp per vedere il nuovo stile.</string>
     <string name="ios_style">Stile iOS</string>
     <string name="ios_style_sum">Dà a tutte le schermate di WhatsApp l\'aspetto di iOS: carattere, titoli grandi, pulsanti in vetro, interruttori, fumetti rotondi, linee degli elenchi e campo messaggio</string>
+    <string name="health_title">Stato delle funzioni</string>
+    <string name="health_note">Mostra se ogni funzione si è avviata senza errori. Le funzioni disattivate non vengono controllate, e una funzione avviata può comunque avere problemi.</string>
+    <string name="health_loaded">Avviata</string>
+    <string name="health_not_loaded">Non avviata</string>
+    <string name="health_all_loaded">Tutte le funzioni sono avviate</string>
+    <string name="health_stopped">Le funzioni sono disattivate</string>
+    <string name="health_startup">Avvio di WaEnhancer Neo</string>
+    <string name="health_affected">Queste impostazioni non funzionano:</string>
+    <string name="health_and_more">%1$s e altre %2$d</string>
+    <string name="health_row_loaded">Tutte le funzioni sono avviate. Tocca per i dettagli</string>
+    <string name="health_row_stopped">Le funzioni sono disattivate. Tocca per i dettagli</string>
+    <plurals name="health_failed">
+        <item quantity="one">%d funzione non si è avviata</item>
+        <item quantity="many">%d funzioni non si sono avviate</item>
+        <item quantity="other">%d funzioni non si sono avviate</item>
+    </plurals>
+    <plurals name="health_row_failed">
+        <item quantity="one">%d funzione non si è avviata. Tocca per i dettagli</item>
+        <item quantity="many">%d funzioni non si sono avviate. Tocca per i dettagli</item>
+        <item quantity="other">%d funzioni non si sono avviate. Tocca per i dettagli</item>
+    </plurals>
 </resources>

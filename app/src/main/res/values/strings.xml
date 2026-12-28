@@ -702,4 +702,23 @@
     <string name="download_cover_photo_question">Download the cover photo?</string>
     <string name="cover_photo_original_unavailable">Original not available, saving the image shown</string>
     <string name="view_once_message">View once</string>
+    <string name="health_title">Feature status</string>
+    <string name="health_note">This shows whether each feature started without errors. A feature that is turned off is not tested, and one that started can still misbehave.</string>
+    <string name="health_loaded">Started</string>
+    <string name="health_not_loaded">Did not start</string>
+    <string name="health_all_loaded">All features started</string>
+    <string name="health_stopped">Features are off</string>
+    <string name="health_startup">Start of WaEnhancer Neo</string>
+    <string name="health_affected">These settings do not work:</string>
+    <string name="health_and_more">%1$s and %2$d more</string>
+    <string name="health_row_loaded">All features started. Tap for details</string>
+    <string name="health_row_stopped">Features are off. Tap for details</string>
+    <plurals name="health_failed">
+        <item quantity="one">%d feature did not start</item>
+        <item quantity="other">%d features did not start</item>
+    </plurals>
+    <plurals name="health_row_failed">
+        <item quantity="one">%d feature did not start. Tap for details</item>
+        <item quantity="other">%d features did not start. Tap for details</item>
+    </plurals>
 </resources>

@@ -641,4 +641,21 @@ Harap gunakan versi WhatsApp yang didukung!</string>
     <string name="looks_restart">Mulai ulang WhatsApp untuk melihat tampilan baru.</string>
     <string name="ios_style">Gaya iOS</string>
     <string name="ios_style_sum">Memberi semua layar WhatsApp tampilan iOS: font, judul besar, tombol kaca, sakelar, gelembung bulat, garis daftar, dan kolom pesan</string>
+    <string name="health_title">Status fitur</string>
+    <string name="health_note">Menunjukkan apakah setiap fitur dimulai tanpa kesalahan. Fitur yang nonaktif tidak diuji, dan fitur yang sudah dimulai masih bisa bermasalah.</string>
+    <string name="health_loaded">Dimulai</string>
+    <string name="health_not_loaded">Tidak dimulai</string>
+    <string name="health_all_loaded">Semua fitur dimulai</string>
+    <string name="health_stopped">Fitur nonaktif</string>
+    <string name="health_startup">Memulai WaEnhancer Neo</string>
+    <string name="health_affected">Pengaturan ini tidak berfungsi:</string>
+    <string name="health_and_more">%1$s dan %2$d lainnya</string>
+    <string name="health_row_loaded">Semua fitur dimulai. Ketuk untuk detail</string>
+    <string name="health_row_stopped">Fitur nonaktif. Ketuk untuk detail</string>
+    <plurals name="health_failed">
+        <item quantity="other">%d fitur tidak dimulai</item>
+    </plurals>
+    <plurals name="health_row_failed">
+        <item quantity="other">%d fitur tidak dimulai. Ketuk untuk detail</item>
+    </plurals>
 </resources>
