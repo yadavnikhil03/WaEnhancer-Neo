@@ -648,4 +648,27 @@ Saat Anda mengaktifkan bekukan \"terakhir dilihat dan online\", Anda tidak dapat
     <string name="unsupported_message">WaEnhancer Neo belum mendukung WhatsApp %1$s, sehingga fiturnya nonaktif.\n\nAnda tetap bisa mencobanya. Fitur yang tidak cocok dengan versi ini dilewati, dan fitur lain mungkin tidak berfungsi dengan benar. Jika WhatsApp berhenti tepat setelah dibuka, fitur akan dinonaktifkan lagi.</string>
     <string name="unsupported_try">Tetap coba</string>
     <string name="unsupported_later">Nanti saja</string>
+    <string name="deleted_search_hint">Cari pesan dan kontak</string>
+    <string name="deleted_none_found">Tidak ada pesan terhapus yang ditemukan</string>
+    <string name="deleted_filter_all">Semua</string>
+    <string name="deleted_filter_photos">Foto</string>
+    <string name="deleted_filter_videos">Video</string>
+    <string name="deleted_filter_audio">Suara dan audio</string>
+    <string name="deleted_filter_documents">Dokumen</string>
+    <string name="deleted_kind_photo">Foto</string>
+    <string name="deleted_kind_video">Video</string>
+    <string name="deleted_kind_audio">Audio</string>
+    <string name="deleted_kind_document">Dokumen</string>
+    <string name="deleted_period_any">Kapan saja</string>
+    <string name="deleted_period_today">Hari ini</string>
+    <string name="deleted_period_week">7 hari terakhir</string>
+    <string name="deleted_period_month">30 hari terakhir</string>
+    <string name="deleted_count">Pesan: %1$d</string>
+    <string name="deleted_count_filtered">Pesan: %1$d dari %2$d</string>
+    <string name="deleted_show_all">Tampilkan semua</string>
+    <string name="deleted_at">Dihapus %1$s</string>
+    <string name="deleted_export_you">Anda</string>
+    <string name="deleted_export_title">Pesan terhapus, diekspor pada %1$s</string>
+    <string name="deleted_export_confirm">Simpan %1$d pesan sebagai file teks? Aplikasi lain mungkin dapat membacanya. Foto, video, pesan suara, dan dokumen dicantumkan, tetapi tidak disertakan.</string>
+    <string name="deleted_export_failed">File tidak dapat disimpan</string>
 </resources>

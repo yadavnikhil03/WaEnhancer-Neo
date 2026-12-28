@@ -662,4 +662,27 @@
     <string name="unsupported_message">O WaEnhancer Neo ainda não é compatível com o WhatsApp %1$s, por isso seus recursos estão desativados.\n\nVocê pode testá-los mesmo assim. Os que não servem para esta versão são ignorados, e outros podem não funcionar corretamente. Se o WhatsApp fechar logo após iniciar, os recursos são desativados novamente.</string>
     <string name="unsupported_try">Tentar mesmo assim</string>
     <string name="unsupported_later">Agora não</string>
+    <string name="deleted_search_hint">Pesquisar mensagens e contatos</string>
+    <string name="deleted_none_found">Nenhuma mensagem apagada encontrada</string>
+    <string name="deleted_filter_all">Tudo</string>
+    <string name="deleted_filter_photos">Fotos</string>
+    <string name="deleted_filter_videos">Vídeos</string>
+    <string name="deleted_filter_audio">Voz e áudio</string>
+    <string name="deleted_filter_documents">Documentos</string>
+    <string name="deleted_kind_photo">Foto</string>
+    <string name="deleted_kind_video">Vídeo</string>
+    <string name="deleted_kind_audio">Áudio</string>
+    <string name="deleted_kind_document">Documento</string>
+    <string name="deleted_period_any">Qualquer data</string>
+    <string name="deleted_period_today">Hoje</string>
+    <string name="deleted_period_week">Últimos 7 dias</string>
+    <string name="deleted_period_month">Últimos 30 dias</string>
+    <string name="deleted_count">Mensagens: %1$d</string>
+    <string name="deleted_count_filtered">Mensagens: %1$d de %2$d</string>
+    <string name="deleted_show_all">Mostrar tudo</string>
+    <string name="deleted_at">Apagada %1$s</string>
+    <string name="deleted_export_you">Você</string>
+    <string name="deleted_export_title">Mensagens apagadas, exportadas em %1$s</string>
+    <string name="deleted_export_confirm">Salvar %1$d mensagens como arquivo de texto? Outros aplicativos podem conseguir lê-lo. Fotos, vídeos, mensagens de voz e documentos são listados, mas não incluídos.</string>
+    <string name="deleted_export_failed">Não foi possível salvar o arquivo</string>
 </resources>

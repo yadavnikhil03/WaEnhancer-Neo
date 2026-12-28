@@ -651,4 +651,27 @@
     <string name="unsupported_message">WaEnhancer Neo, WhatsApp %1$s sürümünü henüz desteklemiyor, bu yüzden özellikleri kapalı.\n\nYine de deneyebilirsiniz. Bu sürüme uymayan özellikler atlanır, diğerleri doğru çalışmayabilir. WhatsApp başladıktan hemen sonra çökerse özellikler yeniden kapatılır.</string>
     <string name="unsupported_try">Yine de dene</string>
     <string name="unsupported_later">Şimdi değil</string>
+    <string name="deleted_search_hint">Mesajlarda ve kişilerde ara</string>
+    <string name="deleted_none_found">Silinen mesaj bulunamadı</string>
+    <string name="deleted_filter_all">Tümü</string>
+    <string name="deleted_filter_photos">Fotoğraflar</string>
+    <string name="deleted_filter_videos">Videolar</string>
+    <string name="deleted_filter_audio">Ses</string>
+    <string name="deleted_filter_documents">Belgeler</string>
+    <string name="deleted_kind_photo">Fotoğraf</string>
+    <string name="deleted_kind_video">Video</string>
+    <string name="deleted_kind_audio">Ses</string>
+    <string name="deleted_kind_document">Belge</string>
+    <string name="deleted_period_any">Tüm zamanlar</string>
+    <string name="deleted_period_today">Bugün</string>
+    <string name="deleted_period_week">Son 7 gün</string>
+    <string name="deleted_period_month">Son 30 gün</string>
+    <string name="deleted_count">Mesajlar: %1$d</string>
+    <string name="deleted_count_filtered">Mesajlar: %1$d / %2$d</string>
+    <string name="deleted_show_all">Tümünü göster</string>
+    <string name="deleted_at">Silindi: %1$s</string>
+    <string name="deleted_export_you">Siz</string>
+    <string name="deleted_export_title">Silinen mesajlar, dışa aktarma: %1$s</string>
+    <string name="deleted_export_confirm">%1$d mesaj metin dosyası olarak kaydedilsin mi? Diğer uygulamalar dosyayı okuyabilir. Fotoğraflar, videolar, sesli mesajlar ve belgeler listelenir ancak dosyaya eklenmez.</string>
+    <string name="deleted_export_failed">Dosya kaydedilemedi</string>
 </resources>

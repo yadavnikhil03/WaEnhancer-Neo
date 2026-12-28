@@ -721,4 +721,27 @@
     <string name="unsupported_message">WaEnhancer Neo does not support WhatsApp %1$s yet, so its features are off.\n\nYou can try them anyway. Features that do not fit this version are skipped, and others may not work correctly. If WhatsApp crashes right after it starts, the features are turned off again.</string>
     <string name="unsupported_try">Try anyway</string>
     <string name="unsupported_later">Not now</string>
+    <string name="deleted_search_hint">Search messages and contacts</string>
+    <string name="deleted_none_found">No deleted messages found</string>
+    <string name="deleted_filter_all">All</string>
+    <string name="deleted_filter_photos">Photos</string>
+    <string name="deleted_filter_videos">Videos</string>
+    <string name="deleted_filter_audio">Voice and audio</string>
+    <string name="deleted_filter_documents">Documents</string>
+    <string name="deleted_kind_photo">Photo</string>
+    <string name="deleted_kind_video">Video</string>
+    <string name="deleted_kind_audio">Audio</string>
+    <string name="deleted_kind_document">Document</string>
+    <string name="deleted_period_any">Any time</string>
+    <string name="deleted_period_today">Today</string>
+    <string name="deleted_period_week">Last 7 days</string>
+    <string name="deleted_period_month">Last 30 days</string>
+    <string name="deleted_count">Messages: %1$d</string>
+    <string name="deleted_count_filtered">Messages: %1$d of %2$d</string>
+    <string name="deleted_show_all">Show all</string>
+    <string name="deleted_at">Deleted %1$s</string>
+    <string name="deleted_export_you">You</string>
+    <string name="deleted_export_title">Deleted messages, exported on %1$s</string>
+    <string name="deleted_export_confirm">Save %1$d messages as a text file? Other apps may be able to read it. Photos, videos, voice messages and documents are listed, but not included.</string>
+    <string name="deleted_export_failed">Could not save the file</string>
 </resources>

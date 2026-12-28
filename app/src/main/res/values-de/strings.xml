@@ -651,4 +651,27 @@
     <string name="unsupported_message">WaEnhancer Neo unterstützt WhatsApp %1$s noch nicht, deshalb sind die Funktionen aus.\n\nDu kannst sie trotzdem ausprobieren. Funktionen, die nicht zu dieser Version passen, werden übersprungen, andere funktionieren vielleicht nicht richtig. Stürzt WhatsApp direkt nach dem Start ab, werden die Funktionen wieder ausgeschaltet.</string>
     <string name="unsupported_try">Trotzdem versuchen</string>
     <string name="unsupported_later">Nicht jetzt</string>
+    <string name="deleted_search_hint">Nachrichten und Kontakte suchen</string>
+    <string name="deleted_none_found">Keine gelöschten Nachrichten gefunden</string>
+    <string name="deleted_filter_all">Alle</string>
+    <string name="deleted_filter_photos">Fotos</string>
+    <string name="deleted_filter_videos">Videos</string>
+    <string name="deleted_filter_audio">Sprache und Audio</string>
+    <string name="deleted_filter_documents">Dokumente</string>
+    <string name="deleted_kind_photo">Foto</string>
+    <string name="deleted_kind_video">Video</string>
+    <string name="deleted_kind_audio">Audio</string>
+    <string name="deleted_kind_document">Dokument</string>
+    <string name="deleted_period_any">Jederzeit</string>
+    <string name="deleted_period_today">Heute</string>
+    <string name="deleted_period_week">Letzte 7 Tage</string>
+    <string name="deleted_period_month">Letzte 30 Tage</string>
+    <string name="deleted_count">Nachrichten: %1$d</string>
+    <string name="deleted_count_filtered">Nachrichten: %1$d von %2$d</string>
+    <string name="deleted_show_all">Alle anzeigen</string>
+    <string name="deleted_at">Gelöscht %1$s</string>
+    <string name="deleted_export_you">Du</string>
+    <string name="deleted_export_title">Gelöschte Nachrichten, exportiert am %1$s</string>
+    <string name="deleted_export_confirm">%1$d Nachrichten als Textdatei speichern? Andere Apps können sie möglicherweise lesen. Fotos, Videos, Sprachnachrichten und Dokumente werden aufgeführt, sind aber nicht enthalten.</string>
+    <string name="deleted_export_failed">Die Datei konnte nicht gespeichert werden</string>
 </resources>

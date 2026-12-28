@@ -722,4 +722,27 @@
     <string name="unsupported_message">WaEnhancer Neo non supporta ancora WhatsApp %1$s, quindi le sue funzioni sono disattivate.\n\nPuoi provarle comunque. Le funzioni non adatte a questa versione vengono saltate e altre potrebbero non funzionare bene. Se WhatsApp si blocca subito dopo l\'avvio, le funzioni vengono disattivate di nuovo.</string>
     <string name="unsupported_try">Prova comunque</string>
     <string name="unsupported_later">Non ora</string>
+    <string name="deleted_search_hint">Cerca messaggi e contatti</string>
+    <string name="deleted_none_found">Nessun messaggio eliminato trovato</string>
+    <string name="deleted_filter_all">Tutti</string>
+    <string name="deleted_filter_photos">Foto</string>
+    <string name="deleted_filter_videos">Video</string>
+    <string name="deleted_filter_audio">Voce e audio</string>
+    <string name="deleted_filter_documents">Documenti</string>
+    <string name="deleted_kind_photo">Foto</string>
+    <string name="deleted_kind_video">Video</string>
+    <string name="deleted_kind_audio">Audio</string>
+    <string name="deleted_kind_document">Documento</string>
+    <string name="deleted_period_any">Qualsiasi data</string>
+    <string name="deleted_period_today">Oggi</string>
+    <string name="deleted_period_week">Ultimi 7 giorni</string>
+    <string name="deleted_period_month">Ultimi 30 giorni</string>
+    <string name="deleted_count">Messaggi: %1$d</string>
+    <string name="deleted_count_filtered">Messaggi: %1$d di %2$d</string>
+    <string name="deleted_show_all">Mostra tutti</string>
+    <string name="deleted_at">Eliminato %1$s</string>
+    <string name="deleted_export_you">Tu</string>
+    <string name="deleted_export_title">Messaggi eliminati, esportati il %1$s</string>
+    <string name="deleted_export_confirm">Salvare %1$d messaggi come file di testo? Altre app potrebbero leggerlo. Foto, video, messaggi vocali e documenti sono elencati, ma non inclusi.</string>
+    <string name="deleted_export_failed">Impossibile salvare il file</string>
 </resources>

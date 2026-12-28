@@ -659,4 +659,27 @@
     <string name="unsupported_message">لا يدعم WaEnhancer Neo إصدار واتساب %1$s بعد، لذلك ميزاته متوقفة.\n\nيمكنك تجربتها على أي حال. يتم تخطي الميزات التي لا تناسب هذا الإصدار، وقد لا تعمل ميزات أخرى بشكل صحيح. إذا تعطل واتساب بعد بدء تشغيله مباشرة، فستتوقف الميزات مرة أخرى.</string>
     <string name="unsupported_try">جرّب على أي حال</string>
     <string name="unsupported_later">ليس الآن</string>
+    <string name="deleted_search_hint">البحث في الرسائل وجهات الاتصال</string>
+    <string name="deleted_none_found">لم يتم العثور على رسائل محذوفة</string>
+    <string name="deleted_filter_all">الكل</string>
+    <string name="deleted_filter_photos">الصور</string>
+    <string name="deleted_filter_videos">الفيديوهات</string>
+    <string name="deleted_filter_audio">الصوتيات</string>
+    <string name="deleted_filter_documents">المستندات</string>
+    <string name="deleted_kind_photo">صورة</string>
+    <string name="deleted_kind_video">فيديو</string>
+    <string name="deleted_kind_audio">صوت</string>
+    <string name="deleted_kind_document">مستند</string>
+    <string name="deleted_period_any">أي وقت</string>
+    <string name="deleted_period_today">اليوم</string>
+    <string name="deleted_period_week">آخر 7 أيام</string>
+    <string name="deleted_period_month">آخر 30 يومًا</string>
+    <string name="deleted_count">الرسائل: %1$d</string>
+    <string name="deleted_count_filtered">الرسائل: %1$d من %2$d</string>
+    <string name="deleted_show_all">عرض الكل</string>
+    <string name="deleted_at">حُذفت %1$s</string>
+    <string name="deleted_export_you">أنت</string>
+    <string name="deleted_export_title">الرسائل المحذوفة، تم التصدير في %1$s</string>
+    <string name="deleted_export_confirm">هل تريد حفظ %1$d من الرسائل كملف نصي؟ قد تتمكن تطبيقات أخرى من قراءته. تُذكر الصور والفيديوهات والرسائل الصوتية والمستندات، لكنها غير مضمنة.</string>
+    <string name="deleted_export_failed">تعذر حفظ الملف</string>
 </resources>

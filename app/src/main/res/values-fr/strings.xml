@@ -653,4 +653,27 @@
     <string name="unsupported_message">WaEnhancer Neo ne prend pas encore en charge WhatsApp %1$s, ses fonctionnalités sont donc désactivées.\n\nVous pouvez quand même les essayer. Celles qui ne conviennent pas à cette version sont ignorées et d\'autres peuvent mal fonctionner. Si WhatsApp plante juste après son démarrage, les fonctionnalités sont de nouveau désactivées.</string>
     <string name="unsupported_try">Essayer quand même</string>
     <string name="unsupported_later">Pas maintenant</string>
+    <string name="deleted_search_hint">Rechercher des messages et contacts</string>
+    <string name="deleted_none_found">Aucun message supprimé trouvé</string>
+    <string name="deleted_filter_all">Tout</string>
+    <string name="deleted_filter_photos">Photos</string>
+    <string name="deleted_filter_videos">Vidéos</string>
+    <string name="deleted_filter_audio">Voix et audio</string>
+    <string name="deleted_filter_documents">Documents</string>
+    <string name="deleted_kind_photo">Photo</string>
+    <string name="deleted_kind_video">Vidéo</string>
+    <string name="deleted_kind_audio">Audio</string>
+    <string name="deleted_kind_document">Document</string>
+    <string name="deleted_period_any">Toutes les dates</string>
+    <string name="deleted_period_today">Aujourd\'hui</string>
+    <string name="deleted_period_week">7 derniers jours</string>
+    <string name="deleted_period_month">30 derniers jours</string>
+    <string name="deleted_count">Messages : %1$d</string>
+    <string name="deleted_count_filtered">Messages : %1$d sur %2$d</string>
+    <string name="deleted_show_all">Tout afficher</string>
+    <string name="deleted_at">Supprimé %1$s</string>
+    <string name="deleted_export_you">Vous</string>
+    <string name="deleted_export_title">Messages supprimés, exportés le %1$s</string>
+    <string name="deleted_export_confirm">Enregistrer %1$d messages dans un fichier texte ? D\'autres applications pourraient le lire. Les photos, vidéos, messages vocaux et documents sont mentionnés, mais pas inclus.</string>
+    <string name="deleted_export_failed">Impossible d\'enregistrer le fichier</string>
 </resources>

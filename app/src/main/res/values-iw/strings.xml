@@ -654,4 +654,27 @@
     <string name="unsupported_message">WaEnhancer Neo עדיין לא תומך ב-WhatsApp %1$s, ולכן התכונות שלו כבויות.\n\nאפשר לנסות אותן בכל זאת. תכונות שלא מתאימות לגרסה הזו ידולגו, ואחרות עלולות לא לעבוד כראוי. אם WhatsApp קורס מיד אחרי ההפעלה, התכונות ייכבו שוב.</string>
     <string name="unsupported_try">לנסות בכל זאת</string>
     <string name="unsupported_later">לא עכשיו</string>
+    <string name="deleted_search_hint">חיפוש הודעות ואנשי קשר</string>
+    <string name="deleted_none_found">לא נמצאו הודעות שנמחקו</string>
+    <string name="deleted_filter_all">הכול</string>
+    <string name="deleted_filter_photos">תמונות</string>
+    <string name="deleted_filter_videos">סרטונים</string>
+    <string name="deleted_filter_audio">קול ושמע</string>
+    <string name="deleted_filter_documents">מסמכים</string>
+    <string name="deleted_kind_photo">תמונה</string>
+    <string name="deleted_kind_video">סרטון</string>
+    <string name="deleted_kind_audio">שמע</string>
+    <string name="deleted_kind_document">מסמך</string>
+    <string name="deleted_period_any">כל זמן</string>
+    <string name="deleted_period_today">היום</string>
+    <string name="deleted_period_week">7 הימים האחרונים</string>
+    <string name="deleted_period_month">30 הימים האחרונים</string>
+    <string name="deleted_count">הודעות: %1$d</string>
+    <string name="deleted_count_filtered">הודעות: %1$d מתוך %2$d</string>
+    <string name="deleted_show_all">הצג הכול</string>
+    <string name="deleted_at">נמחק %1$s</string>
+    <string name="deleted_export_you">אתם</string>
+    <string name="deleted_export_title">הודעות שנמחקו, יוצאו בתאריך %1$s</string>
+    <string name="deleted_export_confirm">לשמור %1$d הודעות כקובץ טקסט? ייתכן שאפליקציות אחרות יוכלו לקרוא אותו. תמונות, סרטונים, הודעות קוליות ומסמכים מופיעים ברשימה אך אינם כלולים.</string>
+    <string name="deleted_export_failed">לא ניתן לשמור את הקובץ</string>
 </resources>

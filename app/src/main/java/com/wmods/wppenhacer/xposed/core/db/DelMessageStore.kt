@@ -163,7 +163,8 @@ class DelMessageStore private constructor(private val context: Context) {
         }
 
         return executeBlocking(0) {
-            dao.deleteBackupsByIds(backupIds)
+            // Android 11 and older allow 999 values in a query.
+            backupIds.toList().chunked(500).sumOf { dao.deleteBackupsByIds(it.toLongArray()) }
         }
     }
 

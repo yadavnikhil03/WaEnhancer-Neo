@@ -655,4 +655,27 @@
     <string name="unsupported_message">WaEnhancer Neo пока не поддерживает WhatsApp %1$s, поэтому его функции отключены.\n\nВы всё равно можете их попробовать. Функции, не подходящие для этой версии, пропускаются, а другие могут работать неправильно. Если WhatsApp вылетит сразу после запуска, функции снова отключатся.</string>
     <string name="unsupported_try">Всё равно попробовать</string>
     <string name="unsupported_later">Не сейчас</string>
+    <string name="deleted_search_hint">Поиск сообщений и контактов</string>
+    <string name="deleted_none_found">Удалённые сообщения не найдены</string>
+    <string name="deleted_filter_all">Все</string>
+    <string name="deleted_filter_photos">Фото</string>
+    <string name="deleted_filter_videos">Видео</string>
+    <string name="deleted_filter_audio">Голос и аудио</string>
+    <string name="deleted_filter_documents">Документы</string>
+    <string name="deleted_kind_photo">Фото</string>
+    <string name="deleted_kind_video">Видео</string>
+    <string name="deleted_kind_audio">Аудио</string>
+    <string name="deleted_kind_document">Документ</string>
+    <string name="deleted_period_any">За всё время</string>
+    <string name="deleted_period_today">Сегодня</string>
+    <string name="deleted_period_week">Последние 7 дней</string>
+    <string name="deleted_period_month">Последние 30 дней</string>
+    <string name="deleted_count">Сообщения: %1$d</string>
+    <string name="deleted_count_filtered">Сообщения: %1$d из %2$d</string>
+    <string name="deleted_show_all">Показать все</string>
+    <string name="deleted_at">Удалено %1$s</string>
+    <string name="deleted_export_you">Вы</string>
+    <string name="deleted_export_title">Удалённые сообщения, экспорт от %1$s</string>
+    <string name="deleted_export_confirm">Сохранить сообщения (%1$d) в текстовый файл? Другие приложения могут его прочитать. Фото, видео, голосовые сообщения и документы указаны, но не включены.</string>
+    <string name="deleted_export_failed">Не удалось сохранить файл</string>
 </resources>

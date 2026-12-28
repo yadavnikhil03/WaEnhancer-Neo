@@ -646,4 +646,27 @@
     <string name="unsupported_message">WaEnhancer Neo 尚不支持 WhatsApp %1$s，因此其功能已关闭。\n\n你仍可以尝试使用。不适合此版本的功能会被跳过，其他功能可能无法正常工作。如果 WhatsApp 启动后立即崩溃，功能会再次关闭。</string>
     <string name="unsupported_try">仍要尝试</string>
     <string name="unsupported_later">暂不</string>
+    <string name="deleted_search_hint">搜索消息和联系人</string>
+    <string name="deleted_none_found">未找到已删除的消息</string>
+    <string name="deleted_filter_all">全部</string>
+    <string name="deleted_filter_photos">照片</string>
+    <string name="deleted_filter_videos">视频</string>
+    <string name="deleted_filter_audio">语音和音频</string>
+    <string name="deleted_filter_documents">文档</string>
+    <string name="deleted_kind_photo">照片</string>
+    <string name="deleted_kind_video">视频</string>
+    <string name="deleted_kind_audio">音频</string>
+    <string name="deleted_kind_document">文档</string>
+    <string name="deleted_period_any">任何时间</string>
+    <string name="deleted_period_today">今天</string>
+    <string name="deleted_period_week">最近 7 天</string>
+    <string name="deleted_period_month">最近 30 天</string>
+    <string name="deleted_count">消息：%1$d</string>
+    <string name="deleted_count_filtered">消息：%1$d / %2$d</string>
+    <string name="deleted_show_all">显示全部</string>
+    <string name="deleted_at">删除于 %1$s</string>
+    <string name="deleted_export_you">你</string>
+    <string name="deleted_export_title">已删除的消息，导出于 %1$s</string>
+    <string name="deleted_export_confirm">将 %1$d 条消息保存为文本文件？其他应用可能可以读取该文件。照片、视频、语音消息和文档只会列出，不会包含在内。</string>
+    <string name="deleted_export_failed">无法保存文件</string>
 </resources>
