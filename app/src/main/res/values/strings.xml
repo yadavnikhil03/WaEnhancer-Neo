@@ -303,6 +303,14 @@
     <string name="call_type_buttons_ended">Not answered</string>
     <string name="enable_tasker_automation">Enable Tasker Automation</string>
     <string name="enable_tasker_automation_sum">Enables the possibility of using intent to receive and send messages in Tasker</string>
+    <string name="tasker_apps">Apps that receive events</string>
+    <string name="tasker_apps_sum">Only these apps get your messages and events: %1$s</string>
+    <string name="tasker_apps_none">No app receives your messages and events</string>
+    <string name="tasker_key">Key for sending messages</string>
+    <string name="tasker_key_sum">Automation apps need this key to send messages through WhatsApp</string>
+    <string name="tasker_key_message">Add this extra to every action that sends the intent com.wmods.wppenhacer.MESSAGE_SENT:\n\n%1$s\n\nMessages without it are not sent. Do not share the key: any app that has it can send messages as you.</string>
+    <string name="tasker_key_new">New key</string>
+    <string name="tasker_key_rejected">An app tried to send a message without the right key. If it was your automation, copy the key from WaEnhancer Neo and add it there.</string>
     <string name="disable_auto_status">Disable Auto Skip Status</string>
     <string name="disable_auto_status_sum">Prevents the current status from advancing automatically to the next one.</string>
     <string name="toast_on_viewed_status">Show toast on viewed your status</string>

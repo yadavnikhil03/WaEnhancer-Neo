@@ -282,6 +282,14 @@ Harap gunakan versi WhatsApp yang didukung!</string>
     <string name="call_type_buttons_ended">Tak terjawab</string>
     <string name="enable_tasker_automation">Otomatisasi Tasker</string>
     <string name="enable_tasker_automation_sum">Aktifkan untuk menerima dan mengirim pesan di Tasker</string>
+    <string name="tasker_apps">Aplikasi yang menerima peristiwa</string>
+    <string name="tasker_apps_sum">Hanya aplikasi ini yang menerima pesan dan peristiwa Anda: %1$s</string>
+    <string name="tasker_apps_none">Tidak ada aplikasi yang menerima pesan dan peristiwa Anda</string>
+    <string name="tasker_key">Kunci untuk mengirim pesan</string>
+    <string name="tasker_key_sum">Aplikasi otomatisasi memerlukan kunci ini untuk mengirim pesan melalui WhatsApp</string>
+    <string name="tasker_key_message">Tambahkan extra ini ke setiap tindakan yang mengirim intent com.wmods.wppenhacer.MESSAGE_SENT:\n\n%1$s\n\nPesan tanpa extra ini tidak dikirim. Jangan bagikan kunci ini: aplikasi mana pun yang memilikinya dapat mengirim pesan atas nama Anda.</string>
+    <string name="tasker_key_new">Kunci baru</string>
+    <string name="tasker_key_rejected">Sebuah aplikasi mencoba mengirim pesan tanpa kunci yang benar. Jika itu otomatisasi Anda, salin kunci dari WaEnhancer Neo dan tambahkan di sana.</string>
     <string name="disable_auto_status">Nonaktifkan Otomatis Lewati Status</string>
     <string name="disable_auto_status_sum">Mencegah perpindahan secara otomatis dari status saat ini ke status berikutnya</string>
     <string name="toast_on_viewed_status">Notifikasi Status Dilihat</string>

@@ -275,6 +275,14 @@
     <string name="call_type_buttons_ended">Pas de réponse</string>
     <string name="enable_tasker_automation">Activer l\'automatisation des tâches</string>
     <string name="enable_tasker_automation_sum">Permet la possibilité d\'utiliser l\'intention de recevoir et d\'envoyer des messages dans Tasker</string>
+    <string name="tasker_apps">Applications qui reçoivent les événements</string>
+    <string name="tasker_apps_sum">Seules ces applications reçoivent vos messages et événements : %1$s</string>
+    <string name="tasker_apps_none">Aucune application ne reçoit vos messages et événements</string>
+    <string name="tasker_key">Clé pour envoyer des messages</string>
+    <string name="tasker_key_sum">Les applications d\'automatisation ont besoin de cette clé pour envoyer des messages via WhatsApp</string>
+    <string name="tasker_key_message">Ajoutez cet extra à chaque action qui envoie l\'intent com.wmods.wppenhacer.MESSAGE_SENT :\n\n%1$s\n\nSans lui, les messages ne sont pas envoyés. Ne partagez pas la clé : toute application qui la possède peut envoyer des messages en votre nom.</string>
+    <string name="tasker_key_new">Nouvelle clé</string>
+    <string name="tasker_key_rejected">Une application a essayé d\'envoyer un message sans la bonne clé. Si c\'était votre automatisation, copiez la clé depuis WaEnhancer Neo et ajoutez-la.</string>
     <string name="disable_auto_status">Désactiver le saut de statut automatique</string>
     <string name="disable_auto_status_sum">Empêche le statut de passer automatiquement au suivant.</string>
     <string name="toast_on_viewed_status">Afficher une notification lorsque votre statut a été consulter</string>

@@ -275,6 +275,14 @@
     <string name="call_type_buttons_ended">未接来电</string>
     <string name="enable_tasker_automation">启用 Tasker 自动化</string>
     <string name="enable_tasker_automation_sum">允许在 Tasker 中使用意图接收和发送消息</string>
+    <string name="tasker_apps">接收事件的应用</string>
+    <string name="tasker_apps_sum">只有这些应用会收到你的消息和事件：%1$s</string>
+    <string name="tasker_apps_none">没有应用会收到你的消息和事件</string>
+    <string name="tasker_key">发送消息的密钥</string>
+    <string name="tasker_key_sum">自动化应用需要此密钥才能通过 WhatsApp 发送消息</string>
+    <string name="tasker_key_message">请在每个发送 com.wmods.wppenhacer.MESSAGE_SENT 的操作中添加此附加数据（extra）：\n\n%1$s\n\n没有它，消息不会发送。请勿分享密钥：任何拥有它的应用都能以你的名义发送消息。</string>
+    <string name="tasker_key_new">新密钥</string>
+    <string name="tasker_key_rejected">有应用尝试在没有正确密钥的情况下发送消息。如果这是你的自动化任务，请从 WaEnhancer Neo 复制密钥并添加到其中。</string>
     <string name="disable_auto_status">禁用自动跳过动态</string>
     <string name="disable_auto_status_sum">防止当前动态自动进入下一个动态。</string>
     <string name="toast_on_viewed_status">当您的动态被查看时弹窗提示</string>

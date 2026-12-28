@@ -275,6 +275,14 @@
     <string name="call_type_buttons_ended">Sin contestar</string>
     <string name="enable_tasker_automation">Activar automatización de Tasker</string>
     <string name="enable_tasker_automation_sum">Permite poder recibir y enviar mensajes usando la herramienta Tasker</string>
+    <string name="tasker_apps">Aplicaciones que reciben eventos</string>
+    <string name="tasker_apps_sum">Solo estas aplicaciones reciben tus mensajes y eventos: %1$s</string>
+    <string name="tasker_apps_none">Ninguna aplicación recibe tus mensajes y eventos</string>
+    <string name="tasker_key">Clave para enviar mensajes</string>
+    <string name="tasker_key_sum">Las aplicaciones de automatización necesitan esta clave para enviar mensajes por WhatsApp</string>
+    <string name="tasker_key_message">Añade este extra a cada acción que envíe el intent com.wmods.wppenhacer.MESSAGE_SENT:\n\n%1$s\n\nSin él, los mensajes no se envían. No compartas la clave: cualquier aplicación que la tenga puede enviar mensajes en tu nombre.</string>
+    <string name="tasker_key_new">Nueva clave</string>
+    <string name="tasker_key_rejected">Una aplicación intentó enviar un mensaje sin la clave correcta. Si era tu automatización, copia la clave de WaEnhancer Neo y añádela allí.</string>
     <string name="disable_auto_status">Desactivar omitir siguiente estado automáticamente</string>
     <string name="disable_auto_status_sum">Evita que el estado actual avance automáticamente al siguiente.</string>
     <string name="toast_on_viewed_status">Mostrar notificación al ver tu estado</string>

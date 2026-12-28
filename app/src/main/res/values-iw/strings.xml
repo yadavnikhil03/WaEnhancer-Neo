@@ -276,6 +276,14 @@
     <string name="call_type_buttons_ended">השיחה לא נענתה</string>
     <string name="enable_tasker_automation">אפשר Tasker Automation</string>
     <string name="enable_tasker_automation_sum">הפעל את האפשרות לקבל ולשלוח הודעות ב-Tasker</string>
+    <string name="tasker_apps">אפליקציות שמקבלות אירועים</string>
+    <string name="tasker_apps_sum">רק האפליקציות האלה מקבלות את ההודעות והאירועים שלך: %1$s</string>
+    <string name="tasker_apps_none">אף אפליקציה לא מקבלת את ההודעות והאירועים שלך</string>
+    <string name="tasker_key">מפתח לשליחת הודעות</string>
+    <string name="tasker_key_sum">אפליקציות אוטומציה צריכות את המפתח הזה כדי לשלוח הודעות דרך WhatsApp</string>
+    <string name="tasker_key_message">יש להוסיף את ה-extra הזה לכל פעולה ששולחת את com.wmods.wppenhacer.MESSAGE_SENT:\n\n%1$s\n\nבלעדיו ההודעות לא נשלחות. אין לשתף את המפתח: כל אפליקציה שמחזיקה בו יכולה לשלוח הודעות בשמך.</string>
+    <string name="tasker_key_new">מפתח חדש</string>
+    <string name="tasker_key_rejected">אפליקציה ניסתה לשלוח הודעה בלי המפתח הנכון. אם זו האוטומציה שלך, יש להעתיק את המפתח מ-WaEnhancer Neo ולהוסיף אותו שם.</string>
     <string name="disable_auto_status">השבת את ההמשך האוטומטי בין הסטטוסים</string>
     <string name="disable_auto_status_sum">מונע התקדמות אוטומטית לסטטוס הבא.</string>
     <string name="toast_on_viewed_status">הצג התראה קופצת על כל צפייה בסטטוס שלך</string>

@@ -110,6 +110,17 @@
             app:summary="@string/enable_tasker_automation_sum"
             app:title="@string/enable_tasker_automation" />
 
+        <com.wmods.wppenhacer.preference.TaskerAppsPreference
+            app:dependency="tasker"
+            app:key="tasker_apps"
+            app:title="@string/tasker_apps" />
+
+        <com.wmods.wppenhacer.preference.TaskerKeyPreference
+            app:dependency="tasker"
+            app:key="tasker_key"
+            app:summary="@string/tasker_key_sum"
+            app:title="@string/tasker_key" />
+
     </PreferenceCategory>
 
 </PreferenceScreen>
