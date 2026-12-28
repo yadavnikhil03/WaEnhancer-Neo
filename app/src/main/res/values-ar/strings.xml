@@ -639,7 +639,7 @@
     <string name="health_all_loaded">بدأت جميع الميزات</string>
     <string name="health_stopped">الميزات متوقفة</string>
     <string name="health_startup">بدء WaEnhancer Neo</string>
-    <string name="health_affected">هذه الإعدادات لا تعمل:</string>
+    <string name="health_affected">قد لا تعمل هذه الإعدادات:</string>
     <string name="health_and_more">%1$s و%2$d أخرى</string>
     <string name="health_row_loaded">بدأت جميع الميزات. اضغط للتفاصيل</string>
     <string name="health_row_stopped">الميزات متوقفة. اضغط للتفاصيل</string>

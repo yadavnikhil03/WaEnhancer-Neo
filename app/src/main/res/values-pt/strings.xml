@@ -648,7 +648,7 @@
     <string name="health_all_loaded">Todos os recursos iniciaram</string>
     <string name="health_stopped">Os recursos estão desativados</string>
     <string name="health_startup">Início do WaEnhancer Neo</string>
-    <string name="health_affected">Estas configurações não funcionam:</string>
+    <string name="health_affected">Estas configurações podem não funcionar:</string>
     <string name="health_and_more">%1$s e mais %2$d</string>
     <string name="health_row_loaded">Todos os recursos iniciaram. Toque para ver detalhes</string>
     <string name="health_row_stopped">Os recursos estão desativados. Toque para ver detalhes</string>

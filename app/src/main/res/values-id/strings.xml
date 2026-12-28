@@ -638,7 +638,7 @@ Saat Anda mengaktifkan bekukan \"terakhir dilihat dan online\", Anda tidak dapat
     <string name="health_all_loaded">Semua fitur dimulai</string>
     <string name="health_stopped">Fitur nonaktif</string>
     <string name="health_startup">Memulai WaEnhancer Neo</string>
-    <string name="health_affected">Pengaturan ini tidak berfungsi:</string>
+    <string name="health_affected">Pengaturan ini mungkin tidak berfungsi:</string>
     <string name="health_and_more">%1$s dan %2$d lainnya</string>
     <string name="health_row_loaded">Semua fitur dimulai. Ketuk untuk detail</string>
     <string name="health_row_stopped">Fitur nonaktif. Ketuk untuk detail</string>

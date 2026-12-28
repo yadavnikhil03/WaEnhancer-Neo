@@ -640,7 +640,7 @@
     <string name="health_all_loaded">כל התכונות הופעלו</string>
     <string name="health_stopped">התכונות כבויות</string>
     <string name="health_startup">הפעלת WaEnhancer Neo</string>
-    <string name="health_affected">ההגדרות האלה לא עובדות:</string>
+    <string name="health_affected">ייתכן שההגדרות האלה לא יעבדו:</string>
     <string name="health_and_more">%1$s ועוד %2$d</string>
     <string name="health_row_loaded">כל התכונות הופעלו. יש להקיש לפרטים</string>
     <string name="health_row_stopped">התכונות כבויות. יש להקיש לפרטים</string>

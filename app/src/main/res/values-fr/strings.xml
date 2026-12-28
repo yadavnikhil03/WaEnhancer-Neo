@@ -639,7 +639,7 @@
     <string name="health_all_loaded">Toutes les fonctionnalités ont démarré</string>
     <string name="health_stopped">Les fonctionnalités sont désactivées</string>
     <string name="health_startup">Démarrage de WaEnhancer Neo</string>
-    <string name="health_affected">Ces réglages ne fonctionnent pas :</string>
+    <string name="health_affected">Ces réglages peuvent ne pas fonctionner :</string>
     <string name="health_and_more">%1$s et %2$d de plus</string>
     <string name="health_row_loaded">Toutes les fonctionnalités ont démarré. Touchez pour les détails</string>
     <string name="health_row_stopped">Les fonctionnalités sont désactivées. Touchez pour les détails</string>

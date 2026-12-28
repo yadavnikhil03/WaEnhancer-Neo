@@ -636,7 +636,7 @@
     <string name="health_all_loaded">所有功能均已启动</string>
     <string name="health_stopped">功能已关闭</string>
     <string name="health_startup">WaEnhancer Neo 启动</string>
-    <string name="health_affected">以下设置无法使用：</string>
+    <string name="health_affected">以下设置可能无法使用：</string>
     <string name="health_and_more">%1$s 等另外 %2$d 项</string>
     <string name="health_row_loaded">所有功能均已启动。点按查看详情</string>
     <string name="health_row_stopped">功能已关闭。点按查看详情</string>

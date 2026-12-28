@@ -709,7 +709,7 @@
     <string name="health_all_loaded">All features started</string>
     <string name="health_stopped">Features are off</string>
     <string name="health_startup">Start of WaEnhancer Neo</string>
-    <string name="health_affected">These settings do not work:</string>
+    <string name="health_affected">These settings may not work:</string>
     <string name="health_and_more">%1$s and %2$d more</string>
     <string name="health_row_loaded">All features started. Tap for details</string>
     <string name="health_row_stopped">Features are off. Tap for details</string>

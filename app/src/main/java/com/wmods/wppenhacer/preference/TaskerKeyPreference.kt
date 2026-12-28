@@ -24,7 +24,7 @@ class TaskerKeyPreference(context: Context, attrs: AttributeSet?) : Preference(c
             .setTitle(title)
             .setMessage(context.getString(R.string.tasker_key_message, extra))
             .setPositiveButton(R.string.copy_to_clipboard) { _, _ -> copy(extra) }
-            .setNegativeButton(R.string.cancel, null)
+            .setNegativeButton(R.string.diag_close, null)
             .setNeutralButton(R.string.tasker_key_new) { _, _ ->
                 TaskerAccess.createKey().also(::persistString).let(::showKey)
             }

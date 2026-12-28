@@ -203,6 +203,16 @@ object FeatureCatalog {
             R.string.enable_tasker_automation_sum, SearchableFeature.Category.GENERAL_HOME,
             general, "general_home", "tasker", "automation", "intent"
         )
+        add(
+            catalog, context, "tasker_apps", R.string.tasker_apps, null,
+            SearchableFeature.Category.GENERAL_HOME, general, "general_home",
+            "tasker", "macrodroid", "automate", "automation"
+        )
+        add(
+            catalog, context, "tasker_key", R.string.tasker_key, R.string.tasker_key_sum,
+            SearchableFeature.Category.GENERAL_HOME, general, "general_home",
+            "tasker", "macrodroid", "automate", "automation", "security"
+        )
 
         // Home screen preferences.
         add(
