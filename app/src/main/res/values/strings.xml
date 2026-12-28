@@ -418,6 +418,9 @@
     <string name="ghost_mode_s">Ghost Mode [%s]</string>
     <string name="ghost_mode_title">Show Ghost Mode Button</string>
     <string name="ghost_mode_sum">Show a Ghost Mode button on the home screen toolbar</string>
+    <string name="ghost_mode_receipt">Hide Delivery in Ghost Mode</string>
+    <string name="ghost_mode_receipt_sum">Ghost Mode also hides the second tick. Turn this off if messages arrive late while the screen is off</string>
+    <string name="ghost_mode_receipt_visible">The second tick stays visible, because \"Hide Delivery in Ghost Mode\" is off.</string>
     <string name="grant_permissions">To use WaEnhancer Neo it is necessary to grant some permissions to use the functions.</string>
     <string name="grant_manage_storage">Grant manage storage</string>
     <string name="grant_media_read">Grant Media Read</string>

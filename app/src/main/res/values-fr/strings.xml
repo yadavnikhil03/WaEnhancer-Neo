@@ -390,6 +390,9 @@
     <string name="ghost_mode_s">Mode fantôme [%s]</string>
     <string name="ghost_mode_title">Afficher le bouton du mode fantôme</string>
     <string name="ghost_mode_sum">Afficher un bouton Mode Fantôme sur la barre d\'outils de l\'écran d\'accueil</string>
+    <string name="ghost_mode_receipt">Masquer la réception en mode fantôme</string>
+    <string name="ghost_mode_receipt_sum">Le mode fantôme masque aussi la deuxième coche. Désactivez cette option si les messages arrivent en retard lorsque l\'écran est éteint</string>
+    <string name="ghost_mode_receipt_visible">La deuxième coche reste visible, car « Masquer la réception en mode fantôme » est désactivé.</string>
     <string name="grant_permissions">Pour utiliser WaEnhancer Neo, il est nécessaire d\'accorder certaines autorisations pour utiliser les fonctions.</string>
     <string name="grant_manage_storage">Accorder la gestion du stockage</string>
     <string name="grant_media_read">Accorder la lecture aux médias</string>

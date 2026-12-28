@@ -2,6 +2,7 @@
 * Security: with Tasker automation on, any app on the phone could send WhatsApp messages as you and read your messages. Sending now needs a key, and only the apps you choose receive messages and events. If you send messages from Tasker, MacroDroid or similar, open General > General > Key for sending messages and add the key to your actions. Other automation apps than Tasker, MacroDroid and Automate must be chosen under "Apps that receive events"
 * New "Separate Business Chats" under General > Home Screen > Separate Chats, where the options to separate groups are now too: moves chats with companies, such as delivery, payment and shopping services, to their own page next to the chats, with its own unread count. Small businesses can be included, and you can choose contacts that are always or never shown there
 * Businesses that are not saved as contacts now have their name in the contact lists of the settings, so you can search for them
+* New "Hide Delivery in Ghost Mode" under Privacy: turn it off if messages arrive late while the screen is off with Ghost Mode on
 * Fixed the titles of the switch for chats and groups being cut off
 
 [1.0.2]

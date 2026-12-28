@@ -390,6 +390,9 @@
     <string name="ghost_mode_s">Modo fantasma [%s]</string>
     <string name="ghost_mode_title">Modo Fantasma</string>
     <string name="ghost_mode_sum">Mostrar un botón del Modo Fantasma en la barra de herramientas de la pantalla de inicio</string>
+    <string name="ghost_mode_receipt">Ocultar la entrega en el modo fantasma</string>
+    <string name="ghost_mode_receipt_sum">El modo fantasma también oculta el segundo tick. Desactívalo si los mensajes llegan tarde con la pantalla apagada</string>
+    <string name="ghost_mode_receipt_visible">El segundo tick sigue visible porque \"Ocultar la entrega en el modo fantasma\" está desactivado.</string>
     <string name="grant_permissions">Para usar WaEnhancer Neo es necesario conceder algunos permisos para usar las funciones.</string>
     <string name="grant_manage_storage">Conceder permiso de almacenamiento</string>
     <string name="grant_media_read">Conceder permiso para leer multimedia</string>

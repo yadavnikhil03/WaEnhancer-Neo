@@ -391,6 +391,9 @@
     <string name="ghost_mode_s">מצב רוח רפאים [%s]</string>
     <string name="ghost_mode_title">הצג כפתור רוח רפאים במסך הבית</string>
     <string name="ghost_mode_sum">הצג כפתור מצב רוח רפאים בסרגל הכלים של מסך הבית</string>
+    <string name="ghost_mode_receipt">הסתר מסירה במצב רוח רפאים</string>
+    <string name="ghost_mode_receipt_sum">מצב רוח רפאים מסתיר גם את הווי השני. יש לכבות אם הודעות מגיעות באיחור כשהמסך כבוי</string>
+    <string name="ghost_mode_receipt_visible">הווי השני נשאר גלוי, כי \"הסתר מסירה במצב רוח רפאים\" כבוי.</string>
     <string name="grant_permissions">כדי להשתמש ב-WaEnhancer Neo יש צורך להעניק הרשאות מסוימות לשימוש בפונקציות.</string>
     <string name="grant_manage_storage">הענק ניהול אחסון</string>
     <string name="grant_media_read">קריאת מדיה</string>

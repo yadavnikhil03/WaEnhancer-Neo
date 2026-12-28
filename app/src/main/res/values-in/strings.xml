@@ -398,6 +398,9 @@ Harap gunakan versi WhatsApp yang didukung!</string>
     <string name="ghost_mode_s">Mode Hantu [%s]</string>
     <string name="ghost_mode_title">Tampilkan Tombol Mode Hantu</string>
     <string name="ghost_mode_sum">Tampilkan tombol mode hantu di toolbar layar beranda</string>
+    <string name="ghost_mode_receipt">Sembunyikan Centang Dua di Mode Hantu</string>
+    <string name="ghost_mode_receipt_sum">Mode Hantu juga menyembunyikan centang kedua. Matikan jika pesan terlambat masuk saat layar mati</string>
+    <string name="ghost_mode_receipt_visible">Centang kedua tetap terlihat karena \"Sembunyikan Centang Dua di Mode Hantu\" nonaktif.</string>
     <string name="grant_permissions">Untuk menggunakan WaEnhancer Neo, Anda perlu memberikan beberapa izin untuk menggunakan fungsi tersebut</string>
     <string name="grant_manage_storage">Kelola penyimpanan</string>
     <string name="grant_media_read">Akses media</string>

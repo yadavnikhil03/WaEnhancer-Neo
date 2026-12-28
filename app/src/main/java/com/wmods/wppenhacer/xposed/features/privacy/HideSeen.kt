@@ -34,6 +34,7 @@ class HideSeen(loader: ClassLoader, preferences: SharedPreferences) :
     private var hideReceiptUnknown = false
     private val ghostMode: Boolean
         get() = WppCore.getPrivBoolean("ghostmode", false)
+    private var ghostModeHidesReceipt = true
     private var hideRead = false
     private var hideAudioSeen = false
     private var hideOnceSeen = false
@@ -55,6 +56,7 @@ class HideSeen(loader: ClassLoader, preferences: SharedPreferences) :
         hideStatusView = xprefs.getBoolean("hidestatusview", false)
         hideReceipt = xprefs.getBoolean("hidereceipt", false)
         hideReceiptUnknown = xprefs.getBoolean("hidereceipt_unknown", false)
+        ghostModeHidesReceipt = xprefs.getBoolean("ghostmode_receipt", true)
     }
 
     private fun hookSendReadReceiptJob() {
@@ -265,14 +267,17 @@ class HideSeen(loader: ClassLoader, preferences: SharedPreferences) :
 
     private fun checkPrivacyAndHideReceipt(userJid: FMessageWpp.UserJid): Boolean {
         val privacy = CustomPrivacy.getJSON(userJid)
-        return privacy.optBoolean("HideReceipt", hideReceipt) || ghostMode || isUnknownNumber(userJid)
+        return privacy.optBoolean("HideReceipt", hideReceipt) || hidesReceiptAsGhost ||
+                isUnknownNumber(userJid)
     }
 
     private fun checkPrivacyAndHideReceipt(fmessageKey: FMessageWpp.Key): Boolean {
-        val privacy = CustomPrivacy.getJSON(fmessageKey.remoteJid)
-        val customHideReceipt = privacy.optBoolean("HideReceipt", hideReceipt)
-        return customHideReceipt || ghostMode || isUnknownNumber(fmessageKey.remoteJid)
+        return checkPrivacyAndHideReceipt(fmessageKey.remoteJid)
     }
+
+    /** Messages can arrive late while the screen is off when their delivery is not confirmed. */
+    private val hidesReceiptAsGhost: Boolean
+        get() = ghostModeHidesReceipt && ghostMode
 
     private fun checkPrivacyAndHideSeen(fmessageKey: FMessageWpp.Key): Boolean {
         val privacy = CustomPrivacy.getJSON(fmessageKey.remoteJid)

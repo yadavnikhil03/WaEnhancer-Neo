@@ -390,6 +390,9 @@
     <string name="ghost_mode_s">Hayalet Modu [%s]</string>
     <string name="ghost_mode_title">Hayalet Modu Düğmesini Göster</string>
     <string name="ghost_mode_sum">Anasayfa araç çubuğunda Hayalet Modu düğmesini göster</string>
+    <string name="ghost_mode_receipt">Hayalet Modunda iletildi bilgisini gizle</string>
+    <string name="ghost_mode_receipt_sum">Hayalet Modu ikinci tiki de gizler. Ekran kapalıyken mesajlar geç geliyorsa bunu kapatın</string>
+    <string name="ghost_mode_receipt_visible">\"Hayalet Modunda iletildi bilgisini gizle\" kapalı olduğu için ikinci tik görünür kalır.</string>
     <string name="grant_permissions">WaEnhancer Neo\'ı kullanmak için işlevleri kullanmak üzere bazı izinler vermek gerekir.</string>
     <string name="grant_manage_storage">Depolama alanını yönetme izni ver</string>
     <string name="grant_media_read">Medya Okuma Yetkisi Ver</string>

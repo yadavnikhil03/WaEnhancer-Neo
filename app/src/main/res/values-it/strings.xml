@@ -390,6 +390,9 @@
     <string name="ghost_mode_s">Ghost Mode [%s]</string>
     <string name="ghost_mode_title">Mostra pulsante Ghost Mode</string>
     <string name="ghost_mode_sum">Mostra un pulsante per la Modalità Fantasma nella barra degli strumenti della Home</string>
+    <string name="ghost_mode_receipt">Nascondi la consegna in Ghost Mode</string>
+    <string name="ghost_mode_receipt_sum">Ghost Mode nasconde anche la seconda spunta. Disattiva questa opzione se i messaggi arrivano in ritardo a schermo spento</string>
+    <string name="ghost_mode_receipt_visible">La seconda spunta resta visibile perché \"Nascondi la consegna in Ghost Mode\" è disattivato.</string>
     <string name="grant_permissions">Per utilizzare WaEnhancer Neo è necessario concedere alcune autorizzazioni per utilizzare le funzioni.</string>
     <string name="grant_manage_storage">Concedi la gestione della memoria</string>
     <string name="grant_media_read">Concedi la lettura dei media</string>

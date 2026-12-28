@@ -390,6 +390,9 @@
     <string name="ghost_mode_s">Режим призрака [%s]</string>
     <string name="ghost_mode_title">Показать кнопку режима призрака</string>
     <string name="ghost_mode_sum">Показать кнопку режима Призрака на панели инструментов главного экрана</string>
+    <string name="ghost_mode_receipt">Скрывать доставку в режиме призрака</string>
+    <string name="ghost_mode_receipt_sum">Режим призрака также скрывает вторую галочку. Отключите, если сообщения приходят с опозданием при выключенном экране</string>
+    <string name="ghost_mode_receipt_visible">Вторая галочка остаётся видимой, потому что параметр «Скрывать доставку в режиме призрака» отключён.</string>
     <string name="grant_permissions">Для использования WaEnhancer Neo необходимо предоставить некоторые разрешения для использования функций.</string>
     <string name="grant_manage_storage">Разрешить управление хранилищем</string>
     <string name="grant_media_read">Разрешить чтение медиа</string>

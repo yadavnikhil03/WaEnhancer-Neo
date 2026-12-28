@@ -390,6 +390,9 @@
     <string name="ghost_mode_s">وضع الشبح [%s]</string>
     <string name="ghost_mode_title">إظهار أيقونة وضع الشبح</string>
     <string name="ghost_mode_sum">إظهار أيقونة وضع الشبح على شريط أدوات الشاشة الرئيسية</string>
+    <string name="ghost_mode_receipt">إخفاء التسليم في وضع الشبح</string>
+    <string name="ghost_mode_receipt_sum">يخفي وضع الشبح علامة الصح الثانية أيضًا. أوقف هذا الخيار إذا وصلت الرسائل متأخرة والشاشة مطفأة</string>
+    <string name="ghost_mode_receipt_visible">تبقى علامة الصح الثانية ظاهرة، لأن \"إخفاء التسليم في وضع الشبح\" متوقف.</string>
     <string name="grant_permissions">لاستخدام WaEnhancer Neo، من الضروري منح بعض الأذونات لاستخدام الوظائف.</string>
     <string name="grant_manage_storage">منح إدارة التخزين</string>
     <string name="grant_media_read">منح قراءة الوسائط</string>

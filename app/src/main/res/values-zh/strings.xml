@@ -387,6 +387,9 @@
     <string name="ghost_mode_s">幽灵模式 [%s]</string>
     <string name="ghost_mode_title">显示幽灵模式按钮</string>
     <string name="ghost_mode_sum">在主页工具栏上显示幽灵模式按钮</string>
+    <string name="ghost_mode_receipt">在幽灵模式下隐藏送达状态</string>
+    <string name="ghost_mode_receipt_sum">幽灵模式也会隐藏第二个勾号。如果息屏时消息延迟到达，请关闭此选项</string>
+    <string name="ghost_mode_receipt_visible">第二个勾号仍然可见，因为“在幽灵模式下隐藏送达状态”已关闭。</string>
     <string name="grant_permissions">要使用 WaEnhancer Neo，需要允许一些权限才能使用这些功能。</string>
     <string name="grant_manage_storage">允许读取存储权限</string>
     <string name="grant_media_read">允许读取媒体权限</string>

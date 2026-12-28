@@ -76,7 +76,7 @@ class MenuHome(classLoader: ClassLoader, preferences: SharedPreferences) :
                     R.string.ghost_mode_s,
                     (if (ghostmode) "ON" else "OFF")
                 )
-            ).setMessage(activity.getString(R.string.ghost_mode_message))
+            ).setMessage(ghostModeMessage(activity))
                 .setPositiveButton(activity.getString(R.string.disable)) { _, _ ->
                     setPrivBoolean("ghostmode", false)
                     Utils.doRestart(activity)
@@ -88,6 +88,12 @@ class MenuHome(classLoader: ClassLoader, preferences: SharedPreferences) :
             true
         }
         return itemMenu
+    }
+
+    private fun ghostModeMessage(activity: Activity): String {
+        val message = activity.getString(R.string.ghost_mode_message)
+        if (xprefs.getBoolean("ghostmode_receipt", true)) return message
+        return message + "\n\n" + activity.getString(R.string.ghost_mode_receipt_visible)
     }
 
     private fun insertRestartButton(menu: Menu, activity: Activity): MenuItem? {
