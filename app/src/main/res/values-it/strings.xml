@@ -722,4 +722,8 @@
         <item quantity="many">%d funzioni non si sono avviate. Tocca per i dettagli</item>
         <item quantity="other">%d funzioni non si sono avviate. Tocca per i dettagli</item>
     </plurals>
+    <string name="unsupported_title">Versione di WhatsApp non ancora supportata</string>
+    <string name="unsupported_message">WaEnhancer Neo non supporta ancora WhatsApp %1$s, quindi le sue funzioni sono disattivate.\n\nPuoi provarle comunque. Le funzioni non adatte a questa versione vengono saltate e altre potrebbero non funzionare bene. Se WhatsApp si blocca subito dopo l\'avvio, le funzioni vengono disattivate di nuovo.</string>
+    <string name="unsupported_try">Prova comunque</string>
+    <string name="unsupported_later">Non ora</string>
 </resources>

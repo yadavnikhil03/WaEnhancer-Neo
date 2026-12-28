@@ -655,4 +655,8 @@
         <item quantity="many">%d функций не запустились. Нажмите, чтобы узнать подробности</item>
         <item quantity="other">%d функции не запустились. Нажмите, чтобы узнать подробности</item>
     </plurals>
+    <string name="unsupported_title">Версия WhatsApp пока не поддерживается</string>
+    <string name="unsupported_message">WaEnhancer Neo пока не поддерживает WhatsApp %1$s, поэтому его функции отключены.\n\nВы всё равно можете их попробовать. Функции, не подходящие для этой версии, пропускаются, а другие могут работать неправильно. Если WhatsApp вылетит сразу после запуска, функции снова отключатся.</string>
+    <string name="unsupported_try">Всё равно попробовать</string>
+    <string name="unsupported_later">Не сейчас</string>
 </resources>

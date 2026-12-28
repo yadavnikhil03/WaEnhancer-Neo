@@ -651,4 +651,8 @@
         <item quantity="one">%d Funktion ist nicht gestartet. Für Details tippen</item>
         <item quantity="other">%d Funktionen sind nicht gestartet. Für Details tippen</item>
     </plurals>
+    <string name="unsupported_title">WhatsApp-Version noch nicht unterstützt</string>
+    <string name="unsupported_message">WaEnhancer Neo unterstützt WhatsApp %1$s noch nicht, deshalb sind die Funktionen aus.\n\nDu kannst sie trotzdem ausprobieren. Funktionen, die nicht zu dieser Version passen, werden übersprungen, andere funktionieren vielleicht nicht richtig. Stürzt WhatsApp direkt nach dem Start ab, werden die Funktionen wieder ausgeschaltet.</string>
+    <string name="unsupported_try">Trotzdem versuchen</string>
+    <string name="unsupported_later">Nicht jetzt</string>
 </resources>

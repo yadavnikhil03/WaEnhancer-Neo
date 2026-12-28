@@ -654,4 +654,8 @@
         <item quantity="two">שתי תכונות לא הופעלו (%d). יש להקיש לפרטים</item>
         <item quantity="other">%d תכונות לא הופעלו. יש להקיש לפרטים</item>
     </plurals>
+    <string name="unsupported_title">גרסת WhatsApp עדיין לא נתמכת</string>
+    <string name="unsupported_message">WaEnhancer Neo עדיין לא תומך ב-WhatsApp %1$s, ולכן התכונות שלו כבויות.\n\nאפשר לנסות אותן בכל זאת. תכונות שלא מתאימות לגרסה הזו ידולגו, ואחרות עלולות לא לעבוד כראוי. אם WhatsApp קורס מיד אחרי ההפעלה, התכונות ייכבו שוב.</string>
+    <string name="unsupported_try">לנסות בכל זאת</string>
+    <string name="unsupported_later">לא עכשיו</string>
 </resources>

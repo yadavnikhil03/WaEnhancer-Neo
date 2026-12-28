@@ -646,4 +646,8 @@
     <plurals name="health_row_failed">
         <item quantity="other">%d 个功能未启动。点按查看详情</item>
     </plurals>
+    <string name="unsupported_title">尚不支持此 WhatsApp 版本</string>
+    <string name="unsupported_message">WaEnhancer Neo 尚不支持 WhatsApp %1$s，因此其功能已关闭。\n\n你仍可以尝试使用。不适合此版本的功能会被跳过，其他功能可能无法正常工作。如果 WhatsApp 启动后立即崩溃，功能会再次关闭。</string>
+    <string name="unsupported_try">仍要尝试</string>
+    <string name="unsupported_later">暂不</string>
 </resources>

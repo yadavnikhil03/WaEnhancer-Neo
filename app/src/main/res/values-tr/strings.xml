@@ -651,4 +651,8 @@
         <item quantity="one">%d özellik başlamadı. Ayrıntılar için dokunun</item>
         <item quantity="other">%d özellik başlamadı. Ayrıntılar için dokunun</item>
     </plurals>
+    <string name="unsupported_title">WhatsApp sürümü henüz desteklenmiyor</string>
+    <string name="unsupported_message">WaEnhancer Neo, WhatsApp %1$s sürümünü henüz desteklemiyor, bu yüzden özellikleri kapalı.\n\nYine de deneyebilirsiniz. Bu sürüme uymayan özellikler atlanır, diğerleri doğru çalışmayabilir. WhatsApp başladıktan hemen sonra çökerse özellikler yeniden kapatılır.</string>
+    <string name="unsupported_try">Yine de dene</string>
+    <string name="unsupported_later">Şimdi değil</string>
 </resources>

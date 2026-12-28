@@ -653,4 +653,8 @@
         <item quantity="many">%d funciones no se iniciaron. Toca para ver detalles</item>
         <item quantity="other">%d funciones no se iniciaron. Toca para ver detalles</item>
     </plurals>
+    <string name="unsupported_title">Versión de WhatsApp aún no compatible</string>
+    <string name="unsupported_message">WaEnhancer Neo aún no es compatible con WhatsApp %1$s, por eso sus funciones están desactivadas.\n\nPuedes probarlas de todos modos. Las que no encajan con esta versión se omiten y otras pueden no funcionar bien. Si WhatsApp se cierra justo después de iniciarse, las funciones se desactivan de nuevo.</string>
+    <string name="unsupported_try">Probar de todos modos</string>
+    <string name="unsupported_later">Ahora no</string>
 </resources>

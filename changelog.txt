@@ -3,6 +3,8 @@
 * New "Separate Business Chats" under General > Home Screen > Separate Chats, where the options to separate groups are now too: moves chats with companies, such as delivery, payment and shopping services, to their own page next to the chats, with its own unread count. Small businesses can be included, and you can choose contacts that are always or never shown there
 * Businesses that are not saved as contacts now have their name in the contact lists of the settings, so you can search for them
 * New feature status: the home tab shows whether all features started in WhatsApp. Tap WhatsApp there to see which ones did not, which settings that affects, and to report it
+* New versions of WhatsApp: when a version is not supported yet, you can now try the features anyway. Features that do not fit are skipped, and everything is turned off again if WhatsApp crashes right after it starts
+* The message about features with errors is shown once instead of every time WhatsApp opens
 * New "Hide Delivery in Ghost Mode" under Privacy: turn it off if messages arrive late while the screen is off with Ghost Mode on
 * Fixed an error with hidden blue ticks in chats with thousands of messages, and the list of hidden blue ticks growing forever. The newest 2000 per chat are kept
 * Fixed the titles of the switch for chats and groups being cut off

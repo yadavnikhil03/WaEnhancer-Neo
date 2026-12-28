@@ -659,4 +659,8 @@
         <item quantity="many">لم تبدأ %d ميزة. اضغط للتفاصيل</item>
         <item quantity="other">لم تبدأ %d ميزة. اضغط للتفاصيل</item>
     </plurals>
+    <string name="unsupported_title">إصدار واتساب غير مدعوم بعد</string>
+    <string name="unsupported_message">لا يدعم WaEnhancer Neo إصدار واتساب %1$s بعد، لذلك ميزاته متوقفة.\n\nيمكنك تجربتها على أي حال. يتم تخطي الميزات التي لا تناسب هذا الإصدار، وقد لا تعمل ميزات أخرى بشكل صحيح. إذا تعطل واتساب بعد بدء تشغيله مباشرة، فستتوقف الميزات مرة أخرى.</string>
+    <string name="unsupported_try">جرّب على أي حال</string>
+    <string name="unsupported_later">ليس الآن</string>
 </resources>

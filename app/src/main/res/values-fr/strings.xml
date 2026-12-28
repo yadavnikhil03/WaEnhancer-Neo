@@ -653,4 +653,8 @@
         <item quantity="many">%d fonctionnalités n\'ont pas démarré. Touchez pour les détails</item>
         <item quantity="other">%d fonctionnalités n\'ont pas démarré. Touchez pour les détails</item>
     </plurals>
+    <string name="unsupported_title">Version de WhatsApp pas encore prise en charge</string>
+    <string name="unsupported_message">WaEnhancer Neo ne prend pas encore en charge WhatsApp %1$s, ses fonctionnalités sont donc désactivées.\n\nVous pouvez quand même les essayer. Celles qui ne conviennent pas à cette version sont ignorées et d\'autres peuvent mal fonctionner. Si WhatsApp plante juste après son démarrage, les fonctionnalités sont de nouveau désactivées.</string>
+    <string name="unsupported_try">Essayer quand même</string>
+    <string name="unsupported_later">Pas maintenant</string>
 </resources>

@@ -721,4 +721,8 @@
         <item quantity="one">%d feature did not start. Tap for details</item>
         <item quantity="other">%d features did not start. Tap for details</item>
     </plurals>
+    <string name="unsupported_title">WhatsApp version not supported yet</string>
+    <string name="unsupported_message">WaEnhancer Neo does not support WhatsApp %1$s yet, so its features are off.\n\nYou can try them anyway. Features that do not fit this version are skipped, and others may not work correctly. If WhatsApp crashes right after it starts, the features are turned off again.</string>
+    <string name="unsupported_try">Try anyway</string>
+    <string name="unsupported_later">Not now</string>
 </resources>

@@ -648,4 +648,8 @@ Saat Anda mengaktifkan bekukan \"terakhir dilihat dan online\", Anda tidak dapat
     <plurals name="health_row_failed">
         <item quantity="other">%d fitur tidak dimulai. Ketuk untuk detail</item>
     </plurals>
+    <string name="unsupported_title">Versi WhatsApp belum didukung</string>
+    <string name="unsupported_message">WaEnhancer Neo belum mendukung WhatsApp %1$s, sehingga fiturnya nonaktif.\n\nAnda tetap bisa mencobanya. Fitur yang tidak cocok dengan versi ini dilewati, dan fitur lain mungkin tidak berfungsi dengan benar. Jika WhatsApp berhenti tepat setelah dibuka, fitur akan dinonaktifkan lagi.</string>
+    <string name="unsupported_try">Tetap coba</string>
+    <string name="unsupported_later">Nanti saja</string>
 </resources>

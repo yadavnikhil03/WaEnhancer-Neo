@@ -159,8 +159,9 @@ object FeatureLoader : YukiBaseHooker() {
         val isSupported = SupportedVersions.contains(supportedVersions, versionName)
         if (isSupported) return
 
-        disableExpirationVersion(application.classLoader)
-        if (!pref.getBoolean("bypass_version_check", false)) {
+        // Can fail on a new version as well, but must not hide that the version is the reason.
+        runCatching { disableExpirationVersion(application.classLoader) }.onFailure(YukiLog::log)
+        if (!UnsupportedVersion.check(versionName, pref.getBoolean("bypass_version_check", false))) {
             throw Exception(
                 """
                 Unsupported version: $versionName
@@ -189,7 +190,13 @@ object FeatureLoader : YukiBaseHooker() {
     @Throws(Exception::class)
     private fun initComponents(loader: ClassLoader, pref: SharedPreferences) {
         FMessageWpp.initialize(loader)
-        FStatusWpp.initialize(this, loader)
+        try {
+            FStatusWpp.initialize(this, loader)
+        } catch (e: Throwable) {
+            // Only the status features need it, and those report their own errors.
+            YukiLog.log(e)
+            errors.add(LoadError.from("FStatusWpp", currentVersion, e))
+        }
         ProtocolTreeNodeWpp.initialize(loader)
         AlertDialogWpp.initDialog(loader)
         WaContactWpp.initialize(this, loader)
@@ -291,9 +298,35 @@ object FeatureLoader : YukiBaseHooker() {
             after {
                 if (instance.javaClass.simpleName != HOME_ACTIVITY) return@after
                 val loadErrors = synchronized(errors) { errors.toList() }
-                if (loadErrors.isNotEmpty()) showErrorDialog(instance as Activity, loadErrors)
+                when {
+                    loadErrors.isEmpty() -> Unit
+                    UnsupportedVersion.isBlocked -> showUnsupportedDialog(instance as Activity)
+                    isNewProblem(loadErrors) -> showErrorDialog(instance as Activity, loadErrors)
+                }
             }
         }
+    }
+
+    /** The same errors are shown once. After that, they are in the feature status of the module app. */
+    private fun isNewProblem(loadErrors: List<LoadError>): Boolean {
+        val problem = (listOf(currentVersion, BuildConfig.VERSION_NAME) + loadErrors.map { it.pluginName }.sorted())
+            .joinToString("|")
+        if (WppCore.getPrivString("shown_load_errors", null) == problem) return false
+        WppCore.setPrivString("shown_load_errors", problem)
+        return true
+    }
+
+    private fun showUnsupportedDialog(activity: Activity) {
+        val version = currentVersion ?: return
+        AlertDialogWpp(activity)
+            .setTitle(activity.getString(R.string.unsupported_title))
+            .setMessage(activity.getString(R.string.unsupported_message, version))
+            .setPositiveButton(activity.getString(R.string.unsupported_try)) { _, _ ->
+                UnsupportedVersion.allow(version)
+                Utils.doRestart(activity)
+            }
+            .setNegativeButton(activity.getString(R.string.unsupported_later), null)
+            .show()
     }
 
     private fun showErrorDialog(activity: Activity, loadErrors: List<LoadError>) {

@@ -21,6 +21,7 @@ internal object CrashHandler {
         val previousHandler = Thread.getDefaultUncaughtExceptionHandler()
         Thread.setDefaultUncaughtExceptionHandler { thread, throwable ->
             try {
+                UnsupportedVersion.onCrash()
                 YukiLog.log(throwable)
                 val isMainThread = Looper.getMainLooper().thread == thread
                 if (isMainThread || throwable is Error) {
