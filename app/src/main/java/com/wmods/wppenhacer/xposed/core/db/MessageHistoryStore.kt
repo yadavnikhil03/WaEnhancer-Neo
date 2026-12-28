@@ -84,12 +84,17 @@ class MessageHistoryStore private constructor(context: Context) {
     private val hideSeenDao = db.hideSeenDao()
     private val deviceDao = db.deviceDao()
 
+    init {
+        Utils.databaseExecutor.execute(::deleteOldHideSeenMessages)
+    }
+
     companion object {
         private const val MESSAGE_CACHE_SIZE = 100
         private const val SEEN_MESSAGE_CACHE_SIZE = 200
         private const val SEEN_MESSAGES_LIST_CACHE_SIZE = 50
         private const val DEVICE_CACHE_SIZE = 300
         private const val BATCH_CHUNK_SIZE = 500
+        private const val HIDE_SEEN_ROWS_PER_CHAT = 2000
 
         private val MIGRATION_5_6 = object : androidx.room.migration.Migration(5, 6) {
             override fun migrate(db: androidx.sqlite.db.SupportSQLiteDatabase) {
@@ -465,11 +470,7 @@ class MessageHistoryStore private constructor(context: Context) {
             }
 
             val isViewedInt = if (viewed) 1 else 0
-            val entities = if (type == ReceiptType.PLAYED) {
-                hideSeenDao.getMessagesByPlayedState(jids, isViewedInt)
-            } else {
-                hideSeenDao.getMessagesByReadState(jids, isViewedInt)
-            }
+            val entities = loadHideSeenMessages(jids, type, isViewedInt)
 
             if (entities.isNotEmpty()) {
                 val messages = ArrayList<MessageSeenItem>()
@@ -490,6 +491,41 @@ class MessageHistoryStore private constructor(context: Context) {
             YukiLog.log(t)
         }
         return null
+    }
+
+    /**
+     * Reads in pages. A long result is otherwise read in several steps, and fails when a message
+     * changes its state in between.
+     */
+    private fun loadHideSeenMessages(
+        jids: List<String>,
+        type: ReceiptType,
+        viewed: Int
+    ): List<HideSeenEntity> {
+        val entities = ArrayList<HideSeenEntity>()
+        var afterId = 0L
+        while (true) {
+            val page = if (type == ReceiptType.PLAYED) {
+                hideSeenDao.getMessagesByPlayedState(jids, viewed, afterId, BATCH_CHUNK_SIZE)
+            } else {
+                hideSeenDao.getMessagesByReadState(jids, viewed, afterId, BATCH_CHUNK_SIZE)
+            }
+            entities += page
+            if (page.size < BATCH_CHUNK_SIZE) return entities
+            afterId = page.last().id ?: return entities
+        }
+    }
+
+    private fun deleteOldHideSeenMessages() {
+        try {
+            val jids = hideSeenDao.getJidsWithMoreThan(HIDE_SEEN_ROWS_PER_CHAT)
+            if (jids.isEmpty()) return
+            jids.forEach { hideSeenDao.deleteOldest(it, HIDE_SEEN_ROWS_PER_CHAT) }
+            seenMessageCache.evictAll()
+            seenMessagesListCache.evictAll()
+        } catch (t: Throwable) {
+            YukiLog.log(t)
+        }
     }
 
     fun insertDeviceInfo(userjid: String, messageId: String, deviceType: Int) {
