@@ -1237,9 +1237,17 @@ class AboutContactPicker(loader: ClassLoader, preferences: SharedPreferences) :
             var waName: String? = null
 
             try {
-                WaContactWpp.getWaContactFromJid(FMessageWpp.UserJid(jid))?.let { waContact ->
+                val userJid = FMessageWpp.UserJid(jid)
+                WaContactWpp.getWaContactFromJid(userJid)?.let { waContact ->
                     displayName = sanitize(waContact.displayName)
                     waName = sanitize(waContact.waName)
+                }
+                // Businesses that are not saved only have their number as name.
+                if (type == ContactType.CONTACT && displayName?.startsWith("+") != false) {
+                    sanitize(WppCore.getWppContactName(userJid))?.let { business ->
+                        waName = displayName ?: waName
+                        displayName = business
+                    }
                 }
             } catch (throwable: Throwable) {
                 YukiLog.log(throwable)

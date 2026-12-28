@@ -65,8 +65,16 @@
     <string name="imagequality_sum">Bilder in HD senden</string>
     <string name="downloadviewonce">Download \'Einmalige Ansicht\'</string>
     <string name="downloadviewonce_sum">Schaltfläche anzeigen, um \"einmalige Ansicht\" herunterzuladen</string>
+    <string name="separate_chats">Chats trennen</string>
     <string name="separate_groups">Registerkarten</string>
     <string name="separate_groups_sum">Oben auf dem Startbildschirm zwischen Chats und Gruppen wechseln, jeweils mit eigener Liste und Anzahl ungelesener Chats</string>
+    <string name="separate_business">Unternehmenschats trennen</string>
+    <string name="separate_business_sum">Chats mit Unternehmen, etwa Liefer-, Zahlungs- und Einkaufsdiensten, auf eine eigene Seite des Startbildschirms verschieben, mit eigener Anzahl ungelesener Chats</string>
+    <string name="business_tab">Business</string>
+    <string name="business_shops">Kleine Unternehmen einbeziehen</string>
+    <string name="business_shops_sum">Auch Geschäfte und Personen verschieben, die die WhatsApp Business App nutzen</string>
+    <string name="business_always">Immer unter Business anzeigen</string>
+    <string name="business_never">Nie unter Business anzeigen</string>
     <string name="blueonreply">Sende blaue Häkchen erst nach Antwort</string>
     <string name="blueonreply_sum">Sendet blaue Häkchen erst nach Beantwortung einer Nachricht\n(NOTE: \"Lesebestätigung deaktivieren\" muss aktiv sein)</string>
     <string name="hide_archived_chat">Archivierte Chats</string>

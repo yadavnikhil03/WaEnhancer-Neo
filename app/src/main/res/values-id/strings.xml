@@ -67,8 +67,16 @@
     <string name="imagequality_sum">Kirim gambar dalam kualitas HD</string>
     <string name="downloadviewonce">Unduh Sekali Lihat</string>
     <string name="downloadviewonce_sum">Tampilkan tombol untuk mengunduh pesan sekali lihat</string>
+    <string name="separate_chats">Pisahkan Obrolan</string>
     <string name="separate_groups">Grup Terpisah</string>
     <string name="separate_groups_sum">Beralih antara obrolan dan grup di bagian atas layar utama, masing-masing dengan daftar dan jumlah belum dibaca</string>
+    <string name="separate_business">Pisahkan Obrolan Bisnis</string>
+    <string name="separate_business_sum">Pindahkan obrolan dengan perusahaan, seperti layanan pengiriman, pembayaran, dan belanja, ke halaman sendiri di layar utama, dengan jumlah belum dibaca</string>
+    <string name="business_tab">Bisnis</string>
+    <string name="business_shops">Sertakan bisnis kecil</string>
+    <string name="business_shops_sum">Pindahkan juga toko dan orang yang menggunakan aplikasi WhatsApp Business</string>
+    <string name="business_always">Selalu tampilkan di Bisnis</string>
+    <string name="business_never">Jangan pernah tampilkan di Bisnis</string>
     <string name="blueonreply">Centang Biru Setelah Membalas</string>
     <string name="blueonreply_sum">Kontak hanya akan melihat tanda centang biru setelah Anda membalas pesan.
 (CATATAN: Harus mengaktifkan \"Sembunyikan centang biru\")</string>

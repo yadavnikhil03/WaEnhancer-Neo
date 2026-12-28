@@ -62,6 +62,7 @@ class FilterGroups(
                 "filtergroups",
                 false
             ) || xprefs.getBoolean("separategroups", false)
+            || xprefs.getBoolean("separatebusiness", false)
         ) {
             return
         }

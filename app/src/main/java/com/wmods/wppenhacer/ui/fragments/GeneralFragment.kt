@@ -1,5 +1,6 @@
 package com.wmods.wppenhacer.ui.fragments
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -29,6 +30,13 @@ class GeneralFragment : BaseFragment() {
         }
 
         return root
+    }
+
+    @Suppress("DEPRECATION")
+    @Deprecated("Deprecated in Java")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        childFragmentManager.fragments.forEach { it.onActivityResult(requestCode, resultCode, data) }
     }
 
     class GeneralPreferenceFragment : BasePreferenceFragment() {

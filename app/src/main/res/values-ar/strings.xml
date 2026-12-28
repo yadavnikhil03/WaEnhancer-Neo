@@ -65,8 +65,16 @@
     <string name="imagequality_sum">إرسال الصور بجودة HD</string>
     <string name="downloadviewonce">تحميل عرض مرة واحدة</string>
     <string name="downloadviewonce_sum">إظهار زر لتنزيل العرض مرة واحدة</string>
+    <string name="separate_chats">فصل الدردشات</string>
     <string name="separate_groups">مجموعات منفصلة</string>
     <string name="separate_groups_sum">التبديل بين الدردشات والمجموعات أعلى الشاشة الرئيسية، ولكل منها قائمتها وعدد الرسائل غير المقروءة</string>
+    <string name="separate_business">فصل دردشات الأعمال</string>
+    <string name="separate_business_sum">نقل الدردشات مع الشركات، مثل خدمات التوصيل والدفع والتسوق، إلى صفحة خاصة بها في الشاشة الرئيسية مع عدد الرسائل غير المقروءة</string>
+    <string name="business_tab">الأعمال</string>
+    <string name="business_shops">تضمين الأنشطة التجارية الصغيرة</string>
+    <string name="business_shops_sum">نقل المتاجر والأشخاص الذين يستخدمون تطبيق WhatsApp Business أيضًا</string>
+    <string name="business_always">إظهار دائمًا ضمن الأعمال</string>
+    <string name="business_never">عدم الإظهار أبدًا ضمن الأعمال</string>
     <string name="blueonreply">أرسل علامة زرقاء عند الرد</string>
     <string name="blueonreply_sum">إرسال علامات الصح الزرقاء بعد الرد على رسالة(ملاحظة: يجب أن يكون خِيار \"إخفاء العلامات الزرقاء\" نشطًا)</string>
     <string name="hide_archived_chat">إخفاء المحادثة المؤرشفة</string>

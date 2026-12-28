@@ -8,6 +8,7 @@ import android.view.ViewGroup
 import android.widget.BaseAdapter
 import com.highcapable.kavaref.KavaRef.Companion.resolve
 import com.highcapable.yukihookapi.extension.kavaref.hook
+import com.wmods.wppenhacer.R
 import com.wmods.wppenhacer.xposed.core.Feature
 import com.wmods.wppenhacer.xposed.core.ViewHookDispatcher
 import com.wmods.wppenhacer.xposed.core.WppCore
@@ -16,17 +17,21 @@ import com.wmods.wppenhacer.xposed.core.components.WaContactWpp
 import com.wmods.wppenhacer.xposed.core.db.MessageStore
 import com.wmods.wppenhacer.xposed.core.devkit.Unobfuscator
 import com.wmods.wppenhacer.xposed.core.devkit.UnobfuscatorCache
+import com.wmods.wppenhacer.xposed.utils.DesignUtils
 import com.wmods.wppenhacer.xposed.utils.ReflectionUtils
 import com.wmods.wppenhacer.xposed.utils.ReflectionUtils.getObjectField
 import com.wmods.wppenhacer.xposed.utils.Utils
 import com.wmods.wppenhacer.xposed.utils.WaeCoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.luckypray.dexkit.query.enums.StringMatchType
 import java.lang.ref.WeakReference
+import java.lang.reflect.Method
 import java.util.WeakHashMap
 import java.util.concurrent.ConcurrentHashMap
 import java.util.function.Predicate
@@ -42,13 +47,40 @@ class SeparateGroup(loader: ClassLoader, preferences: SharedPreferences) :
     @Volatile
     private var unreadChatsSnapshot: List<Any>? = null
 
+    private val splitGroups = xprefs.getBoolean("separategroups", false)
+    private val businessChats = if (xprefs.getBoolean("separatebusiness", false)) {
+        BusinessChats(
+            includeShops = xprefs.getBoolean("business_shops", false),
+            always = BusinessChats.parseContacts(xprefs.getString("business_always", null)),
+            never = BusinessChats.parseContacts(xprefs.getString("business_never", null)),
+            loadIssuers = WppCore::getBusinessIssuers
+        )
+    } else null
+
+    /** The pages that share the chats, in the order they are shown. */
+    private val pages = listOfNotNull(
+        CHATS,
+        GROUPS.takeIf { splitGroups },
+        BUSINESS.takeIf { businessChats != null }
+    )
+
     private val switches = WeakHashMap<Any, HomeChatSwitch>()
-    private var lastCounts: UnseenChatCounts? = null
+    private var lastCounts: Map<Int, Int>? = null
+
+    private var onListChanged: Method? = null
+
+    @Volatile
+    private var businessCheck: Job? = null
 
     companion object {
         const val CHATS = 200
         const val STATUS = 300
         const val GROUPS = 500
+
+        /** Not a tab of WhatsApp. */
+        const val BUSINESS = 5500
+
+        private const val BUSINESS_CHECK_MS = 500L
 
         @JvmField
         @Volatile
@@ -110,7 +142,13 @@ class SeparateGroup(loader: ClassLoader, preferences: SharedPreferences) :
             replaceAny { 99 }
         }
 
-        if (!xprefs.getBoolean("separategroups", false)) return
+        if (pages.size == 1) return
+
+        if (businessChats != null) {
+            onListChanged = runCatching {
+                Unobfuscator.loadOnConversationsListChangedMethod(classLoader)
+            }.onFailure { logDebug(it) }.getOrNull()
+        }
 
         // Setting group icon
         hookTabIcon()
@@ -145,7 +183,7 @@ class SeparateGroup(loader: ClassLoader, preferences: SharedPreferences) :
         ViewHookDispatcher.onAttachedToWindow(this) { view ->
             if (!pagerClass.isInstance(view)) return@onAttachedToWindow
             val switch = switches.getOrPut(view) {
-                HomeChatSwitch(view as ViewGroup, currentItem, showPage)
+                HomeChatSwitch(view as ViewGroup, pages, currentItem, showPage)
             }
             lastCounts?.let(switch::setCounts)
             switch.attach()
@@ -209,42 +247,23 @@ class SeparateGroup(loader: ClassLoader, preferences: SharedPreferences) :
                 result = null
 
                 badgeScope.launch {
-                    val unseenChatCounts = getUnseenChatCounts()
+                    val counts = getUnseenChatCounts()
                     withContext(Dispatchers.Main) {
-                        lastCounts = unseenChatCounts
-                        switches.values.forEach { it.setCounts(unseenChatCounts) }
-                        // With the switch one tab stands for both.
+                        showCounts(counts)
+                        // With the switch one tab stands for all of them.
                         val shared = switches.values.any { it.isActive }
-                        val chatCount = unseenChatCounts.chatCount +
-                                if (shared) unseenChatCounts.groupCount else 0
-                        if (tabs.contains(CHATS) && aliveTab(CHATS) != null) {
-                            val chatsBadge = if (chatCount <= 0) {
+                        for (page in if (shared) listOf(CHATS) else pages) {
+                            if (!tabs.contains(page) || aliveTab(page) == null) continue
+                            val count = if (shared) counts.values.sum() else counts[page] ?: 0
+                            val badge = if (count <= 0) {
                                 ReflectionUtils.getStaticObjectField(emptyBadgeClass, "A00")
                             } else {
                                 val params =
                                     ReflectionUtils.initArray(badgeWrapperConstructor.parameterTypes)
-                                params[0] =
-                                    badgeItemConstructor.newInstance(chatCount)
+                                params[0] = badgeItemConstructor.newInstance(count)
                                 badgeWrapperConstructor.newInstance(*params)
                             }
-                            invokeOriginal(
-                                args[0], chatsBadge, tabs.indexOf(CHATS)
-                            )
-                        }
-                        if (!shared && tabs.contains(GROUPS) && aliveTab(GROUPS) != null) {
-                            val chatsBadge = if (unseenChatCounts.groupCount <= 0) {
-                                ReflectionUtils.getStaticObjectField(emptyBadgeClass, "A00")
-                            } else {
-                                val params =
-                                    ReflectionUtils.initArray(badgeWrapperConstructor.parameterTypes)
-                                params[0] = badgeItemConstructor.newInstance(
-                                    unseenChatCounts.groupCount
-                                )
-                                badgeWrapperConstructor.newInstance(*params)
-                            }
-                            invokeOriginal(
-                                args[0], chatsBadge, tabs.indexOf(GROUPS)
-                            )
+                            invokeOriginal(args[0], badge, tabs.indexOf(page))
                         }
                     }
                 }
@@ -252,30 +271,18 @@ class SeparateGroup(loader: ClassLoader, preferences: SharedPreferences) :
         }
     }
 
-    fun getUnseenChatCounts(): UnseenChatCounts {
-        val snapshot = unreadChatsSnapshot
-        if (snapshot != null) {
-            var chatCount = 0
-            var groupCount = 0
-            for (jid in snapshot) {
-                val userJid = FMessageWpp.UserJid(jid)
-                if (userJid.isNull) continue
-                if (userJid.isGroup || userJid.isBroadcast) {
-                    groupCount++
-                } else if (userJid.isContact) {
-                    chatCount++
-                }
-            }
-            return UnseenChatCounts(chatCount = chatCount, groupCount = groupCount)
-        }
+    /** The number of unread chats on each page. */
+    private fun getUnseenChatCounts(): Map<Int, Int> {
+        val chats = unreadChatsSnapshot?.map { FMessageWpp.UserJid(it) } ?: readUnseenChats()
+        return chats.filterNot { it.isNull || it.isNewsletter || it.isStatus }
+            .mapNotNull(::pageOf).groupingBy { it }.eachCount()
+    }
 
-        val db = MessageStore.getInstance().getDatabase()
-            ?: return UnseenChatCounts(chatCount = 0, groupCount = 0)
+    private fun readUnseenChats(): List<FMessageWpp.UserJid> {
+        val db = MessageStore.getInstance().getDatabase() ?: return emptyList()
 
         val sql = """
-        SELECT
-            COALESCE(SUM(CASE WHEN jid.server = ? THEN 0 ELSE 1 END), 0) AS chat_count,
-            COALESCE(SUM(CASE WHEN jid.server = ? THEN 1 ELSE 0 END), 0) AS group_count
+        SELECT jid.raw_string
         FROM chat
         INNER JOIN jid ON jid._id = chat.jid_row_id
         WHERE chat.unseen_message_count <> 0
@@ -287,15 +294,10 @@ class SeparateGroup(loader: ClassLoader, preferences: SharedPreferences) :
           AND (chat.group_type = 0 OR chat.group_type = 6)
         """.trimIndent()
 
-        db.rawQuery(sql, arrayOf("g.us", "g.us")).use { cursor ->
-            if (!cursor.moveToFirst()) {
-                return UnseenChatCounts(chatCount = 0, groupCount = 0)
+        return db.rawQuery(sql, null).use { cursor ->
+            buildList {
+                while (cursor.moveToNext()) add(FMessageWpp.UserJid(cursor.getString(0)))
             }
-
-            return UnseenChatCounts(
-                chatCount = cursor.getInt(cursor.getColumnIndexOrThrow("chat_count")),
-                groupCount = cursor.getInt(cursor.getColumnIndexOrThrow("group_count"))
-            )
         }
     }
 
@@ -309,14 +311,17 @@ class SeparateGroup(loader: ClassLoader, preferences: SharedPreferences) :
         menuAddAndroidX.hook {
             after {
                 if (customizeGroupIcon.get() != true) return@after
-                if (args.size > 2 && (args[1] as Int) == GROUPS) {
-                    val menuItem = result as? MenuItem ?: return@after
-                    menuItem.setIcon(
+                if (args.size <= 2) return@after
+                val menuItem = result as? MenuItem ?: return@after
+                when (args[1] as Int) {
+                    GROUPS -> menuItem.setIcon(
                         Utils.getID(
                             "home_tab_communities_selector",
                             "drawable"
                         )
                     )
+
+                    BUSINESS -> menuItem.icon = DesignUtils.getDrawable(R.drawable.ic_business)
                 }
             }
         }
@@ -336,9 +341,9 @@ class SeparateGroup(loader: ClassLoader, preferences: SharedPreferences) :
         val tabNameMethod = Unobfuscator.loadTabNameMethod(classLoader)
         tabNameMethod.hook {
             before {
-                val tab = args[0] as Int
-                if (tab == GROUPS) {
-                    result = UnobfuscatorCache.getInstance().getString("groups")
+                when (args[0] as Int) {
+                    GROUPS -> result = UnobfuscatorCache.getInstance().getString("groups")
+                    BUSINESS -> result = Utils.getString(R.string.business_tab)
                 }
             }
         }
@@ -377,7 +382,7 @@ class SeparateGroup(loader: ClassLoader, preferences: SharedPreferences) :
                 val matcher = pattern.matcher(string)
                 if (matcher.find()) {
                     val tabId = matcher.group(1)?.toIntOrNull() ?: return@after
-                    if (tabId == GROUPS || tabId == CHATS) {
+                    if (tabId in pages) {
                         val fragmentField = ReflectionUtils.getFieldByType(
                             instance.javaClass,
                             fragmentClass
@@ -396,7 +401,7 @@ class SeparateGroup(loader: ClassLoader, preferences: SharedPreferences) :
         getTabMethod.hook {
             before {
                 val tabId = tabs[args[0] as Int]
-                if (tabId == GROUPS || tabId == CHATS) {
+                if (tabId in pages) {
                     val convFragment = cFragClass.declaredConstructors.first {
                         it.parameterCount == 0
                     }.newInstance()
@@ -423,9 +428,7 @@ class SeparateGroup(loader: ClassLoader, preferences: SharedPreferences) :
 
         fabintMethod.hook {
             after {
-                if (aliveTab(GROUPS) == instance) {
-                    result = GROUPS
-                }
+                pages.drop(1).firstOrNull { aliveTab(it) == instance }?.let { result = it }
             }
         }
 
@@ -454,26 +457,50 @@ class SeparateGroup(loader: ClassLoader, preferences: SharedPreferences) :
     }
 
     private fun filterChat(thiz: Any, chatsList: List<*>): List<*> {
-        val tabChat = aliveTab(CHATS)
-        val tabGroup = aliveTab(GROUPS)
-
-        if (tabChat != thiz && tabGroup != thiz) {
-            return chatsList
-        }
+        val page = pages.firstOrNull { aliveTab(it) == thiz } ?: return chatsList
+        checkBusinesses()
 
         val editableChatList = ArrayListFilter(
-            { userJid ->
-                if (tabGroup == thiz)
-                    userJid.isGroup || userJid.isBroadcast
-                else {
-                    userJid.isContact
-                }
-            },
-            false
+            { userJid -> pageOf(userJid) == page },
+            includeWhenUnresolved = page == CHATS && !splitGroups
         )
         @Suppress("UNCHECKED_CAST")
         editableChatList.addAll(chatsList as Collection<Any>)
         return editableChatList
+    }
+
+    /** The page that shows the chat, or null if none of them does. */
+    private fun pageOf(jid: FMessageWpp.UserJid): Int? = when {
+        jid.isGroup || jid.isBroadcast -> if (splitGroups) GROUPS else CHATS
+        jid.isContact -> if (isBusiness(jid)) BUSINESS else CHATS
+        else -> if (splitGroups) null else CHATS
+    }
+
+    private fun isBusiness(jid: FMessageWpp.UserJid) =
+        businessChats?.contains(listOfNotNull(jid.phoneRawString, jid.userRawString)) == true
+
+    /**
+     * WhatsApp can learn that a chat is with a business only after the chat is in the list. So the
+     * accounts are read again shortly after the list was filtered, away from the main thread.
+     */
+    private fun checkBusinesses() {
+        val businessChats = businessChats ?: return
+        if (businessCheck?.isActive == true) return
+        businessCheck = badgeScope.launch {
+            delay(BUSINESS_CHECK_MS)
+            if (!businessChats.refresh()) return@launch
+            val counts = getUnseenChatCounts()
+            withContext(Dispatchers.Main) {
+                showCounts(counts)
+                val onListChanged = onListChanged ?: return@withContext
+                pages.mapNotNull(::aliveTab).forEach { onListChanged.invoke(it) }
+            }
+        }
+    }
+
+    private fun showCounts(counts: Map<Int, Int>) {
+        lastCounts = counts
+        switches.values.forEach { it.setCounts(counts) }
     }
 
     private fun hookTabList() {
@@ -483,8 +510,10 @@ class SeparateGroup(loader: ClassLoader, preferences: SharedPreferences) :
         onCreateTabList.hook {
             after {
                 val updatedTabs = result as? ArrayList<Int> ?: return@after
-                if (!updatedTabs.contains(GROUPS)) {
-                    updatedTabs.add(if (updatedTabs.isEmpty()) 0 else 1, GROUPS)
+                // Last one first, as each takes the place next to the chats.
+                for (page in pages.drop(1).reversed()) {
+                    if (page in updatedTabs) continue
+                    updatedTabs.add(if (updatedTabs.isEmpty()) 0 else 1, page)
                 }
                 tabs = updatedTabs
             }
@@ -533,10 +562,5 @@ class SeparateGroup(loader: ClassLoader, preferences: SharedPreferences) :
             return filter.test(userJid)
         }
     }
-
-    data class UnseenChatCounts(
-        val chatCount: Int,
-        val groupCount: Int
-    )
 
 }

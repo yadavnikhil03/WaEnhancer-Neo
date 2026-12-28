@@ -65,8 +65,16 @@
     <string name="imagequality_sum">Отправляйте изображения в HD качестве по умолчанию</string>
     <string name="downloadviewonce">Скачать \"Одноразовый Просмотр\"</string>
     <string name="downloadviewonce_sum">Показать кнопку для загрузки \"Одноразовых\" медиа</string>
+    <string name="separate_chats">Разделение чатов</string>
     <string name="separate_groups">Отдельные группы</string>
     <string name="separate_groups_sum">Переключайтесь между чатами и группами вверху главного экрана: у каждого свой список и счётчик непрочитанных</string>
+    <string name="separate_business">Отдельные чаты с компаниями</string>
+    <string name="separate_business_sum">Переносит чаты с компаниями, например службами доставки, оплаты и магазинами, на отдельную страницу главного экрана со своим счётчиком непрочитанных</string>
+    <string name="business_tab">Бизнес</string>
+    <string name="business_shops">Включая малый бизнес</string>
+    <string name="business_shops_sum">Переносить также магазины и людей, которые используют приложение WhatsApp Business</string>
+    <string name="business_always">Всегда показывать в разделе «Бизнес»</string>
+    <string name="business_never">Никогда не показывать в разделе «Бизнес»</string>
     <string name="blueonreply">Отправить синюю галочку в ответ</string>
     <string name="blueonreply_sum">Отправляет синие галочки после ответа на сообщение\n(ПРИМЕЧАНИЕ: должна быть активна опция «Скрыть синие галочки»)</string>
     <string name="hide_archived_chat">Скрыть архивные чаты</string>

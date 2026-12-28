@@ -5,8 +5,11 @@
 * "Floating Bottom Bar" in WhatsApp is now a slim glass capsule on Android 12 and later: the chats behind it show through, the highlight slides between the tabs and can be dragged to switch tabs, and the bar shrinks to its icons while you scroll down
 * New "Looks" at the top of Customize: one tap sets the colors, bubbles and bottom bar of WhatsApp together, such as iOS 27, Material You or AMOLED. iOS 27 also turns on the new "iOS style": font, large titles, glass buttons, switches, round bubbles and message field of iOS in all of WhatsApp. Your own setup is kept as "Your setup", so you can go back to it
 * "Separate Groups" now shows a switch for chats and groups in the title bar instead of one more tab in the bottom bar. It counts the unread chats of both and follows your finger when you swipe
+* New "Separate Business Chats" under General > Home Screen > Separate Chats, where the options to separate groups are now too: moves chats with companies, such as delivery, payment and shopping services, to their own page next to the chats, with its own unread count. Small businesses can be included, and you can choose contacts that are always or never shown there
 * The marks for the sender device, edited messages and seen messages in chats are now icons that match the message time instead of emojis
 * Fixed the home screen showing WhatsApp as not connected for a while although it was
+* Fixed the titles of the switch for chats and groups being cut off
+* Businesses that are not saved as contacts now have their name in the contact lists of the settings, so you can search for them
 
 ![The new design](https://raw.githubusercontent.com/yadavnikhil03/WaEnhancer-Neo/master/website/img/new-design.webp)
 

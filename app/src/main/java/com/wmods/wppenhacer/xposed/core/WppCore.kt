@@ -521,6 +521,30 @@ object WppCore {
             ?: jids.firstOrNull { it.endsWith("@s.whatsapp.net") }?.let { "+${it.substringBefore('@')}" }
     }
 
+    /**
+     * The issuer of the certificate for the jid of every business account that WhatsApp knows, or
+     * null if they cannot be read.
+     */
+    @JvmStatic
+    fun getBusinessIssuers(): Map<String, String>? {
+        loadWADatabase()
+        val database = mWaDatabase ?: return null
+        return try {
+            database.query(
+                "wa_vnames", arrayOf("jid", "issuer"), null, null, null, null, null
+            ).use { cursor ->
+                buildMap {
+                    while (cursor.moveToNext()) {
+                        put(cursor.getString(0) ?: continue, cursor.getString(1).orEmpty())
+                    }
+                }
+            }
+        } catch (e: Exception) {
+            YukiLog.log(e)
+            null
+        }
+    }
+
     private fun findContactValue(table: String, column: String, jids: List<String>): String? {
         loadWADatabase()
         val database = mWaDatabase ?: return null

@@ -65,8 +65,16 @@
     <string name="imagequality_sum">Envie imagens em qualidade HD</string>
     <string name="downloadviewonce">Baixar visualização única</string>
     <string name="downloadviewonce_sum">Mostre uma opção para baixar a visualização única</string>
+    <string name="separate_chats">Separar conversas</string>
     <string name="separate_groups">Grupos separados</string>
     <string name="separate_groups_sum">Alterne entre conversas e grupos no topo da tela inicial, cada um com sua lista e contagem de não lidas</string>
+    <string name="separate_business">Separar conversas de empresas</string>
+    <string name="separate_business_sum">Move as conversas com empresas, como serviços de entrega, pagamento e compras, para uma página própria na tela inicial, com a contagem de não lidas</string>
+    <string name="business_tab">Empresas</string>
+    <string name="business_shops">Incluir pequenos negócios</string>
+    <string name="business_shops_sum">Move também lojas e pessoas que usam o app WhatsApp Business</string>
+    <string name="business_always">Mostrar sempre em Empresas</string>
+    <string name="business_never">Nunca mostrar em Empresas</string>
     <string name="blueonreply">Enviar marca azul ao responder</string>
     <string name="blueonreply_sum">Envia a marca azul ao responder à mensagem\n(OBSERVAÇÃO: Deve ter \"Ocultar visualização de mensagens\" ativo)</string>
     <string name="hide_archived_chat">Ocultar conversas arquivadas</string>

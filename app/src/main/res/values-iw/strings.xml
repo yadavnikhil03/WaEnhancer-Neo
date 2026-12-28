@@ -65,8 +65,16 @@
     <string name="imagequality_sum">שלח תמונות באיכות HD, כברירת מחדל</string>
     <string name="downloadviewonce">הורדת המדיה של הודעה חד פעמית</string>
     <string name="downloadviewonce_sum">הצג כפתור להורדת מדיה של הודעה חד פעמית</string>
+    <string name="separate_chats">הפרדת צ\'אטים</string>
     <string name="separate_groups">הפרדת צ\'אטים וקבוצות</string>
     <string name="separate_groups_sum">מעבר בין צ\'אטים לקבוצות בראש מסך הבית, לכל אחד רשימה ומספר הודעות שלא נקראו</string>
+    <string name="separate_business">הפרדת צ\'אטים עם עסקים</string>
+    <string name="separate_business_sum">העברת צ\'אטים עם חברות, כמו שירותי משלוחים, תשלומים וקניות, לעמוד משלהם במסך הבית, עם מספר הודעות שלא נקראו</string>
+    <string name="business_tab">עסקים</string>
+    <string name="business_shops">כולל עסקים קטנים</string>
+    <string name="business_shops_sum">העברה גם של חנויות ואנשים שמשתמשים באפליקציית WhatsApp Business</string>
+    <string name="business_always">להציג תמיד בעסקים</string>
+    <string name="business_never">לא להציג אף פעם בעסקים</string>
     <string name="blueonreply">שלח וי כחול אחרי תשובה</string>
     <string name="blueonreply_sum">שולח סימון כחול רק לאחר מענה להודעה\n(ה
 \"הסתר וי כחול\" חייב להיות פעיל)</string>

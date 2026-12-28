@@ -65,8 +65,16 @@
     <string name="imagequality_sum">Envoyez des images en qualité HD</string>
     <string name="downloadviewonce">Télécharger la vue une fois</string>
     <string name="downloadviewonce_sum">Créer une vue une fois le bouton de téléchargement</string>
+    <string name="separate_chats">Séparer les discussions</string>
     <string name="separate_groups">Groupes séparés</string>
     <string name="separate_groups_sum">Basculez entre discussions et groupes en haut de l\'écran d\'accueil, chacun avec sa liste et son nombre de non lus</string>
+    <string name="separate_business">Séparer les discussions professionnelles</string>
+    <string name="separate_business_sum">Déplace les discussions avec des entreprises, comme les services de livraison, de paiement et d\'achat, vers leur propre page de l\'écran d\'accueil, avec leur nombre de non lus</string>
+    <string name="business_tab">Business</string>
+    <string name="business_shops">Inclure les petites entreprises</string>
+    <string name="business_shops_sum">Déplace aussi les commerces et les personnes qui utilisent l\'application WhatsApp Business</string>
+    <string name="business_always">Toujours afficher dans Business</string>
+    <string name="business_never">Ne jamais afficher dans Business</string>
     <string name="blueonreply">Envoyer une coche bleue lors de la réponse</string>
     <string name="blueonreply_sum">Envoie la coche bleue lors de la réponse au message</string>
     <string name="hide_archived_chat">Hide archived chat</string>

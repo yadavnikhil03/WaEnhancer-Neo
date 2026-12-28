@@ -65,8 +65,16 @@
     <string name="imagequality_sum">Enviar imágenes en calidad HD</string>
     <string name="downloadviewonce">Descargar Ver una vez</string>
     <string name="downloadviewonce_sum">Mostrar botón de descarga en las fotos/videos de \"visualización única\"</string>
+    <string name="separate_chats">Separar chats</string>
     <string name="separate_groups">Separar Grupos</string>
     <string name="separate_groups_sum">Cambia entre chats y grupos en la parte superior de la pantalla de inicio, cada uno con su lista y su contador de no leídos</string>
+    <string name="separate_business">Separar chats de empresas</string>
+    <string name="separate_business_sum">Mueve los chats con empresas, como servicios de envío, pagos y compras, a su propia página en la pantalla de inicio, con su contador de no leídos</string>
+    <string name="business_tab">Empresas</string>
+    <string name="business_shops">Incluir pequeños negocios</string>
+    <string name="business_shops_sum">Mueve también las tiendas y personas que usan la app WhatsApp Business</string>
+    <string name="business_always">Mostrar siempre en Empresas</string>
+    <string name="business_never">No mostrar nunca en Empresas</string>
     <string name="blueonreply">Enviar tick azul al responder</string>
     <string name="blueonreply_sum">Envía ticks azules después de responder a un mensaje\n(NOTA: debe tener activo \"Ocultar ticks azules\")</string>
     <string name="hide_archived_chat">Ocultar chat archivado</string>

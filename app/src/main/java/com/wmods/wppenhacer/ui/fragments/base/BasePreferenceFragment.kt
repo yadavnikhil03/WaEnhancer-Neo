@@ -13,6 +13,7 @@ import android.graphics.drawable.ColorDrawable
 import android.animation.ValueAnimator
 import android.Manifest
 import android.annotation.SuppressLint
+import android.app.Activity
 import android.content.ComponentName
 import android.content.Intent
 import android.content.SharedPreferences
@@ -36,6 +37,7 @@ import com.wmods.wppenhacer.App
 import com.wmods.wppenhacer.BuildConfig
 import com.wmods.wppenhacer.R
 import com.wmods.wppenhacer.activities.MainActivity
+import com.wmods.wppenhacer.preference.ContactPickerPreference
 import com.wmods.wppenhacer.preference.FeatureColorPreferenceCompat
 import com.wmods.wppenhacer.preference.FloatSeekBarPreference
 import com.wmods.wppenhacer.preference.LooksPreference
@@ -181,6 +183,16 @@ abstract class BasePreferenceFragment : PreferenceFragmentCompat(),
         mPrefs?.unregisterOnSharedPreferenceChangeListener(this)
     }
 
+    @Suppress("DEPRECATION")
+    @Deprecated("Deprecated in Java")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode != ContactPickerPreference.REQUEST_CONTACT_PICKER) return
+        if (resultCode != Activity.RESULT_OK || data == null) return
+        val key = data.getStringExtra("key") ?: return
+        findPreference<ContactPickerPreference>(key)?.handleActivityResult(requestCode, resultCode, data)
+    }
+
     private fun setPreferenceState(key: String, enabled: Boolean) {
         val preference = findPreference<Preference>(key) ?: return
         preference.isEnabled = enabled
@@ -304,10 +316,12 @@ abstract class BasePreferenceFragment : PreferenceFragmentCompat(),
         setPreferenceState("dotonline", !freezelastseen)
 
         val separategroups = prefs.getBoolean("separategroups", false)
-        setPreferenceState("filtergroups", !separategroups)
+        val separatebusiness = prefs.getBoolean("separatebusiness", false)
+        setPreferenceState("filtergroups", !separategroups && !separatebusiness)
 
         val filtergroups = prefs.getBoolean("filtergroups", false)
         setPreferenceState("separategroups", !filtergroups)
+        setPreferenceState("separatebusiness", !filtergroups)
 
         val floatingBottomBar = prefs.getBoolean("floating_bottom_bar", false)
         setPreferenceState("native_floating_navigation", !floatingBottomBar)

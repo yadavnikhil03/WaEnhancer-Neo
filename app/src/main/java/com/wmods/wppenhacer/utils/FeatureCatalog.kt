@@ -280,6 +280,33 @@ object FeatureCatalog {
         add(
             catalog,
             context,
+            "separatebusiness",
+            R.string.separate_business,
+            R.string.separate_business_sum,
+            SearchableFeature.Category.GENERAL_HOMESCREEN,
+            general,
+            "homescreen",
+            "separate",
+            "business",
+            "company",
+            "filter"
+        )
+        add(
+            catalog,
+            context,
+            "business_shops",
+            R.string.business_shops,
+            R.string.business_shops_sum,
+            SearchableFeature.Category.GENERAL_HOMESCREEN,
+            general,
+            "homescreen",
+            "separate",
+            "business",
+            "shop"
+        )
+        add(
+            catalog,
+            context,
             "filtergroups",
             R.string.new_ui_group_filter,
             R.string.new_ui_group_filter_sum,

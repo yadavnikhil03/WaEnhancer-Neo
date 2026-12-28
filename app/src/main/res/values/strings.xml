@@ -67,8 +67,16 @@
     <string name="imagequality_sum">Send images in HD quality, by default</string>
     <string name="downloadviewonce">Download View Once</string>
     <string name="downloadviewonce_sum">Show button to download view once media</string>
+    <string name="separate_chats">Separate Chats</string>
     <string name="separate_groups">Separate Groups</string>
     <string name="separate_groups_sum">Switch between chats and groups at the top of the home screen, each with its own list and unread count</string>
+    <string name="separate_business">Separate Business Chats</string>
+    <string name="separate_business_sum">Move chats with companies, such as delivery, payment and shopping services, to their own page on the home screen, with its own unread count</string>
+    <string name="business_tab">Business</string>
+    <string name="business_shops">Include small businesses</string>
+    <string name="business_shops_sum">Also move shops and people who use the WhatsApp Business app</string>
+    <string name="business_always">Always show under Business</string>
+    <string name="business_never">Never show under Business</string>
     <string name="blueonreply">Send Blue Ticks upon Reply</string>
     <string name="blueonreply_sum">Sends blue ticks after replying to a message\n(NOTE: Must have \"Hide Blue Ticks\" active)</string>
     <string name="hide_archived_chat">Hide Archived Chats</string>

@@ -24,8 +24,8 @@ import kotlin.math.max
 import kotlin.math.min
 
 /**
- * A glass capsule with two titles. The highlight lies at [position], so it can follow the finger
- * while pages are swiped. Unread chats are counted next to the titles.
+ * A glass capsule with two or more titles. The highlight lies at [position], so it can follow the
+ * finger while pages are swiped. Unread chats are counted next to the titles.
  */
 @SuppressLint("ViewConstructor")
 class ChatSwitchView(
@@ -63,14 +63,14 @@ class ChatSwitchView(
         }
     }
 
-    /** 0 is the first title, 1 the second one. */
+    /** 0 is the first title, 1 the second one and so on. */
     var position = -1f
         set(value) {
-            val place = value.coerceIn(0f, 1f)
+            val place = value.coerceIn(0f, titles.lastIndex.toFloat())
             if (abs(place - field) < 0.001f) return
             field = place
             cells.forEachIndexed { index, cell ->
-                val share = 1 - abs(place - index)
+                val share = max(0f, 1 - abs(place - index))
                 cell.setTextColor(ColorUtils.blendARGB(idleColor, activeColor, share))
                 if (cell.isSelected != share > 0.5f) cell.isSelected = share > 0.5f
             }
@@ -103,7 +103,10 @@ class ChatSwitchView(
         fit()
     }
 
-    /** Both halves are as wide as the longer title. The text gets smaller when there is less room. */
+    /**
+     * All parts are as wide as the longest title. When there is less room each part is as wide as
+     * its own title, and then the text gets smaller.
+     */
     fun setRoom(width: Int) {
         if (width == room) return
         room = width
@@ -113,15 +116,23 @@ class ChatSwitchView(
     private fun fit() {
         if (room <= 0) return
         var size = TEXT_DP
-        var cell = widestCell(size)
-        while (cell * 2 > room && size > MIN_TEXT_DP) {
+        var widths = cellWidths(size)
+        while (widths.sum() > room && size > MIN_TEXT_DP) {
             size -= 0.5f
-            cell = widestCell(size)
+            widths = cellWidths(size)
         }
-        cells.forEach {
-            if (it.textSize != size * density) it.setTextSize(TypedValue.COMPLEX_UNIT_PX, size * density)
+        val even = widths.max() * cells.size
+        val width = if (even > room) min(room, widths.sum())
+        else min(room, max(even, (MIN_CELL_DP * density).toInt() * cells.size))
+        cells.forEachIndexed { index, cell ->
+            if (cell.textSize != size * density) cell.setTextSize(TypedValue.COMPLEX_UNIT_PX, size * density)
+            val weight = if (even > room) widths[index].toFloat() else 1f
+            val params = cell.layoutParams as LayoutParams
+            if (params.weight != weight) {
+                params.weight = weight
+                cell.layoutParams = params
+            }
         }
-        val width = min(room, 2 * max(cell, (MIN_CELL_DP * density).toInt()))
         val params = layoutParams ?: return
         if (params.width == width) return
         params.width = width
@@ -129,18 +140,24 @@ class ChatSwitchView(
     }
 
     /** The cells are not measured for this, or their text would lose its place until the next layout. */
-    private fun widestCell(size: Float) = cells.maxOf {
-        val paint = TextPaint(it.paint).apply { textSize = size * density }
-        ceil(Layout.getDesiredWidth(it.text, paint)).toInt() + it.paddingLeft + it.paddingRight
+    private fun cellWidths(size: Float): List<Int> {
+        // Not inside apply, where density is the one of the paint.
+        val pixels = size * density
+        return cells.map {
+            val paint = TextPaint(it.paint).apply { textSize = pixels }
+            ceil(Layout.getDesiredWidth(it.text, paint)).toInt() + it.paddingLeft + it.paddingRight
+        }
     }
 
     override fun onDraw(canvas: Canvas) {
-        val cell = cells.first().width.toFloat()
-        val from = cells.first().left
-        val left = from + (cells.last().left - from) * position
+        val index = min(position.toInt(), cells.size - 2)
+        val from = cells[index]
+        val to = cells[index + 1]
+        val left = from.left + (to.left - from.left) * (position - index)
+        val right = from.right + (to.right - from.right) * (position - index)
         val radius = height / 2f - inset
         canvas.drawRoundRect(
-            left + inset, inset, left + cell - inset, height - inset, radius, radius, pillPaint
+            left + inset, inset, right - inset, height - inset, radius, radius, pillPaint
         )
     }
 
