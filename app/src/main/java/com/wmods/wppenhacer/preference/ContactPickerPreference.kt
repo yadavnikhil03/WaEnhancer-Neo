@@ -35,7 +35,7 @@ class ContactPickerPreference : Preference, Preference.OnPreferenceClickListener
     }
 
     override fun onPreferenceClick(preference: Preference): Boolean {
-        val preferenceKey = key ?: return true
+        val preferenceKey = key ?: return false
         val selectedContacts = contacts?.let(::ArrayList) ?: arrayListOf()
         val installedPackages = WhatsAppContactPickerLauncher.getInstalledWhatsAppPackages(context)
         when (installedPackages.size) {
@@ -47,7 +47,8 @@ class ContactPickerPreference : Preference, Preference.OnPreferenceClickListener
                 selectedContacts
             )
         }
-        return true
+        // Not true, or the screen would not learn of the tap.
+        return false
     }
 
     private fun showPackageSelectionDialog(

@@ -677,4 +677,5 @@
     <string name="deleted_export_failed">לא ניתן לשמור את הקובץ</string>
     <string name="deleted_restored_restart">ההודעה חזרה לצ\'אט. היא תופיע ברשימת הצ\'אטים אחרי הפעלה מחדש של WhatsApp. להפעיל מחדש עכשיו?</string>
     <string name="deleted_delete">מחיקה</string>
+    <string name="new_label">חדש</string>
 </resources>

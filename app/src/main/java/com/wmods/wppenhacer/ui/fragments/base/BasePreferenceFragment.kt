@@ -2,8 +2,10 @@ package com.wmods.wppenhacer.ui.fragments.base
 
 import com.google.android.material.color.MaterialColors
 import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import androidx.preference.TwoStatePreference
 import androidx.preference.ListPreference
+import androidx.core.view.isVisible
 import androidx.core.view.updatePadding
 import androidx.core.animation.doOnEnd
 import android.text.style.ForegroundColorSpan
@@ -29,7 +31,10 @@ import androidx.preference.Preference
 import androidx.preference.PreferenceCategory
 import androidx.preference.PreferenceFragmentCompat
 import androidx.preference.PreferenceGroup
+import androidx.preference.PreferenceGroupAdapter
 import androidx.preference.PreferenceManager
+import androidx.preference.PreferenceScreen
+import androidx.preference.PreferenceViewHolder
 import androidx.preference.SeekBarPreference
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.jaredrummler.android.colorpicker.ColorPreferenceCompat
@@ -41,6 +46,7 @@ import com.wmods.wppenhacer.preference.ContactPickerPreference
 import com.wmods.wppenhacer.preference.FeatureColorPreferenceCompat
 import com.wmods.wppenhacer.preference.FloatSeekBarPreference
 import com.wmods.wppenhacer.preference.LooksPreference
+import com.wmods.wppenhacer.utils.NewOptions
 import com.wmods.wppenhacer.xposed.utils.Utils
 import com.google.android.material.transition.MaterialSharedAxis
 import com.wmods.wppenhacer.ui.widget.padForTabBar
@@ -57,6 +63,7 @@ abstract class BasePreferenceFragment : PreferenceFragmentCompat(),
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        NewOptions.markSeen(requireContext(), javaClass.name)
         // Opening a sub-screen slides it in, going back slides it out again.
         enterTransition = pageTransition(forward = true)
         exitTransition = pageTransition(forward = true)
@@ -94,6 +101,26 @@ abstract class BasePreferenceFragment : PreferenceFragmentCompat(),
         listView.updatePadding(top = resources.getDimensionPixelSize(R.dimen.spacing_small))
         listView.isVerticalScrollBarEnabled = false
         listView.padForTabBar()
+    }
+
+    @SuppressLint("RestrictedApi")
+    override fun onCreateAdapter(preferenceScreen: PreferenceScreen): RecyclerView.Adapter<*> =
+        object : PreferenceGroupAdapter(preferenceScreen) {
+            override fun onBindViewHolder(holder: PreferenceViewHolder, position: Int) {
+                super.onBindViewHolder(holder, position)
+                val label = holder.findViewById(R.id.new_label) ?: return
+                val preference = getItem(position)
+                label.isVisible = NewOptions.isNew(label.context, preference?.key ?: preference?.fragment)
+            }
+        }
+
+    override fun onPreferenceTreeClick(preference: Preference): Boolean {
+        if (NewOptions.markSeen(requireContext(), preference.key)) {
+            val position = visiblePreferences(preferenceScreen).indexOf(preference)
+            // With a payload the row does not flash.
+            if (position >= 0) listView.adapter?.notifyItemChanged(position, preference)
+        }
+        return super.onPreferenceTreeClick(preference)
     }
 
     private fun applyRowStyle(group: PreferenceGroup?) {

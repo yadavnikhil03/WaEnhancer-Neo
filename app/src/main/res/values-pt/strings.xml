@@ -685,4 +685,5 @@
     <string name="deleted_export_failed">Não foi possível salvar o arquivo</string>
     <string name="deleted_restored_restart">A mensagem voltou para a conversa. A lista de conversas vai mostrá-la depois que o WhatsApp reiniciar. Reiniciar agora?</string>
     <string name="deleted_delete">Apagar</string>
+    <string name="new_label">Novo</string>
 </resources>

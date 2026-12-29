@@ -30,14 +30,25 @@
         android:orientation="vertical"
         android:stateListAnimator="@animator/preference_enabled_alpha">
 
-        <TextView
-            android:id="@android:id/title"
-            android:layout_width="match_parent"
+        <!-- The label directly follows the title, and a long title leaves it its place. -->
+        <LinearLayout
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:ellipsize="end"
-            android:maxLines="2"
-            android:textAppearance="?attr/textAppearanceBodyLarge"
-            android:textColor="?attr/colorOnSurface" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@android:id/title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="2"
+                android:textAppearance="?attr/textAppearanceBodyLarge"
+                android:textColor="?attr/colorOnSurface" />
+
+            <include layout="@layout/view_new_label" />
+        </LinearLayout>
 
         <TextView
             android:id="@android:id/summary"

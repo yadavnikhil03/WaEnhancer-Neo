@@ -672,4 +672,5 @@ Saat Anda mengaktifkan bekukan \"terakhir dilihat dan online\", Anda tidak dapat
     <string name="deleted_restored_restart">Pesan sudah kembali ke chat. Daftar chat akan menampilkannya setelah WhatsApp dimulai ulang. Mulai ulang sekarang?</string>
     <string name="deleted_delete">Hapus</string>
     <string name="deleted_message_notification_channel">Pesan yang Dihapus</string>
+    <string name="new_label">Baru</string>
 </resources>

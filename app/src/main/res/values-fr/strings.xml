@@ -676,4 +676,5 @@
     <string name="deleted_export_failed">Impossible d\'enregistrer le fichier</string>
     <string name="deleted_restored_restart">Le message est de retour dans la discussion. La liste des discussions l\'affichera après le redémarrage de WhatsApp. Redémarrer maintenant ?</string>
     <string name="deleted_delete">Supprimer</string>
+    <string name="new_label">Nouveau</string>
 </resources>

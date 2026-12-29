@@ -682,4 +682,5 @@
     <string name="deleted_export_failed">تعذر حفظ الملف</string>
     <string name="deleted_restored_restart">عادت الرسالة إلى الدردشة. ستظهر في قائمة الدردشات بعد إعادة تشغيل واتساب. هل تريد إعادة التشغيل الآن؟</string>
     <string name="deleted_delete">حذف</string>
+    <string name="new_label">جديد</string>
 </resources>

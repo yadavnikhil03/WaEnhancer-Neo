@@ -13,6 +13,7 @@
 * Fixed an error with hidden blue ticks in chats with thousands of messages, and the list of hidden blue ticks growing forever. The newest 2000 per chat are kept
 * The first start of WhatsApp after an update of WhatsApp or Neo is much faster, about 4 instead of 8 seconds on our test phone
 * Fixed the titles and the unread numbers of the switch for chats and groups being cut off when there is little room next to the icons
+* Options that came with an update are now marked as "New" in the settings, until you tap them once
 * Removed "Send Video in Real Resolution" and "Send Video in 60fps", which had no effect. "HD Quality Videos" stays
 * Removed the slider "Increase Video Size Limit (MB)", which had no effect. The limit stays at 90 MB with "HD Quality Videos" on
 

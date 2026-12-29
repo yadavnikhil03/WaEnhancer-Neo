@@ -681,4 +681,5 @@ Harap gunakan versi WhatsApp yang didukung!</string>
     <string name="deleted_export_failed">File tidak dapat disimpan</string>
     <string name="deleted_restored_restart">Pesan sudah kembali ke chat. Daftar chat akan menampilkannya setelah WhatsApp dimulai ulang. Mulai ulang sekarang?</string>
     <string name="deleted_delete">Hapus</string>
+    <string name="new_label">Baru</string>
 </resources>

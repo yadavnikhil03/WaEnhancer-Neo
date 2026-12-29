@@ -678,4 +678,5 @@
     <string name="deleted_export_failed">Не удалось сохранить файл</string>
     <string name="deleted_restored_restart">Сообщение снова в чате. В списке чатов оно появится после перезапуска WhatsApp. Перезапустить сейчас?</string>
     <string name="deleted_delete">Удалить</string>
+    <string name="new_label">Новое</string>
 </resources>

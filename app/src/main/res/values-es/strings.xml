@@ -676,4 +676,5 @@
     <string name="deleted_export_failed">No se pudo guardar el archivo</string>
     <string name="deleted_restored_restart">El mensaje está de nuevo en el chat. La lista de chats lo mostrará cuando WhatsApp se reinicie. ¿Reiniciar ahora?</string>
     <string name="deleted_delete">Eliminar</string>
+    <string name="new_label">Nuevo</string>
 </resources>
