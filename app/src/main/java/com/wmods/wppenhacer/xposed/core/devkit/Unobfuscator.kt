@@ -23,6 +23,7 @@ import com.wmods.wppenhacer.xposed.core.components.FMessageWpp
 import com.wmods.wppenhacer.xposed.utils.ReflectionUtils
 import com.wmods.wppenhacer.xposed.utils.Utils
 import com.wmods.wppenhacer.xposed.utils.YukiLog
+import org.luckypray.dexkit.DexKitBridge
 import org.luckypray.dexkit.query.FindClass
 import org.luckypray.dexkit.query.FindMethod
 import org.luckypray.dexkit.query.enums.StringMatchType
@@ -44,12 +45,14 @@ import java.util.Objects
 import java.util.Timer
 import java.util.TimerTask
 import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.Executors
 import java.util.stream.Collectors
 
 object Unobfuscator {
 
     private var dexKitManager: DexKitManager? = null
     private val bridge = BridgeRouter()
+    private const val WARM_UP_THREADS = 4
 
     val cacheClasses = ConcurrentHashMap<String, Class<*>>()
 
@@ -69,6 +72,23 @@ object Unobfuscator {
     fun <T> withDexKitBridge(callable: DexKitManager.BridgeCallable<T>): T {
         val manager = dexKitManager ?: throw IllegalStateException("DexKit manager not initialized")
         return manager.withBridge(callable)
+    }
+
+    /** Resolves these cache keys on several threads. Whoever needs one meanwhile waits for it. */
+    internal fun warmUp(keys: Set<String>, loader: ClassLoader) {
+        if (keys.isEmpty()) return
+        val executor = Executors.newFixedThreadPool(WARM_UP_THREADS) { runnable ->
+            Thread(runnable, "WAE-WarmUp").apply { isDaemon = true }
+        }
+        for (method in javaClass.declaredMethods) {
+            if (method.name !in keys) continue
+            if (!method.parameterTypes.contentEquals(arrayOf(ClassLoader::class.java))) continue
+            executor.execute {
+                // A failure is reported by the feature that needs the value.
+                runCatching { method.invoke(this, loader) }
+            }
+        }
+        executor.shutdown()
     }
 
     @JvmStatic
@@ -4543,11 +4563,19 @@ object Unobfuscator {
             }
         }
 
-        fun findMethod(query: FindMethod.() -> Unit): MethodDataList =
-            execute { it.findMethod(FindMethod.create().apply(query)) }
+        fun findMethod(query: FindMethod.() -> Unit): MethodDataList = execute { bridge ->
+            val search = FindMethod.create().apply(query)
+            if (searchIndex(bridge)?.narrow(search) == false) MethodDataList()
+            else bridge.findMethod(search)
+        }
 
-        fun findClass(query: FindClass.() -> Unit): ClassDataList =
-            execute { it.findClass(FindClass.create().apply(query)) }
+        fun findClass(query: FindClass.() -> Unit): ClassDataList = execute { bridge ->
+            val search = FindClass.create().apply(query)
+            if (searchIndex(bridge)?.narrow(search) == false) ClassDataList()
+            else bridge.findClass(search)
+        }
+
+        private fun searchIndex(bridge: DexKitBridge) = dexKitManager?.indexFor(bridge)
 
         fun getClassData(clazz: Class<*>): ClassData? = execute { it.getClassData(clazz) }
 

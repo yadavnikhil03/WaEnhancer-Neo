@@ -37,6 +37,7 @@ internal object ModuleReceivers {
                     context.packageManager.getPackageInfo(context.packageName, 0).versionName
                 )
                 putExtra("PKG", context.packageName)
+                putExtra("HEALTH", FeatureLoader.health().toBundle())
                 setPackage(BuildConfig.APPLICATION_ID)
             }
             context.sendBroadcast(intent)

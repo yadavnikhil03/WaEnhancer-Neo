@@ -29,11 +29,18 @@ interface HideSeenDao {
     @Query("SELECT played FROM hide_seen_messages WHERE (jid IN (:jids) OR userjid IN (:jids)) AND message_id = :messageId")
     fun getPlayedState(jids: List<String>, messageId: String): Int?
 
-    @Query("SELECT _id, jid, userjid, message_id, read, played FROM hide_seen_messages WHERE (jid IN (:jids) OR userjid IN (:jids)) AND read = :viewed ORDER BY _id ASC")
-    fun getMessagesByReadState(jids: List<String>, viewed: Int): List<HideSeenEntity>
+    @Query("SELECT _id, jid, userjid, message_id, read, played FROM hide_seen_messages WHERE (jid IN (:jids) OR userjid IN (:jids)) AND read = :viewed AND _id > :afterId ORDER BY _id ASC LIMIT :limit")
+    fun getMessagesByReadState(jids: List<String>, viewed: Int, afterId: Long, limit: Int): List<HideSeenEntity>
 
-    @Query("SELECT _id, jid, userjid, message_id, read, played FROM hide_seen_messages WHERE (jid IN (:jids) OR userjid IN (:jids)) AND played = :viewed ORDER BY _id ASC")
-    fun getMessagesByPlayedState(jids: List<String>, viewed: Int): List<HideSeenEntity>
+    @Query("SELECT _id, jid, userjid, message_id, read, played FROM hide_seen_messages WHERE (jid IN (:jids) OR userjid IN (:jids)) AND played = :viewed AND _id > :afterId ORDER BY _id ASC LIMIT :limit")
+    fun getMessagesByPlayedState(jids: List<String>, viewed: Int, afterId: Long, limit: Int): List<HideSeenEntity>
+
+    @Query("SELECT jid FROM hide_seen_messages GROUP BY jid HAVING COUNT(*) > :keep")
+    fun getJidsWithMoreThan(keep: Int): List<String>
+
+    /** Keeps the newest [keep] rows of a chat. */
+    @Query("DELETE FROM hide_seen_messages WHERE jid = :jid AND _id <= (SELECT _id FROM hide_seen_messages WHERE jid = :jid ORDER BY _id DESC LIMIT 1 OFFSET :keep)")
+    fun deleteOldest(jid: String, keep: Int): Int
 
     @Query("UPDATE hide_seen_messages SET userjid = :userJid WHERE jid = :jid AND message_id = :messageId AND userjid IS NULL")
     fun updateUserJidIfNeeded(jid: String, userJid: String, messageId: String): Int

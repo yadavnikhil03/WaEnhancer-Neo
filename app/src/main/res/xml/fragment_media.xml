@@ -49,30 +49,10 @@
         app:iconSpaceReserved="false"
         app:title="@string/title_video">
 
-        <com.wmods.wppenhacer.preference.FloatSeekBarPreference
-            android:defaultValue="60"
-            app:key="video_limit_size"
-            app:maxValue="90"
-            app:minValue="30"
-            app:title="@string/increase_video_size_limit"
-            app:valueSpacing="10" />
-
         <rikka.material.preference.MaterialSwitchPreference
             app:key="videoquality"
             app:summary="@string/videoquality_sum"
             app:title="@string/videoquality" />
-
-        <rikka.material.preference.MaterialSwitchPreference
-            app:dependency="videoquality"
-            app:key="video_real_resolution"
-            app:summary="@string/send_video_in_real_resolution_sum"
-            app:title="@string/send_video_in_real_resolution" />
-
-        <rikka.material.preference.MaterialSwitchPreference
-            app:dependency="videoquality"
-            app:key="video_maxfps"
-            app:summary="@string/send_video_in_60fps_sum"
-            app:title="@string/send_video_in_60fps" />
     </PreferenceCategory>
 
     <PreferenceCategory

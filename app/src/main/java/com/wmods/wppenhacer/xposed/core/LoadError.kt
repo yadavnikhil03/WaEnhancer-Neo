@@ -6,8 +6,9 @@ internal class LoadError(
     val pluginName: String,
     private val whatsAppVersion: String?,
     private val message: String?,
-    private val errorDetail: String
+    val errorDetail: String
 ) {
+    val reason get() = message ?: "Unknown error"
     val summary get() = "$pluginName - $message"
 
     override fun toString() = """

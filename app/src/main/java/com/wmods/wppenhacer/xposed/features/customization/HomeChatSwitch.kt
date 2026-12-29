@@ -19,12 +19,13 @@ import kotlin.math.max
 import kotlin.math.min
 
 /**
- * Shows chats and groups as a switch in the title bar of the home screen. Both stay pages of the
- * [pager], next to each other, but share one tab in the bottom bar. Until everything it needs is
- * found, nothing changes and groups keep their own tab.
+ * Shows chats, groups and businesses as a switch in the title bar of the home screen. The [tabs],
+ * the chats first, stay pages of the [pager], next to each other, but share one tab in the bottom
+ * bar. Until everything it needs is found, nothing changes and all of them keep their own tab.
  */
 class HomeChatSwitch(
     private val pager: ViewGroup,
+    private val tabs: List<Int>,
     private val currentItem: Method,
     private val showPage: Method
 ) : ViewTreeObserver.OnPreDrawListener {
@@ -36,7 +37,10 @@ class HomeChatSwitch(
     private var bar: View? = null
     private var menu: Menu? = null
     private var view: ChatSwitchView? = null
-    private var counts = SeparateGroup.UnseenChatCounts(0, 0)
+    private var counts = emptyMap<Int, Int>()
+
+    /** The place of each of the [tabs] in the pager. */
+    private val pages = IntArray(tabs.size)
     private var lastPage = -1
     private var pageChangedAt = 0L
     private val place = IntArray(2)
@@ -44,9 +48,8 @@ class HomeChatSwitch(
 
     private val page get() = currentItem.invoke(pager) as Int
     private val chats get() = SeparateGroup.tabs.indexOf(SeparateGroup.CHATS)
-    private val groups get() = SeparateGroup.tabs.indexOf(SeparateGroup.GROUPS)
 
-    /** Whether the switch has taken the place of the tab. */
+    /** Whether the switch has taken the place of the tabs. */
     val isActive get() = view != null
 
     fun attach() {
@@ -58,10 +61,10 @@ class HomeChatSwitch(
         pager.viewTreeObserver.removeOnPreDrawListener(this)
     }
 
-    fun setCounts(value: SeparateGroup.UnseenChatCounts) {
+    /** [value] has the number of unread chats for each of the tabs. */
+    fun setCounts(value: Map<Int, Int>) {
         counts = value
-        view?.setCount(0, value.chatCount)
-        view?.setCount(1, value.groupCount)
+        tabs.forEachIndexed { index, tab -> view?.setCount(index, value[tab] ?: 0) }
     }
 
     override fun onPreDraw(): Boolean {
@@ -70,11 +73,20 @@ class HomeChatSwitch(
         return true
     }
 
+    /** Finds the [pages] and returns whether they are next to each other. */
+    private fun locate(): Boolean {
+        for (index in tabs.indices) {
+            pages[index] = SeparateGroup.tabs.indexOf(tabs[index])
+            if (pages[index] < 0) return false
+        }
+        val step = pages[1] - pages[0]
+        return abs(step) == 1 && pages.indices.all { pages[it] == pages[0] + it * step }
+    }
+
     private fun update() {
-        if (pager.width == 0 || !pager.isShown) return
-        val chats = chats
-        val groups = groups
-        if (chats < 0 || abs(chats - groups) != 1) return
+        if (pager.width == 0 || !pager.isShown || !locate()) return
+        val first = pages.first()
+        val last = pages.last()
         val switch = view ?: create() ?: return
 
         val current = page
@@ -85,8 +97,8 @@ class HomeChatSwitch(
         syncBar()
 
         val scrolled = pager.scrollX.toFloat() / pager.width
-        switch.position = (scrolled - chats) / (groups - chats)
-        val away = max(0f, max(min(chats, groups) - scrolled, scrolled - max(chats, groups)))
+        switch.position = if (last > first) scrolled - first else first - scrolled
+        val away = max(0f, max(min(first, last) - scrolled, scrolled - max(first, last)))
         val toolbar = toolbar ?: return
         val visible = away < FADE && toolbar.isShown && !isCovered(switch)
         val visibility = if (visible) View.VISIBLE else View.INVISIBLE
@@ -116,13 +128,13 @@ class HomeChatSwitch(
         val toolbar = header.findViewById<ViewGroup>(toolbarId) ?: return null
         val bar = root.findViewById<View>(barId) ?: return null
         val menu = bar.javaClass.getMethod("getMenu").invoke(bar) as? Menu ?: return null
-        val titles = listOf(SeparateGroup.CHATS, SeparateGroup.GROUPS).map {
+        val titles = tabs.map {
             menu.findItem(it)?.title?.toString()?.takeIf(String::isNotBlank) ?: return null
         }
         val switch = ChatSwitchView(
             pager.context, titles, DesignUtils.isNightMode(), DesignUtils.getUnSeenColor()
         ) { index ->
-            val target = if (index == 0) chats else groups
+            val target = pages[index]
             // The page that is open already scrolls to its start, as with the bottom bar.
             if (target == page) pager.javaClass.getMethod("setCurrentItem", Int::class.javaPrimitiveType)
                 .invoke(pager, target)
@@ -130,7 +142,7 @@ class HomeChatSwitch(
         }
         // The pages do not turn around in languages that are written from right to left.
         switch.layoutDirection =
-            if (groups > chats) View.LAYOUT_DIRECTION_LTR else View.LAYOUT_DIRECTION_RTL
+            if (pages[1] > pages[0]) View.LAYOUT_DIRECTION_LTR else View.LAYOUT_DIRECTION_RTL
         val params = FrameLayout.LayoutParams(0, Utils.dipToPixels(HEIGHT_DP), Gravity.TOP or Gravity.START)
         params.marginStart = Utils.dipToPixels(SIDE_DP)
         switch.layoutParams = params
@@ -153,7 +165,7 @@ class HomeChatSwitch(
             rtl -> toolbar.width - menuView.right
             else -> menuView.left
         }
-        val room = min(free - Utils.dipToPixels(SIDE_DP + GAP_DP), Utils.dipToPixels(MAX_WIDTH_DP))
+        val room = min(free - Utils.dipToPixels(SIDE_DP + GAP_DP), Utils.dipToPixels(MAX_CELL_DP * tabs.size))
         (switch as ChatSwitchView).setRoom(room)
         toolbar.getLocationInWindow(place)
         (switch.parent as View).getLocationInWindow(parentPlace)
@@ -171,19 +183,21 @@ class HomeChatSwitch(
         }
     }
 
-    /** Groups have no tab of their own, so the one of the chats is marked for them. */
+    /** Only the chats have a tab in the bar, so it is marked for the others too. */
     fun syncBar() {
         val menu = menu ?: return
-        val groupsItem = menu.findItem(SeparateGroup.GROUPS) ?: return
-        if (groupsItem.isVisible) groupsItem.isVisible = false
-        bar?.findViewById<View>(SeparateGroup.GROUPS)?.let { if (it.isVisible) it.visibility = View.GONE }
-        if (page != groups) return
+        for (index in 1 until tabs.size) {
+            menu.findItem(tabs[index])?.let { if (it.isVisible) it.isVisible = false }
+            bar?.findViewById<View>(tabs[index])?.let { if (it.isVisible) it.visibility = View.GONE }
+        }
+        val tab = SeparateGroup.tabs.getOrNull(page)
+        if (tab == SeparateGroup.CHATS || tab !in tabs) return
         val chatsItem = menu.findItem(SeparateGroup.CHATS) ?: return
         if (!chatsItem.isChecked) chatsItem.isChecked = true
     }
 
     /**
-     * After a swipe from the groups WhatsApp selects the tab of the chats, which is marked already.
+     * After a swipe from the next page WhatsApp selects the tab of the chats, which is marked already.
      * It would take that for a second tap and scroll the list to its start.
      */
     fun isFalseTap(target: Int): Boolean {
@@ -195,7 +209,7 @@ class HomeChatSwitch(
         const val HEIGHT_DP = 44f
         const val SIDE_DP = 16f
         const val GAP_DP = 10f
-        const val MAX_WIDTH_DP = 260f
+        const val MAX_CELL_DP = 130f
         const val FADE = 0.45f
         const val SETTLE_MS = 300L
     }

@@ -7,7 +7,9 @@ import android.content.IntentFilter
 import android.content.SharedPreferences
 import android.os.Handler
 import android.text.TextUtils
+import android.widget.Toast
 import androidx.core.content.ContextCompat
+import com.wmods.wppenhacer.R
 import com.wmods.wppenhacer.xposed.core.Feature
 import com.wmods.wppenhacer.xposed.core.WppCore
 import com.wmods.wppenhacer.xposed.core.components.FMessageWpp
@@ -59,7 +61,7 @@ class Tasker(loader: ClassLoader, preferences: SharedPreferences) : Feature(load
                     intent.putExtra("name", name)
                     intent.putExtra("message", msg)
                     intent.putExtra("group", userJid.isGroup)
-                    Utils.application.sendBroadcast(intent)
+                    sendToAllowedApps(intent)
                 }
             }
         }
@@ -92,7 +94,7 @@ class Tasker(loader: ClassLoader, preferences: SharedPreferences) : Feature(load
                         intent.putExtra("number", number)
                         intent.putExtra("name", name)
                         intent.putExtra("message", msg)
-                        Utils.application.sendBroadcast(intent)
+                        sendToAllowedApps(intent)
                     }
                 }
             }
@@ -103,6 +105,25 @@ class Tasker(loader: ClassLoader, preferences: SharedPreferences) : Feature(load
         @Volatile
         private var taskerEnabled = false
 
+        @Volatile
+        private var warnedAboutKey = false
+
+        /** The intents contain message texts, so they must not reach every app on the phone. */
+        private fun sendToAllowedApps(intent: Intent) {
+            val apps = Utils.xprefs.getStringSet(TaskerAccess.PREF_APPS, null)
+                ?: TaskerAccess.DEFAULT_APPS
+            for (app in apps) {
+                Utils.application.sendBroadcast(Intent(intent).setPackage(app))
+            }
+        }
+
+        private fun warnAboutKey(context: Context) {
+            YukiLog.log("Tasker: message not sent, the key is missing or wrong")
+            if (warnedAboutKey) return
+            warnedAboutKey = true
+            Utils.showToast(context.getString(R.string.tasker_key_rejected), Toast.LENGTH_LONG)
+        }
+
         @JvmStatic
         fun sendTaskerEvent(name: String?, number: String?, event: String) {
             if (!taskerEnabled) return
@@ -111,13 +132,17 @@ class Tasker(loader: ClassLoader, preferences: SharedPreferences) : Feature(load
             intent.putExtra("name", name)
             intent.putExtra("number", number)
             intent.putExtra("event", event)
-            Utils.application.sendBroadcast(intent)
+            sendToAllowedApps(intent)
         }
     }
 
     class SenderMessageBroadcastReceiver : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
-            YukiLog.log("Message sent")
+            val key = Utils.xprefs.getString(TaskerAccess.PREF_KEY, null)
+            if (!TaskerAccess.isValidKey(key, intent.getStringExtra(TaskerAccess.EXTRA_KEY))) {
+                warnAboutKey(context)
+                return
+            }
             var number = intent.getStringExtra("number")
             if (number == null) {
                 number = intent.getLongExtra("number", 0).toString()

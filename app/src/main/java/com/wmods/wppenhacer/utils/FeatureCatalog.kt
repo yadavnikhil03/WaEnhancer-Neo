@@ -203,6 +203,16 @@ object FeatureCatalog {
             R.string.enable_tasker_automation_sum, SearchableFeature.Category.GENERAL_HOME,
             general, "general_home", "tasker", "automation", "intent"
         )
+        add(
+            catalog, context, "tasker_apps", R.string.tasker_apps, null,
+            SearchableFeature.Category.GENERAL_HOME, general, "general_home",
+            "tasker", "macrodroid", "automate", "automation"
+        )
+        add(
+            catalog, context, "tasker_key", R.string.tasker_key, R.string.tasker_key_sum,
+            SearchableFeature.Category.GENERAL_HOME, general, "general_home",
+            "tasker", "macrodroid", "automate", "automation", "security"
+        )
 
         // Home screen preferences.
         add(
@@ -276,6 +286,33 @@ object FeatureCatalog {
             "separate",
             "groups",
             "filter"
+        )
+        add(
+            catalog,
+            context,
+            "separatebusiness",
+            R.string.separate_business,
+            R.string.separate_business_sum,
+            SearchableFeature.Category.GENERAL_HOMESCREEN,
+            general,
+            "homescreen",
+            "separate",
+            "business",
+            "company",
+            "filter"
+        )
+        add(
+            catalog,
+            context,
+            "business_shops",
+            R.string.business_shops,
+            R.string.business_shops_sum,
+            SearchableFeature.Category.GENERAL_HOMESCREEN,
+            general,
+            "homescreen",
+            "separate",
+            "business",
+            "shop"
         )
         add(
             catalog,
@@ -885,29 +922,8 @@ object FeatureCatalog {
             "download", "video", "note"
         )
         add(
-            catalog, context, "video_limit_size", R.string.increase_video_size_limit, null,
-            category, fragment, null, "video", "size", "limit", "mb"
-        )
-        add(
             catalog, context, "videoquality", R.string.videoquality, R.string.videoquality_sum,
             category, fragment, null, "video", "quality", "hd"
-        )
-        add(
-            catalog,
-            context,
-            "video_real_resolution",
-            R.string.send_video_in_real_resolution,
-            R.string.send_video_in_real_resolution_sum,
-            category,
-            fragment,
-            null,
-            "video",
-            "resolution",
-            "real"
-        )
-        add(
-            catalog, context, "video_maxfps", R.string.send_video_in_60fps,
-            R.string.send_video_in_60fps_sum, category, fragment, null, "video", "60fps", "fps"
         )
         add(
             catalog,

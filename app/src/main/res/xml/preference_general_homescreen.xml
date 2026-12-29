@@ -43,16 +43,6 @@
             app:title="@string/enable_wa_enhancer_button" />
 
         <rikka.material.preference.MaterialSwitchPreference
-            app:key="separategroups"
-            app:summary="@string/separate_groups_sum"
-            app:title="@string/separate_groups" />
-
-        <rikka.material.preference.MaterialSwitchPreference
-            app:key="filtergroups"
-            app:summary="@string/new_ui_group_filter_sum"
-            app:title="@string/new_ui_group_filter" />
-
-        <rikka.material.preference.MaterialSwitchPreference
             app:key="dotonline"
             app:summary="@string/show_online_dot_in_conversation_list_sum"
             app:title="@string/show_online_dot_in_conversation_list" />
@@ -85,6 +75,46 @@
             app:summary="@string/disable_status_in_the_profile_photo_sum"
             app:title="@string/disable_status_in_the_profile_photo" />
 
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        app:iconSpaceReserved="false"
+        app:title="@string/separate_chats">
+
+        <rikka.material.preference.MaterialSwitchPreference
+            app:key="separategroups"
+            app:summary="@string/separate_groups_sum"
+            app:title="@string/separate_groups" />
+
+        <rikka.material.preference.MaterialSwitchPreference
+            app:key="separatebusiness"
+            app:summary="@string/separate_business_sum"
+            app:title="@string/separate_business" />
+
+        <rikka.material.preference.MaterialSwitchPreference
+            app:dependency="separatebusiness"
+            app:key="business_shops"
+            app:summary="@string/business_shops_sum"
+            app:title="@string/business_shops" />
+
+        <com.wmods.wppenhacer.preference.ContactPickerPreference
+            app:key="business_always"
+            app:title="@string/business_always"
+            app:dependency="separatebusiness"
+            app:summaryOff="@string/no_contacts_selected"
+            app:summaryOn="@string/contact_were_selected" />
+
+        <com.wmods.wppenhacer.preference.ContactPickerPreference
+            app:key="business_never"
+            app:title="@string/business_never"
+            app:dependency="separatebusiness"
+            app:summaryOff="@string/no_contacts_selected"
+            app:summaryOn="@string/contact_were_selected" />
+
+        <rikka.material.preference.MaterialSwitchPreference
+            app:key="filtergroups"
+            app:summary="@string/new_ui_group_filter_sum"
+            app:title="@string/new_ui_group_filter" />
 
     </PreferenceCategory>
 

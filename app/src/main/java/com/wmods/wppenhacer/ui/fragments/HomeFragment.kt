@@ -11,6 +11,7 @@ import android.animation.ValueAnimator
 import android.view.HapticFeedbackConstants
 import android.widget.LinearLayout
 import androidx.core.view.updateLayoutParams
+import com.wmods.wppenhacer.activities.FeatureHealthActivity
 import com.wmods.wppenhacer.activities.SearchActivity
 import com.wmods.wppenhacer.UpdateChecker
 import androidx.annotation.ColorRes
@@ -47,6 +48,7 @@ import com.wmods.wppenhacer.databinding.FragmentHomeBinding
 import com.wmods.wppenhacer.ui.fragments.base.BaseFragment
 import com.wmods.wppenhacer.utils.FilePicker
 import com.wmods.wppenhacer.utils.RootDiagnostics
+import com.wmods.wppenhacer.xposed.core.FeatureHealth
 import com.wmods.wppenhacer.xposed.core.FeatureLoader
 import com.wmods.wppenhacer.xposed.core.SupportedVersions
 import com.wmods.wppenhacer.xposed.utils.Utils
@@ -74,6 +76,8 @@ class HomeFragment : BaseFragment() {
     /** Version reported by each hooked app that answered since this screen was opened. */
     private val connectedVersions = HashMap<String, String?>()
 
+    private val featureHealth = HashMap<String, FeatureHealth>()
+
     private var answerDeadline = 0L
 
     private val statusReceiver = object : BroadcastReceiver() {
@@ -83,6 +87,8 @@ class HomeFragment : BaseFragment() {
                 else -> FeatureLoader.PACKAGE_BUSINESS
             }
             connectedVersions[packageName] = intent.getStringExtra("VERSION")
+            FeatureHealth.fromBundle(intent.getBundleExtra("HEALTH"))
+                ?.let { featureHealth[packageName] = it }
             if (_binding != null) renderStatus()
         }
     }
@@ -233,6 +239,8 @@ class HomeFragment : BaseFragment() {
         row.root.visibility = if (installed || showWhenMissing) View.VISIBLE else View.GONE
 
         val label = getString(labelRes)
+        row.root.setOnClickListener(null)
+        row.root.isClickable = false
         if (!installed) {
             row.show(Health.ERROR, label, getString(R.string.app_not_installed))
             row.action.visibility = View.GONE
@@ -246,20 +254,28 @@ class HomeFragment : BaseFragment() {
             supported -> getString(R.string.app_version_s_supported, version)
             else -> getString(R.string.app_version_s_unsupported, version)
         }
+        val health = featureHealth[packageName].takeIf { connected }
         val checking = !connected && SystemClock.elapsedRealtime() < answerDeadline
         row.show(
             when {
                 checking -> Health.CHECKING
-                connected && supported -> Health.OK
+                connected && supported && health?.failed.isNullOrEmpty() -> Health.OK
                 else -> Health.WARNING
             },
             label,
             when {
+                health != null -> "$versionText\n${describeHealth(health)}"
                 connected -> versionText
                 checking -> "$versionText\n${getString(R.string.app_state_checking)}"
                 else -> "$versionText\n${getString(R.string.app_state_inactive)}"
             }
         )
+
+        if (health != null) {
+            row.root.setOnClickListener {
+                FeatureHealthActivity.open(requireContext(), label, version.orEmpty(), health)
+            }
+        }
 
         row.action.visibility = View.VISIBLE
         if (connected) {
@@ -267,6 +283,7 @@ class HomeFragment : BaseFragment() {
             row.action.setOnClickListener {
                 App.instance.restartApp(packageName)
                 connectedVersions.remove(packageName)
+                featureHealth.remove(packageName)
                 awaitAnswer(RESTART_TIMEOUT)
             }
         } else {
@@ -275,6 +292,15 @@ class HomeFragment : BaseFragment() {
                 requireContext().packageManager.getLaunchIntentForPackage(packageName)
                     ?.let(::startActivity)
             }
+        }
+    }
+
+    private fun describeHealth(health: FeatureHealth): String {
+        val failed = health.failed.size
+        return when {
+            health.stoppedBy != null -> getString(R.string.health_row_stopped)
+            failed > 0 -> resources.getQuantityString(R.plurals.health_row_failed, failed, failed)
+            else -> getString(R.string.health_row_loaded)
         }
     }
 

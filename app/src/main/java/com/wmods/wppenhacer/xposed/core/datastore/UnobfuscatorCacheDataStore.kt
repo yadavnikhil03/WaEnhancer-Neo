@@ -140,6 +140,12 @@ class UnobfuscatorCacheDataStore private constructor(context: Context) {
         putString(namespace, key, null)
     }
 
+    fun keys(namespace: String): Set<String> {
+        ensureLoaded()
+        val prefix = "$namespace::"
+        return memoryCache.keys.filter { it.startsWith(prefix) }.mapTo(HashSet()) { it.removePrefix(prefix) }
+    }
+
     fun clearNamespace(namespace: String) {
         ensureLoaded()
         val prefix = "$namespace::"

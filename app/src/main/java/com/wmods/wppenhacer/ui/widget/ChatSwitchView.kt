@@ -24,8 +24,8 @@ import kotlin.math.max
 import kotlin.math.min
 
 /**
- * A glass capsule with two titles. The highlight lies at [position], so it can follow the finger
- * while pages are swiped. Unread chats are counted next to the titles.
+ * A glass capsule with two or more titles. The highlight lies at [position], so it can follow the
+ * finger while pages are swiped. Unread chats are counted next to the titles.
  */
 @SuppressLint("ViewConstructor")
 class ChatSwitchView(
@@ -48,13 +48,12 @@ class ChatSwitchView(
     private val cells = titles.mapIndexed { index, title ->
         TextView(context).apply {
             text = title
+            contentDescription = title
             typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
             gravity = Gravity.CENTER
             includeFontPadding = false
             maxLines = 1
             ellipsize = TextUtils.TruncateAt.END
-            val side = (12 * density).toInt()
-            setPadding(side, 0, side, 0)
             isFocusable = true
             setOnClickListener {
                 performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
@@ -63,14 +62,14 @@ class ChatSwitchView(
         }
     }
 
-    /** 0 is the first title, 1 the second one. */
+    /** 0 is the first title, 1 the second one and so on. */
     var position = -1f
         set(value) {
-            val place = value.coerceIn(0f, 1f)
+            val place = value.coerceIn(0f, titles.lastIndex.toFloat())
             if (abs(place - field) < 0.001f) return
             field = place
             cells.forEachIndexed { index, cell ->
-                val share = 1 - abs(place - index)
+                val share = max(0f, 1 - abs(place - index))
                 cell.setTextColor(ColorUtils.blendARGB(idleColor, activeColor, share))
                 if (cell.isSelected != share > 0.5f) cell.isSelected = share > 0.5f
             }
@@ -92,36 +91,68 @@ class ChatSwitchView(
     fun setCount(index: Int, count: Int) {
         if (counts[index] == count) return
         counts[index] = count
-        val text = SpannableStringBuilder(titles[index])
-        if (count > 0) {
-            val start = text.length
-            text.append("  ").append(if (count > 99) "99+" else count.toString())
-            text.setSpan(ForegroundColorSpan(accent), start, text.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-            text.setSpan(RelativeSizeSpan(0.86f), start, text.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-        }
-        cells[index].text = text
+        cells[index].contentDescription = label(index)
         fit()
     }
 
-    /** Both halves are as wide as the longer title. The text gets smaller when there is less room. */
+    /**
+     * All parts are as wide as the longest title. When there is less room each part is as wide as
+     * its own title, then the space around the titles and the text get smaller. The titles are cut
+     * off last and the numbers never.
+     */
     fun setRoom(width: Int) {
         if (width == room) return
         room = width
         fit()
     }
 
+    private fun label(index: Int, title: CharSequence = titles[index]): CharSequence {
+        val count = counts[index]
+        if (count <= 0) return title
+        val text = SpannableStringBuilder(title)
+        // Spaces that do not break, or the number could end up on a second line that is not shown.
+        text.append("\u00A0\u00A0").append(if (count > 99) "99+" else count.toString())
+        text.setSpan(ForegroundColorSpan(accent), title.length, text.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        text.setSpan(RelativeSizeSpan(0.86f), title.length, text.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        return text
+    }
+
     private fun fit() {
         if (room <= 0) return
-        var size = TEXT_DP
-        var cell = widestCell(size)
-        while (cell * 2 > room && size > MIN_TEXT_DP) {
-            size -= 0.5f
-            cell = widestCell(size)
+        var labels = titles.indices.map(::label)
+        var widths = emptyList<Int>()
+        val (size, side) = SIZES.firstOrNull { (size, side) ->
+            widths = labels.map { cellWidth(it, size, side) }
+            widths.sum() <= room
+        } ?: SIZES.last()
+        if (widths.sum() > room) {
+            val names = titles.map { textWidth(it, size) }
+            val limit = longestThatFits(names, room - (widths.sum() - names.sum()))
+            labels = titles.indices.map {
+                if (names[it] <= limit) labels[it]
+                else label(it, TextUtils.ellipsize(titles[it], paint(size), limit.toFloat(), TextUtils.TruncateAt.END))
+            }
+            widths = labels.map { cellWidth(it, size, side) }
         }
-        cells.forEach {
-            if (it.textSize != size * density) it.setTextSize(TypedValue.COMPLEX_UNIT_PX, size * density)
+        val even = widths.max() * cells.size
+        val isEven = even <= room
+        val width = if (isEven) min(room, max(even, (MIN_CELL_DP * density).toInt() * cells.size))
+        else min(room, widths.sum())
+        val padding = (side * density).toInt()
+        cells.forEachIndexed { index, cell ->
+            if (!TextUtils.equals(cell.text, labels[index])) cell.text = labels[index]
+            if (cell.textSize != size * density) cell.setTextSize(TypedValue.COMPLEX_UNIT_PX, size * density)
+            if (cell.paddingLeft != padding) cell.setPadding(padding, 0, padding, 0)
+            // Not by weight, as that can round a width down and then the text no longer fits.
+            val cellWidth = if (isEven) 0 else widths[index]
+            val weight = if (isEven) 1f else 0f
+            val params = cell.layoutParams as LayoutParams
+            if (params.width != cellWidth || params.weight != weight) {
+                params.width = cellWidth
+                params.weight = weight
+                cell.layoutParams = params
+            }
         }
-        val width = min(room, 2 * max(cell, (MIN_CELL_DP * density).toInt()))
         val params = layoutParams ?: return
         if (params.width == width) return
         params.width = width
@@ -129,24 +160,46 @@ class ChatSwitchView(
     }
 
     /** The cells are not measured for this, or their text would lose its place until the next layout. */
-    private fun widestCell(size: Float) = cells.maxOf {
-        val paint = TextPaint(it.paint).apply { textSize = size * density }
-        ceil(Layout.getDesiredWidth(it.text, paint)).toInt() + it.paddingLeft + it.paddingRight
+    private fun cellWidth(text: CharSequence, size: Float, side: Float) =
+        textWidth(text, size) + 2 * (side * density).toInt()
+
+    private fun textWidth(text: CharSequence, size: Float) =
+        ceil(Layout.getDesiredWidth(text, paint(size))).toInt()
+
+    private fun paint(size: Float): TextPaint {
+        // Not inside apply, where density is the one of the paint.
+        val pixels = size * density
+        return TextPaint(cells[0].paint).apply { textSize = pixels }
     }
 
     override fun onDraw(canvas: Canvas) {
-        val cell = cells.first().width.toFloat()
-        val from = cells.first().left
-        val left = from + (cells.last().left - from) * position
+        val index = min(position.toInt(), cells.size - 2)
+        val from = cells[index]
+        val to = cells[index + 1]
+        val left = from.left + (to.left - from.left) * (position - index)
+        val right = from.right + (to.right - from.right) * (position - index)
         val radius = height / 2f - inset
         canvas.drawRoundRect(
-            left + inset, inset, left + cell - inset, height - inset, radius, radius, pillPaint
+            left + inset, inset, right - inset, height - inset, radius, radius, pillPaint
         )
     }
 
-    private companion object {
-        const val TEXT_DP = 15f
-        const val MIN_TEXT_DP = 12f
-        const val MIN_CELL_DP = 74f
+    internal companion object {
+        private const val MIN_CELL_DP = 74f
+
+        /** The size of the text and the space on each side of it, the preferred one first. */
+        private val SIZES = listOf(15f to 12f, 15f to 10f, 15f to 8f) +
+                (1..6).map { 15f - it * 0.5f to 8f }
+
+        /** The width to which the longest names have to be cut, so that all of them fit into [room]. */
+        fun longestThatFits(names: List<Int>, room: Int): Int {
+            var left = room
+            names.sorted().forEachIndexed { index, width ->
+                val share = left / (names.size - index)
+                if (width > share) return max(0, share)
+                left -= width
+            }
+            return names.max()
+        }
     }
 }

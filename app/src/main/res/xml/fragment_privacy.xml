@@ -25,6 +25,13 @@
             app:title="@string/ghost_mode_title" />
 
         <rikka.material.preference.MaterialSwitchPreference
+            app:defaultValue="true"
+            app:dependency="ghostmode"
+            app:key="ghostmode_receipt"
+            app:summary="@string/ghost_mode_receipt_sum"
+            app:title="@string/ghost_mode_receipt" />
+
+        <rikka.material.preference.MaterialSwitchPreference
             app:key="always_online"
             app:summary="@string/always_online_sum"
             app:title="@string/always_online" />

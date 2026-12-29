@@ -163,7 +163,8 @@ class DelMessageStore private constructor(private val context: Context) {
         }
 
         return executeBlocking(0) {
-            dao.deleteBackupsByIds(backupIds)
+            // Android 11 and older allow 999 values in a query.
+            backupIds.toList().chunked(500).sumOf { dao.deleteBackupsByIds(it.toLongArray()) }
         }
     }
 
@@ -326,37 +327,27 @@ class DelMessageStore private constructor(private val context: Context) {
     fun restoreBackupById(
         msgStoreDb: SQLiteDatabase?,
         backupId: Long
-    ): Boolean {
-        if (msgStoreDb == null || !msgStoreDb.isOpen) {
-            return false
-        }
-
-        return executeBlocking(false) {
-            val backup = dao.getBackupById(backupId) ?: return@executeBlocking false
-            restoreBackupEntry(
-                msgStoreDb = msgStoreDb,
-                backup = backup
-            )
-        }
-    }
+    ): RestoreResult = restoreBackupsByIds(msgStoreDb, longArrayOf(backupId))
 
     fun restoreBackupsByIds(
         msgStoreDb: SQLiteDatabase?,
         backupIds: LongArray
-    ): Int {
+    ): RestoreResult {
         if (msgStoreDb == null || !msgStoreDb.isOpen || backupIds.isEmpty()) {
-            return 0
+            return RestoreResult()
         }
 
-        return executeBlocking(0) {
+        return executeBlocking(RestoreResult()) {
             var restoredCount = 0
+            var chatListChanged = false
 
             for (backupId in backupIds) {
                 val backup = dao.getBackupById(backupId) ?: continue
 
                 val restored = restoreBackupEntry(
                     msgStoreDb = msgStoreDb,
-                    backup = backup
+                    backup = backup,
+                    onChatListChanged = { chatListChanged = true }
                 )
 
                 if (restored) {
@@ -364,13 +355,14 @@ class DelMessageStore private constructor(private val context: Context) {
                 }
             }
 
-            restoredCount
+            RestoreResult(restoredCount, chatListChanged)
         }
     }
 
     private fun restoreBackupEntry(
         msgStoreDb: SQLiteDatabase,
-        backup: DeletedMessageBackupEntity
+        backup: DeletedMessageBackupEntity,
+        onChatListChanged: () -> Unit
     ): Boolean {
         try {
             val chatRowId = resolveChatRowId(
@@ -403,6 +395,7 @@ class DelMessageStore private constructor(private val context: Context) {
 
             var conflictStatus: RestoreConflictStatus? = null
             var newMessageRowId = -1L
+            var isLastMessage = false
 
             msgStoreDb.beginTransaction()
             try {
@@ -435,6 +428,8 @@ class DelMessageStore private constructor(private val context: Context) {
                         newMessageRowId = newMessageRowId
                     )
 
+                    isLastMessage = ChatListEntry.showIfNewest(msgStoreDb, chatRowId, newMessageRowId)
+
                     msgStoreDb.setTransactionSuccessful()
                 }
             } finally {
@@ -458,6 +453,10 @@ class DelMessageStore private constructor(private val context: Context) {
                 return false
             }
 
+            if (isLastMessage) {
+                ChatListEntry.repeatAtNextStart(chatRowId, newMessageRowId)
+                onChatListChanged()
+            }
             dao.deleteBackupById(backup.id)
             return true
         } catch (exception: Exception) {
@@ -846,6 +845,9 @@ class DelMessageStore private constructor(private val context: Context) {
             }
         }
     }
+
+    /** WhatsApp keeps the chat list in memory, so a change to it shows after a restart. */
+    class RestoreResult(val count: Int = 0, val chatListChanged: Boolean = false)
 
     private data class RestoreConflictStatus(
         val restoreState: RestoreState,

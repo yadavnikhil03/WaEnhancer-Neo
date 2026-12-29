@@ -5,6 +5,11 @@
     <queries>
         <package android:name="com.whatsapp" />
         <package android:name="com.whatsapp.w4b" />
+        <!-- Lists the installed apps to choose which ones receive automation events. -->
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
     </queries>
 
     <uses-permission android:name="android.permission.INTERNET" />
@@ -85,6 +90,10 @@
 
         <activity
             android:name=".activities.AboutActivity"
+            android:theme="@style/AppTheme" />
+
+        <activity
+            android:name=".activities.FeatureHealthActivity"
             android:theme="@style/AppTheme" />
 
         <activity
