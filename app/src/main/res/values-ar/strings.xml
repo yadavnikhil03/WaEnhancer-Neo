@@ -161,8 +161,6 @@
     <string name="reset_color">إعادة التعيين إلى اللون الافتراضي</string>
     <string name="enable_confirmation_to_send_sticker">تأكيد قبل إرسال الملصق</string>
     <string name="enable_confirmation_to_send_sticker_sum">إظهار مربع حوار قبل إرسال الملصق</string>
-    <string name="increase_video_size_limit">زيادة حجم الفيديو (ميغابايت)</string>
-    <string name="increase_video_size_limit_sum">زيادة الحد الأقصى لحجم الفيديو إلى 200 ميغابايت</string>
     <string name="status">الحالة</string>
     <string name="download_title">تنزيل</string>
     <string name="seentick_menu">إظهار الزر في قائمة 3 نِقَاط</string>

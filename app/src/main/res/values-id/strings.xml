@@ -168,8 +168,6 @@ Harap gunakan versi WhatsApp yang didukung!</string>
     <string name="reset_color">Atur ulang ke warna default</string>
     <string name="enable_confirmation_to_send_sticker">Konfirmasi Sebelum Mengirim Stiker</string>
     <string name="enable_confirmation_to_send_sticker_sum">Tampilkan dialog sebelum mengirim stiker</string>
-    <string name="increase_video_size_limit">Tingkatkan batas ukuran Video (MB)</string>
-    <string name="increase_video_size_limit_sum">Tingkatkan batas ukuran Video ke 200MB</string>
     <string name="status">Status</string>
     <string name="download_title">Unduhan</string>
     <string name="seentick_menu">Tampilkan tombol di menu</string>

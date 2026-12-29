@@ -21,12 +21,12 @@ class MediaQuality(loader: ClassLoader, preferences: SharedPreferences) :
     companion object {
         const val EDGE_WIDTH = 1920
         const val BITRATE = 10_000
+        const val VIDEO_LIMIT_MB = 90
     }
 
     override fun doHook() {
         val videoQuality = xprefs.getBoolean("videoquality", false)
         val imageQuality = xprefs.getBoolean("imagequality", false)
-        val maxSize = kotlin.math.max(xprefs.getFloat("video_limit_size", 60f).toInt(), 90)
 
         // Enable Media Quality selection for Stories
         enableMediaQualityForStories()
@@ -45,7 +45,7 @@ class MediaQuality(loader: ClassLoader, preferences: SharedPreferences) :
             processVideoQualityClass.resolve().constructor { }.hookAll {
                 after {
                     val instance = instance
-                    fieldsVideoQuality["videoLimitMb"]?.setInt(instance, maxSize)
+                    fieldsVideoQuality["videoLimitMb"]?.setInt(instance, VIDEO_LIMIT_MB)
                     fieldsVideoQuality["videoMaxEdge"]?.setInt(instance, EDGE_WIDTH)
                     fieldsVideoQuality["videoMaxBitrate"]?.setInt(instance, BITRATE * 1000)
                     fieldsVideoQuality["mainHighBitRate"]?.set(instance, null)

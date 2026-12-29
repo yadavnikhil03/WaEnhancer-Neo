@@ -2768,17 +2768,6 @@
 
     <issue
         id="UnusedResources"
-        message="The resource `R.string.increase_video_size_limit_sum` appears to be unused"
-        errorLine1="    &lt;string name=&quot;increase_video_size_limit_sum&quot;>Increase Video size limit to 200MB&lt;/string>"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/strings.xml"
-            line="154"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="UnusedResources"
         message="The resource `R.string.remove_limit_edit_message` appears to be unused"
         errorLine1="    &lt;string name=&quot;remove_limit_edit_message&quot;>Remove Limit To Edit message&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">

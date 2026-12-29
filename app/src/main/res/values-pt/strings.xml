@@ -170,8 +170,6 @@
     <string name="reset_color">Restaurar cor padrão</string>
     <string name="enable_confirmation_to_send_sticker">Confirmar antes de enviar figurinhas</string>
     <string name="enable_confirmation_to_send_sticker_sum">Mostre uma caixa de diálogo antes de enviar uma figurinha</string>
-    <string name="increase_video_size_limit">Aumentar o limite de tamanho do vídeo (MB)</string>
-    <string name="increase_video_size_limit_sum">Aumente o limite de tamanho do vídeo para 200 MB</string>
     <string name="status">Status</string>
     <string name="download_title">Downloads</string>
     <string name="seentick_menu">Mostrar botão no menu de 3 pontos</string>

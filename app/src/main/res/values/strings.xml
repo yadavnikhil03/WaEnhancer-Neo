@@ -172,8 +172,6 @@
     <string name="reset_color">Reset to default color</string>
     <string name="enable_confirmation_to_send_sticker">Confirmation Before Sending Sticker</string>
     <string name="enable_confirmation_to_send_sticker_sum">Show a dialog before sending the sticker</string>
-    <string name="increase_video_size_limit">Increase Video Size Limit (MB)</string>
-    <string name="increase_video_size_limit_sum">Increase Video size limit to 200MB</string>
     <string name="status">Status</string>
     <string name="download_title">Download</string>
     <string name="seentick_menu">Show Button in 3 dot Menu</string>

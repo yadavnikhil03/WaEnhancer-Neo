@@ -161,8 +161,6 @@
     <string name="reset_color">Auf Standardfarbe zurücksetzen</string>
     <string name="enable_confirmation_to_send_sticker">Bestätigung vor dem Senden des Stickers</string>
     <string name="enable_confirmation_to_send_sticker_sum">Eine Bestätigung wird vor dem Senden des Stickers angezeigt</string>
-    <string name="increase_video_size_limit">Limit für Videogröße (MB) erhöhen</string>
-    <string name="increase_video_size_limit_sum">Videogrößenlimit auf 200MB erhöhen</string>
     <string name="status">Status</string>
     <string name="download_title">Herunterladen</string>
     <string name="seentick_menu">Zeige Schaltfläche im 3-Punkt-Menü</string>

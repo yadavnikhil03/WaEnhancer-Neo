@@ -922,10 +922,6 @@ object FeatureCatalog {
             "download", "video", "note"
         )
         add(
-            catalog, context, "video_limit_size", R.string.increase_video_size_limit, null,
-            category, fragment, null, "video", "size", "limit", "mb"
-        )
-        add(
             catalog, context, "videoquality", R.string.videoquality, R.string.videoquality_sum,
             category, fragment, null, "video", "quality", "hd"
         )

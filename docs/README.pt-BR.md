@@ -91,7 +91,6 @@
 - `Baixar Visualização Única`
 - `Vídeos em Qualidade HD`
 - `Imagens em Qualidade HD`
-- `Aumentar Limite de Tamanho de Vídeo`
 - `Desativar Sensor de Áudio (Proximidade)`
 - `Transcrição de Áudio`
 - `Controle de Velocidade de Notas de Voz`

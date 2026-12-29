@@ -161,8 +161,6 @@
     <string name="reset_color">Varsayılan renge sıfırla</string>
     <string name="enable_confirmation_to_send_sticker">Çıkartma göndermeden önce onay</string>
     <string name="enable_confirmation_to_send_sticker_sum">Çıkartma göndermeden önce onay penceresi göster</string>
-    <string name="increase_video_size_limit">Video boyut sınırını artır (MB)</string>
-    <string name="increase_video_size_limit_sum">Video boyut sınırını 200 MB\'a yükselt</string>
     <string name="status">Durum</string>
     <string name="download_title">İndir</string>
     <string name="seentick_menu">3 nokta menüsünde düğmeyi göster</string>

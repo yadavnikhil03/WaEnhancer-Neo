@@ -162,8 +162,6 @@
     <string name="reset_color">איפוס לצבע ברירת המחדל</string>
     <string name="enable_confirmation_to_send_sticker">בקש אישור לפני שליחת מדבקה</string>
     <string name="enable_confirmation_to_send_sticker_sum">הצג הודעה אזהרה לפני שליחת המדבקה</string>
-    <string name="increase_video_size_limit">הגדל את מגבלת גודל הסרטון (MB)</string>
-    <string name="increase_video_size_limit_sum">הגדל את מגבלת גודל הווידאו ל-200MB</string>
     <string name="status">סטטוס</string>
     <string name="download_title">הורדה</string>
     <string name="seentick_menu">הצג כפתור בתפריט 3 נקודות</string>
