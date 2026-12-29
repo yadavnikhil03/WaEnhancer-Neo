@@ -26,6 +26,7 @@ class DexKitManager(
     private val lock = ReentrantLock()
 
     private var bridge: DexKitBridge? = null
+    private var index: Pair<DexKitBridge, SearchIndex?>? = null
     private var leases = 0
     private var startupPhase = true
     private var closed = false
@@ -67,6 +68,20 @@ class DexKitManager(
         scheduler.shutdown()
     }
 
+    /** Only worth its time if many searches follow, so not once the start is over. */
+    internal fun indexFor(bridge: DexKitBridge): SearchIndex? = lock.withLock {
+        index?.takeIf { it.first === bridge }?.let { return it.second }
+        if (!startupPhase) return null
+        val created = try {
+            SearchIndex(bridge, SearchTexts.all)
+        } catch (e: Exception) {
+            YukiLog.log(e)
+            null
+        }
+        index = bridge to created
+        created
+    }
+
     private fun acquire(): DexKitBridge = lock.withLock {
         check(!closed) { "DexKitManager is closed" }
         cancelIdleCloseLocked()
@@ -90,7 +105,7 @@ class DexKitManager(
                 DexKitBridge.create(classLoader, true)
             } else {
                 DexKitBridge.create(apkPath)
-            }
+            }.apply { setThreadNum(SEARCH_THREADS) }
         } catch (e: Throwable) {
             throw RuntimeException("Failed to initialize DexKit bridge", e)
         }
@@ -119,6 +134,7 @@ class DexKitManager(
     private fun closeBridgeLocked() {
         val toClose = bridge ?: return
         bridge = null
+        index = null
         try {
             toClose.close()
         } catch (_: Exception) {
@@ -127,5 +143,8 @@ class DexKitManager(
 
     companion object {
         private const val IDLE_CLOSE_DELAY_MS = 30_000L
+
+        // More threads than this make each search slower.
+        private const val SEARCH_THREADS = 4
     }
 }

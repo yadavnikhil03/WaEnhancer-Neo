@@ -119,6 +119,9 @@ object FeatureLoader : YukiBaseHooker() {
 
         checkVersionSupport(application, pref, versionName)
 
+        // The first start after an update has to find everything again.
+        Unobfuscator.warmUp(UnobfuscatorCache.getInstance().clearedKeys, loader)
+
         initComponents(loader, pref)
         loadFeatures(loader, pref, versionName)
         ModuleReceivers.sendEnabledBroadcast(application)

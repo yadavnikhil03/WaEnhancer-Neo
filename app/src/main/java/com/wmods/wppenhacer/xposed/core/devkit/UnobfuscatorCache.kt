@@ -34,6 +34,10 @@ class UnobfuscatorCache private constructor(private val mApplication: Applicatio
     // One lock per key, so concurrent callers resolve a given key only once.
     private val keyLocks = ConcurrentHashMap<String, Any>()
 
+    /** What was in the cache before it was emptied at this start, so most likely needed again. */
+    internal var clearedKeys: Set<String> = emptySet()
+        private set
+
     init {
         try {
             checkVersionAndResetIfNeeded()
@@ -247,6 +251,7 @@ class UnobfuscatorCache private constructor(private val mApplication: Applicatio
             if (!PluginLoadingNotifier.start()) {
                 Utils.showToast(mApplication.getString(R.string.starting_cache), Toast.LENGTH_LONG)
             }
+            clearedKeys = cacheStore.keys(NAMESPACE_HOOKS)
             clearCache()
             cacheStore.putLong(NAMESPACE_HOOKS, "version", currentVersion)
             cacheStore.putLong(NAMESPACE_HOOKS, "updateTime", lastUpdateTime)
@@ -466,12 +471,13 @@ class UnobfuscatorCache private constructor(private val mApplication: Applicatio
             }.findFirst().orElse(null) ?: return
             val entries = chunk.entries
             val baseValue = 0x7f12
+            val whitespace = "\\s".toRegex()
             for ((keyHexValue, entry) in entries) {
                 try {
                     val result = baseValue shl 16 or keyHexValue
                     val resourceString =
                         pool.getString(entry.value()!!.data()).lowercase(Locale.ROOT)
-                            .replace("\\s".toRegex(), "")
+                            .replace(whitespace, "")
                     if (reverseResourceMap.containsKey(resourceString)) continue
                     reverseResourceMap[resourceString] = result.toString()
                 } catch (_: Exception) {
