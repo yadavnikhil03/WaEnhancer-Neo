@@ -512,7 +512,7 @@
     <string name="picker_loading_contacts">Loading contacts…</string>
     <string name="mode_all">All</string>
     <string name="picker_contacts">Contacts</string>
-    <string name="groups">Groups</string>
+    <string name="groups">Группы</string>
     <string name="picker_no_results">No contacts found</string>
     <string name="picker_group">Group</string>
     <string name="picker_contact">Contact</string>
@@ -677,4 +677,5 @@
     <string name="deleted_export_confirm">Сохранить сообщения (%1$d) в текстовый файл? Другие приложения могут его прочитать. Фото, видео, голосовые сообщения и документы указаны, но не включены.</string>
     <string name="deleted_export_failed">Не удалось сохранить файл</string>
     <string name="deleted_restored_restart">Сообщение снова в чате. В списке чатов оно появится после перезапуска WhatsApp. Перезапустить сейчас?</string>
+    <string name="deleted_delete">Удалить</string>
 </resources>

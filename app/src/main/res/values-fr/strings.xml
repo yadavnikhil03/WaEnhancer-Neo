@@ -512,7 +512,7 @@
     <string name="picker_loading_contacts">Loading contacts…</string>
     <string name="mode_all">All</string>
     <string name="picker_contacts">Contacts</string>
-    <string name="groups">Groups</string>
+    <string name="groups">Groupes</string>
     <string name="picker_no_results">No contacts found</string>
     <string name="picker_group">Group</string>
     <string name="picker_contact">Contact</string>
@@ -675,4 +675,5 @@
     <string name="deleted_export_confirm">Enregistrer %1$d messages dans un fichier texte ? D\'autres applications pourraient le lire. Les photos, vidéos, messages vocaux et documents sont mentionnés, mais pas inclus.</string>
     <string name="deleted_export_failed">Impossible d\'enregistrer le fichier</string>
     <string name="deleted_restored_restart">Le message est de retour dans la discussion. La liste des discussions l\'affichera après le redémarrage de WhatsApp. Redémarrer maintenant ?</string>
+    <string name="deleted_delete">Supprimer</string>
 </resources>

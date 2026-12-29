@@ -523,7 +523,7 @@ Saat Anda mengaktifkan bekukan \"terakhir dilihat dan online\", Anda tidak dapat
     <string name="picker_loading_contacts">Loading contacts…</string>
     <string name="mode_all">All</string>
     <string name="picker_contacts">Contacts</string>
-    <string name="groups">Groups</string>
+    <string name="groups">Grup</string>
     <string name="picker_no_results">No contacts found</string>
     <string name="picker_group">Group</string>
     <string name="picker_contact">Contact</string>
@@ -670,4 +670,6 @@ Saat Anda mengaktifkan bekukan \"terakhir dilihat dan online\", Anda tidak dapat
     <string name="deleted_export_confirm">Simpan %1$d pesan sebagai file teks? Aplikasi lain mungkin dapat membacanya. Foto, video, pesan suara, dan dokumen dicantumkan, tetapi tidak disertakan.</string>
     <string name="deleted_export_failed">File tidak dapat disimpan</string>
     <string name="deleted_restored_restart">Pesan sudah kembali ke chat. Daftar chat akan menampilkannya setelah WhatsApp dimulai ulang. Mulai ulang sekarang?</string>
+    <string name="deleted_delete">Hapus</string>
+    <string name="deleted_message_notification_channel">Pesan yang Dihapus</string>
 </resources>

@@ -14,6 +14,7 @@ import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
 import android.media.MediaMetadataRetriever
+import android.media.AudioManager
 import android.media.MediaPlayer
 import android.net.Uri
 import android.os.Bundle
@@ -22,7 +23,7 @@ import android.os.Looper
 import android.text.Editable
 import android.text.TextUtils
 import android.text.TextWatcher
-import android.text.format.DateFormat
+import android.text.format.DateUtils
 import android.util.Log
 import android.util.TypedValue
 import android.view.Gravity
@@ -56,12 +57,14 @@ import com.wmods.wppenhacer.xposed.core.WppCore
 import com.wmods.wppenhacer.xposed.core.components.AlertDialogWpp
 import com.wmods.wppenhacer.xposed.core.components.FMessageWpp
 import com.wmods.wppenhacer.xposed.core.components.WaContactWpp
+import com.wmods.wppenhacer.xposed.core.db.ChatListEntry
 import com.wmods.wppenhacer.xposed.core.db.DelMessageStore
 import com.wmods.wppenhacer.xposed.core.db.MessageStore
 import com.wmods.wppenhacer.xposed.features.others.MenuHome
 import com.wmods.wppenhacer.xposed.utils.DesignUtils
 import com.wmods.wppenhacer.xposed.utils.HKDF
 import com.wmods.wppenhacer.xposed.utils.ReflectionUtils
+import com.wmods.wppenhacer.xposed.utils.MentionText
 import com.wmods.wppenhacer.xposed.utils.Utils
 import com.wmods.wppenhacer.xposed.utils.WrapLayout
 import com.wmods.wppenhacer.xposed.utils.YukiLog
@@ -93,6 +96,7 @@ class DeletedBackupViewer(
 
         private const val MENU_RESTORE_VISIBLE = 42001
         private const val REQUEST_CODE_AUTH = 42002
+        private const val LAUNCHER_ACTIVITY = "com.whatsapp.Main"
 
         private val MEDIA_KEYS = hashMapOf(
             "image" to "WhatsApp Image Keys".toByteArray(),
@@ -155,6 +159,7 @@ class DeletedBackupViewer(
     }
 
     override fun doHook() {
+        ChatListEntry.repeatPending()
         if (!xprefs.getBoolean("deleted_message_capture", false)) return
 
         if (MENU_ITEM_ADDED.compareAndSet(false, true)) {
@@ -169,6 +174,7 @@ class DeletedBackupViewer(
         }.hook {
             after {
                 val activity = instance as Activity
+                if (args[0] == null) restartIfOutdated(activity)
                 if (!isTargetAboutActivity(activity, aboutClass) || !isViewerLaunch(activity.intent)) return@after
                 val controller = getOrCreateController(activity)
                 controller.attach()
@@ -278,6 +284,17 @@ class DeletedBackupViewer(
         }
     }
 
+    /**
+     * WhatsApp can stay in the background after it was closed, and shows the old chat list then
+     * when it is opened again. The launcher activity is only created when it was closed before.
+     */
+    private fun restartIfOutdated(activity: Activity) {
+        if (!ChatListEntry.isOutdated || activity.javaClass.name != LAUNCHER_ACTIVITY) return
+        val audio = activity.getSystemService(Context.AUDIO_SERVICE) as? AudioManager
+        if (audio?.mode != AudioManager.MODE_NORMAL) return // Would end a call.
+        Utils.doRestart(activity)
+    }
+
     private fun insertViewerMenuItem(menu: Menu, activity: Activity): MenuItem {
         val icon = activity.getDrawable(R.drawable.ic_delete)
         val item = menu.add(0, 0, 0, R.string.deleted_message_notification_channel)
@@ -358,6 +375,7 @@ class DeletedBackupViewer(
         private val mainHandler = Handler(Looper.getMainLooper())
         // Also filled in the background, see loadNames.
         private val contactNameCache = ConcurrentHashMap<String, String>()
+        private val mentionNames = ConcurrentHashMap<String, String>()
         private val avatarCache = HashMap<String, Drawable?>()
         private val mediaThumbCache = HashMap<Long, Bitmap>()
         private val mediaUriCache = HashMap<Long, Uri>()
@@ -492,6 +510,36 @@ class DeletedBackupViewer(
             }
         }
 
+        private fun backButton(onClick: () -> Unit) = ImageView(activity).apply {
+            setImageDrawable(activity.getDrawable(R.drawable.ic_baseline_arrow_back_24)?.mutate()?.apply {
+                setTint(textColor())
+            })
+            setPadding(dp(10), dp(12), dp(10), dp(12))
+            layoutParams = LinearLayout.LayoutParams(dp(44), dp(48))
+            setOnClickListener { onClick() }
+        }
+
+        /** The time of today, the date of other days, and both of them if [withTime] is set. */
+        private fun formatTime(timestamp: Long, withTime: Boolean): String {
+            val date = DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_ABBREV_MONTH
+            val flags = when {
+                DateUtils.isToday(timestamp) -> DateUtils.FORMAT_SHOW_TIME
+                withTime -> DateUtils.FORMAT_SHOW_TIME or date
+                else -> date
+            }
+            return DateUtils.formatDateTime(activity, timestamp, flags)
+        }
+
+        /** The text of the message with names instead of numbers in mentions, once they are loaded. */
+        private fun textOf(entry: DelMessageStore.DeletedBackupEntry) =
+            MentionText.replaceNumbers(resolveMessageText(entry)) { mentionNames[it] }
+
+        /** The number of a contact that is shown by name. */
+        private fun phoneNumberBelow(name: String, chatKey: String): String? {
+            if (!chatKey.endsWith("@s.whatsapp.net") || name.none { it.isLetter() }) return null
+            return "+" + chatKey.substringBefore('@')
+        }
+
         /** Re-applies the state to the two screens; cheap enough to call after every change. */
         private fun render() {
             val list = chatListScreen ?: return
@@ -506,11 +554,14 @@ class DeletedBackupViewer(
             }
             list.visibility = View.GONE
             thread.visibility = View.VISIBLE
-            threadTitle?.text = resolveContactName(current.chatKey)
-            threadSubtitle?.text = current.chatKey
+            val name = resolveContactName(current.chatKey)
+            val number = phoneNumberBelow(name, current.chatKey)
+            threadTitle?.text = name
+            threadSubtitle?.text = number
+            threadSubtitle?.visibility = if (number == null) View.GONE else View.VISIBLE
             threadAvatar?.bind(
                 resolveAvatar(current.chatPhoneRawString ?: current.chatRawString, current.group),
-                current.group
+                name
             )
             val filtered = current.shown.size < current.messages.size
             threadCount?.text = if (filtered) {
@@ -538,16 +589,9 @@ class DeletedBackupViewer(
                 gravity = Gravity.CENTER_VERTICAL
                 setPadding(dp(8), 0, dp(8), 0)
             }
+            toolbar.addView(backButton { activity.finish() })
             toolbar.addView(TextView(activity).apply {
-                text = "<"
-                setTextColor(textColor())
-                setTextSize(TypedValue.COMPLEX_UNIT_SP, 24f)
-                setTypeface(null, Typeface.BOLD)
-                setPadding(dp(12), dp(8), dp(12), dp(8))
-                setOnClickListener { activity.finish() }
-            })
-            toolbar.addView(TextView(activity).apply {
-                text = activity.getString(R.string.deleted_message_capture_title)
+                text = activity.getString(R.string.deleted_message_notification_channel)
                 setTextColor(textColor())
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, 18f)
                 setTypeface(null, Typeface.BOLD)
@@ -689,11 +733,11 @@ class DeletedBackupViewer(
                 val groups = visibleThreads.filter { it.group }
                 val built = ArrayList<Any>()
                 if (contacts.isNotEmpty()) {
-                    built.add("Private Messages")
+                    built.add(activity.getString(R.string.private_chats))
                     built.addAll(contacts)
                 }
                 if (groups.isNotEmpty()) {
-                    built.add("Group Messages")
+                    built.add(activity.getString(R.string.groups))
                     built.addAll(groups)
                 }
                 rows = built
@@ -797,15 +841,16 @@ class DeletedBackupViewer(
             }
 
             fun bind(thread: ChatThread) {
+                val title = resolveContactName(thread.chatKey)
                 avatar.bind(
                     resolveAvatar(thread.chatPhoneRawString ?: thread.chatRawString, thread.group),
-                    thread.group
+                    title
                 )
-                name.text = resolveContactName(thread.chatKey)
+                name.text = title
                 preview.text = thread.shown.lastOrNull()?.let { entry ->
-                    resolveMessageText(entry).ifEmpty { kindLabel(kindOf(entry)) }
+                    textOf(entry).ifEmpty { kindLabel(kindOf(entry)) }
                 }.orEmpty()
-                time.text = DateFormat.format("dd/MM HH:mm", thread.lastTimestamp).toString()
+                time.text = formatTime(thread.lastTimestamp, withTime = false)
                 count.text = thread.shown.size.toString()
             }
         }
@@ -829,7 +874,7 @@ class DeletedBackupViewer(
                 addView(letter, LayoutParams(dp(sizeDp), dp(sizeDp)))
             }
 
-            fun bind(drawable: Drawable?, group: Boolean) {
+            fun bind(drawable: Drawable?, name: String) {
                 if (drawable is BitmapDrawable) {
                     image.setImageDrawable(drawable)
                     image.visibility = View.VISIBLE
@@ -838,7 +883,8 @@ class DeletedBackupViewer(
                     image.setImageDrawable(null)
                     image.visibility = View.GONE
                     letter.visibility = View.VISIBLE
-                    letter.text = if (group) "G" else "P"
+                    letter.text = name.firstOrNull { it.isLetterOrDigit() }
+                        ?.takeIf { it.isLetter() }?.uppercase() ?: "#"
                 }
             }
         }
@@ -858,14 +904,7 @@ class DeletedBackupViewer(
                 setBackgroundColor(DesignUtils.getPrimarySurfaceColor())
                 setPadding(dp(8), 0, dp(8), 0)
             }
-            toolbar.addView(TextView(activity).apply {
-                text = "<"
-                setTextColor(textColor())
-                setTextSize(TypedValue.COMPLEX_UNIT_SP, 24f)
-                setTypeface(null, Typeface.BOLD)
-                setPadding(dp(10), dp(8), dp(10), dp(8))
-                setOnClickListener { showChatListScreen() }
-            })
+            toolbar.addView(backButton { showChatListScreen() })
             val avatar = AvatarView(activity, 42)
             threadAvatar = avatar
             toolbar.addView(avatar, LinearLayout.LayoutParams(dp(42), dp(42)))
@@ -894,7 +933,7 @@ class DeletedBackupViewer(
                 activity.getString(R.string.restore_message),
                 DesignUtils.getUnSeenColor(), 12f
             ) { restoreCurrentThread() })
-            toolbar.addView(actionText("Delete", 0xFFD64545.toInt(), 12f) { confirmRemoveCurrentThread() })
+            toolbar.addView(actionText(activity.getString(R.string.deleted_delete), 0xFFD64545.toInt(), 12f) { confirmRemoveCurrentThread() })
             column.addView(toolbar, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(58)))
 
             val bar = LinearLayout(activity).apply {
@@ -968,6 +1007,13 @@ class DeletedBackupViewer(
             val bubbleText = if (isMine) {
                 if (night) android.graphics.Color.WHITE else 0xFF111B21.toInt()
             } else textColor()
+            // The usual gray, green and red are hard to read on the green of sent messages.
+            val greenBubble = isMine && night
+            val noteColor = when {
+                greenBubble -> 0xB3FFFFFF.toInt()
+                night -> mutedColor()
+                else -> 0xFF667781.toInt()
+            }
 
             val chatRaw = sanitizeText(firstNonEmpty(entry.chatPhoneRawString, entry.chatRawString))
             val isGroup = chatRaw != null && chatRaw.endsWith("@g.us")
@@ -1005,7 +1051,7 @@ class DeletedBackupViewer(
                 )
             }
 
-            val messageText = resolveMessageText(entry)
+            val messageText = textOf(entry)
             if (messageText.isNotEmpty()) {
                 bubble.addView(TextView(activity).apply {
                     text = messageText
@@ -1016,8 +1062,8 @@ class DeletedBackupViewer(
 
             val sentAt = if (entry.messageTimestamp > 0) entry.messageTimestamp else entry.deletedAt
             bubble.addView(TextView(activity).apply {
-                text = DateFormat.format("HH:mm", sentAt).toString()
-                setTextColor(if (isMine) 0x88000000.toInt() else mutedColor())
+                text = formatTime(sentAt, withTime = true)
+                setTextColor(noteColor)
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, 10f)
                 gravity = Gravity.END
             }, LinearLayout.LayoutParams(
@@ -1028,10 +1074,10 @@ class DeletedBackupViewer(
             if (!TextUtils.isEmpty(entry.messageMediaJson) || messageText.isNotEmpty()) {
                 bubble.addView(TextView(activity).apply {
                     text = activity.getString(
-                        R.string.deleted_at, DateFormat.format("dd/MM HH:mm", entry.deletedAt)
+                        R.string.deleted_at, formatTime(entry.deletedAt, withTime = true)
                     )
-                    setTextColor(mutedColor())
-                    setTextSize(TypedValue.COMPLEX_UNIT_SP, 9f)
+                    setTextColor(noteColor)
+                    setTextSize(TypedValue.COMPLEX_UNIT_SP, 10f)
                 })
             }
 
@@ -1041,9 +1087,16 @@ class DeletedBackupViewer(
             }
             actions.addView(actionText(
                 activity.getString(R.string.restore_message),
-                DesignUtils.getUnSeenColor(), 11f
+                when {
+                    greenBubble -> android.graphics.Color.WHITE
+                    night -> DesignUtils.getUnSeenColor()
+                    else -> 0xFF007A5A.toInt()
+                }, 12f
             ) { confirmRestoreEntry(entry.id) })
-            actions.addView(actionText("Delete", 0xFFD64545.toInt(), 11f) { confirmRemove(entry.id) })
+            actions.addView(actionText(
+                activity.getString(R.string.deleted_delete),
+                if (greenBubble) 0xFFFFB4AB.toInt() else if (night) 0xFFFF6B6B.toInt() else 0xFFC62828.toInt(), 12f
+            ) { confirmRemove(entry.id) })
             bubble.addView(actions, LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT
@@ -1480,6 +1533,16 @@ class DeletedBackupViewer(
                 .mapNotNull { senderOf(it) }.distinct()
                 .takeWhile { attached }
                 .forEach { resolveContactName(it) }
+            val found = entries.asSequence().takeWhile { attached }
+                .flatMap { MentionText.numbersIn(resolveMessageText(it)) }.distinct()
+                .filterNot { mentionNames.containsKey(it) }.toList()
+                .count { number ->
+                    WppCore.getMentionName(number)?.also { mentionNames[number] = it } != null
+                }
+            if (found > 0) mainHandler.post {
+                chatListAdapter?.notifyDataSetChanged()
+                messageAdapter?.notifyDataSetChanged()
+            }
         }
 
         private fun showWholeThread() {
@@ -1499,7 +1562,7 @@ class DeletedBackupViewer(
         }
 
         fun deletedMessagesTitle(): String {
-            return activity.getString(R.string.deleted_message_capture_title)
+            return activity.getString(R.string.deleted_message_notification_channel)
         }
 
         fun onChatClicked(thread: ChatThread?) {
@@ -1784,7 +1847,7 @@ class DeletedBackupViewer(
                 entry.deletedAt,
                 sender,
                 kindLabel(kindOf(entry)).ifEmpty { null },
-                resolveMessageText(entry)
+                textOf(entry)
             )
         }
 
@@ -2364,26 +2427,17 @@ class DeletedBackupViewer(
             val normalized = normalizeRawJid(rawJid)
             if (TextUtils.isEmpty(normalized)) return null
             val cacheKey = (if (group) "group:" else "user:") + normalized
-            avatarCache[cacheKey]?.let { return it }
+            if (cacheKey in avatarCache) return avatarCache[cacheKey]
 
             var avatar: Drawable? = null
-            if (!group) {
-                try {
-                    val userJid = FMessageWpp.UserJid(normalized!!)
-                    val waContact = WaContactWpp.getWaContactFromJid(userJid)
-                    if (waContact != null) {
-                        val stream = waContact.getProfilePhoto(false)
-                        if (stream != null) {
-                            stream.use { s ->
-                                val bitmap = BitmapFactory.decodeStream(s)
-                                if (bitmap != null) {
-                                    avatar = BitmapDrawable(activity.resources, bitmap)
-                                }
-                            }
+            try {
+                WaContactWpp.getWaContactFromJid(FMessageWpp.UserJid(normalized!!))
+                    ?.getProfilePhoto(false)?.use { stream ->
+                        BitmapFactory.decodeStream(stream)?.let {
+                            avatar = BitmapDrawable(activity.resources, it)
                         }
                     }
-                } catch (_: Exception) {
-                }
+            } catch (_: Exception) {
             }
             avatarCache[cacheKey] = avatar
             return avatar

@@ -509,7 +509,7 @@
     <string name="picker_loading_contacts">Loading contacts…</string>
     <string name="mode_all">All</string>
     <string name="picker_contacts">Contacts</string>
-    <string name="groups">Groups</string>
+    <string name="groups">群组</string>
     <string name="picker_no_results">No contacts found</string>
     <string name="picker_group">Group</string>
     <string name="picker_contact">Contact</string>
@@ -528,7 +528,7 @@
     <string name="stickers">Stickers</string>
     <string name="deleted_message_capture_title">已删除消息捕获</string>
     <string name="deleted_message_capture_sum">捕获并存储已删除的消息，以便稍后查看和恢复</string>
-    <string name="deleted_message_notification_channel">已删除邮件</string>
+    <string name="deleted_message_notification_channel">已删除的消息</string>
     <string name="auth_backup_viewer_description">请验证身份以访问已删除的消息</string>
     <string name="restore_all_messages">恢复所有消息</string>
     <string name="delete_all_permanently">永久删除</string>
@@ -668,4 +668,5 @@
     <string name="deleted_export_confirm">将 %1$d 条消息保存为文本文件？其他应用可能可以读取该文件。照片、视频、语音消息和文档只会列出，不会包含在内。</string>
     <string name="deleted_export_failed">无法保存文件</string>
     <string name="deleted_restored_restart">消息已恢复到聊天中。重启 WhatsApp 后，聊天列表会显示该消息。现在重启吗？</string>
+    <string name="deleted_delete">删除</string>
 </resources>

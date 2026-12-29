@@ -6,8 +6,9 @@
 * New versions of WhatsApp: when a version is not supported yet, you can now try the features anyway. Features that do not fit are skipped, and everything is turned off again if WhatsApp crashes right after it starts
 * The message about features with errors is shown once instead of every time WhatsApp opens
 * "Deleted Messages" in WhatsApp now searches the text of the messages too, not only the contacts, can show only photos, videos, voice messages or documents from a certain time, and saves the messages as a text file
-* Restored messages now show in the chat list too, after a restart of WhatsApp, if they are the newest of the chat
+* Restored messages now show in the chat list too, the next time WhatsApp starts, if they are the newest of the chat
 * Fixed "Deleted Messages" lying behind the clock and the battery on newer Android versions
+* "Deleted Messages" shows group photos, names instead of numbers in mentions, and the date of older messages, and the time in sent messages is readable in dark mode
 * New "Hide Delivery in Ghost Mode" under Privacy: turn it off if messages arrive late while the screen is off with Ghost Mode on
 * Fixed an error with hidden blue ticks in chats with thousands of messages, and the list of hidden blue ticks growing forever. The newest 2000 per chat are kept
 * Fixed the titles of the switch for chats and groups being cut off

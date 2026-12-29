@@ -531,7 +531,7 @@
     <string name="stickers">Stickers</string>
     <string name="deleted_message_capture_title">التقاط الرسائل المحذوفة</string>
     <string name="deleted_message_capture_sum">التقاط وتخزين الرسائل المحذوفة لعرضها واستعادتها لاحقًا</string>
-    <string name="deleted_message_notification_channel">الرسائل المحتجزة</string>
+    <string name="deleted_message_notification_channel">الرسائل المحذوفة</string>
     <string name="auth_backup_viewer_description">قم بالمصادقة للوصول إلى الرسائل المحذوفة</string>
     <string name="restore_all_messages">استعادة كل الرسائل</string>
     <string name="delete_all_permanently">حذف نهائي</string>
@@ -681,4 +681,5 @@
     <string name="deleted_export_confirm">هل تريد حفظ %1$d من الرسائل كملف نصي؟ قد تتمكن تطبيقات أخرى من قراءته. تُذكر الصور والفيديوهات والرسائل الصوتية والمستندات، لكنها غير مضمنة.</string>
     <string name="deleted_export_failed">تعذر حفظ الملف</string>
     <string name="deleted_restored_restart">عادت الرسالة إلى الدردشة. ستظهر في قائمة الدردشات بعد إعادة تشغيل واتساب. هل تريد إعادة التشغيل الآن؟</string>
+    <string name="deleted_delete">حذف</string>
 </resources>

@@ -453,7 +453,10 @@ class DelMessageStore private constructor(private val context: Context) {
                 return false
             }
 
-            if (isLastMessage) onChatListChanged()
+            if (isLastMessage) {
+                ChatListEntry.repeatAtNextStart(chatRowId, newMessageRowId)
+                onChatListChanged()
+            }
             dao.deleteBackupById(backup.id)
             return true
         } catch (exception: Exception) {

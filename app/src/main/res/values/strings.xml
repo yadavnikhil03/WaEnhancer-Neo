@@ -743,4 +743,5 @@
     <string name="deleted_export_confirm">Save %1$d messages as a text file? Other apps may be able to read it. Photos, videos, voice messages and documents are listed, but not included.</string>
     <string name="deleted_export_failed">Could not save the file</string>
     <string name="deleted_restored_restart">The message is back in the chat. The chat list shows it after WhatsApp restarts. Restart now?</string>
+    <string name="deleted_delete">Delete</string>
 </resources>

@@ -744,4 +744,5 @@
     <string name="deleted_export_confirm">Salvare %1$d messaggi come file di testo? Altre app potrebbero leggerlo. Foto, video, messaggi vocali e documenti sono elencati, ma non inclusi.</string>
     <string name="deleted_export_failed">Impossibile salvare il file</string>
     <string name="deleted_restored_restart">Il messaggio è di nuovo nella chat. L\'elenco delle chat lo mostrerà dopo il riavvio di WhatsApp. Riavviare ora?</string>
+    <string name="deleted_delete">Elimina</string>
 </resources>
