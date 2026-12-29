@@ -276,7 +276,7 @@
     <string name="tasker_key_sum">Приложениям автоматизации нужен этот ключ, чтобы отправлять сообщения через WhatsApp</string>
     <string name="tasker_key_message">Добавьте этот параметр (extra) в каждое действие, которое отправляет com.wmods.wppenhacer.MESSAGE_SENT:\n\n%1$s\n\nБез него сообщения не отправляются. Никому не передавайте ключ: любое приложение с ним может отправлять сообщения от вашего имени.</string>
     <string name="tasker_key_new">Новый ключ</string>
-    <string name="tasker_key_rejected">Приложение попыталось отправить сообщение без правильного ключа. Если это ваша автоматизация, скопируйте ключ из WaEnhancer Neo и добавьте его туда.</string>
+    <string name="tasker_key_rejected">Не отправлено: неверный ключ. Скопируйте его из WaEnhancer Neo.</string>
     <string name="disable_auto_status">Отключить статус автопропуска</string>
     <string name="disable_auto_status_sum">Предотвращает автоматическое продвижение текущего статуса на следующий.</string>
     <string name="toast_on_viewed_status">Показывать тост при просмотре вашего статуса</string>

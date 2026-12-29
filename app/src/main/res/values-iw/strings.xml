@@ -277,7 +277,7 @@
     <string name="tasker_key_sum">אפליקציות אוטומציה צריכות את המפתח הזה כדי לשלוח הודעות דרך WhatsApp</string>
     <string name="tasker_key_message">יש להוסיף את ה-extra הזה לכל פעולה ששולחת את com.wmods.wppenhacer.MESSAGE_SENT:\n\n%1$s\n\nבלעדיו ההודעות לא נשלחות. אין לשתף את המפתח: כל אפליקציה שמחזיקה בו יכולה לשלוח הודעות בשמך.</string>
     <string name="tasker_key_new">מפתח חדש</string>
-    <string name="tasker_key_rejected">אפליקציה ניסתה לשלוח הודעה בלי המפתח הנכון. אם זו האוטומציה שלך, יש להעתיק את המפתח מ-WaEnhancer Neo ולהוסיף אותו שם.</string>
+    <string name="tasker_key_rejected">ההודעה לא נשלחה: המפתח שגוי. יש להעתיק אותו מ-WaEnhancer Neo.</string>
     <string name="disable_auto_status">השבת את ההמשך האוטומטי בין הסטטוסים</string>
     <string name="disable_auto_status_sum">מונע התקדמות אוטומטית לסטטוס הבא.</string>
     <string name="toast_on_viewed_status">הצג התראה קופצת על כל צפייה בסטטוס שלך</string>

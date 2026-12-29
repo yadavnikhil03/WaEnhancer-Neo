@@ -276,7 +276,7 @@
     <string name="tasker_key_sum">Automatisierungs-Apps brauchen diesen Schlüssel, um Nachrichten über WhatsApp zu senden</string>
     <string name="tasker_key_message">Füge dieses Extra zu jeder Aktion hinzu, die den Intent com.wmods.wppenhacer.MESSAGE_SENT sendet:\n\n%1$s\n\nOhne das Extra werden Nachrichten nicht gesendet. Teile den Schlüssel nicht: Jede App, die ihn hat, kann Nachrichten in deinem Namen senden.</string>
     <string name="tasker_key_new">Neuer Schlüssel</string>
-    <string name="tasker_key_rejected">Eine App wollte eine Nachricht ohne den richtigen Schlüssel senden. Wenn es deine Automatisierung war, kopiere den Schlüssel aus WaEnhancer Neo und füge ihn dort ein.</string>
+    <string name="tasker_key_rejected">Nicht gesendet: falscher Schlüssel. Kopiere ihn aus WaEnhancer Neo.</string>
     <string name="disable_auto_status">Automatische Fortsetzung des Status</string>
     <string name="disable_auto_status_sum">Das automatische Fortsetzen des Status wird deaktiviert.</string>
     <string name="toast_on_viewed_status">Statusbenachrichtigung</string>

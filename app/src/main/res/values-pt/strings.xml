@@ -285,7 +285,7 @@
     <string name="tasker_key_sum">Apps de automação precisam desta chave para enviar mensagens pelo WhatsApp</string>
     <string name="tasker_key_message">Adicione este extra a cada ação que envia a intent com.wmods.wppenhacer.MESSAGE_SENT:\n\n%1$s\n\nSem ele, as mensagens não são enviadas. Não compartilhe a chave: qualquer app que a tenha pode enviar mensagens em seu nome.</string>
     <string name="tasker_key_new">Nova chave</string>
-    <string name="tasker_key_rejected">Um app tentou enviar uma mensagem sem a chave correta. Se era a sua automação, copie a chave do WaEnhancer Neo e adicione-a lá.</string>
+    <string name="tasker_key_rejected">Mensagem não enviada: chave incorreta. Copie-a do WaEnhancer Neo.</string>
     <string name="disable_auto_status">Desativar pulo automático dos status</string>
     <string name="disable_auto_status_sum">Impede que o status atual avance automaticamente para o próximo</string>
     <string name="toast_on_viewed_status">Mostrar toast de visualização de status</string>

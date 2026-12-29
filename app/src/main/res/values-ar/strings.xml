@@ -276,7 +276,7 @@
     <string name="tasker_key_sum">تحتاج تطبيقات الأتمتة إلى هذا المفتاح لإرسال الرسائل عبر واتساب</string>
     <string name="tasker_key_message">أضف هذه القيمة الإضافية (extra) إلى كل إجراء يرسل com.wmods.wppenhacer.MESSAGE_SENT:\n\n%1$s\n\nلا تُرسل الرسائل بدونها. لا تشارك المفتاح: أي تطبيق يملكه يمكنه إرسال رسائل باسمك.</string>
     <string name="tasker_key_new">مفتاح جديد</string>
-    <string name="tasker_key_rejected">حاول تطبيق إرسال رسالة بدون المفتاح الصحيح. إذا كانت هذه أتمتتك، فانسخ المفتاح من WaEnhancer Neo وأضفه إليها.</string>
+    <string name="tasker_key_rejected">لم تُرسل الرسالة: المفتاح غير صحيح. انسخه من WaEnhancer Neo.</string>
     <string name="disable_auto_status">تعطيل تخطي الحالة التلقائي</string>
     <string name="disable_auto_status_sum">يمنع الوضع الحالي من التقدم تلقائيا إلى الوضع التالي.</string>
     <string name="toast_on_viewed_status">إظهار إشعار عند مشاهدة حالتك</string>

@@ -276,7 +276,7 @@
     <string name="tasker_key_sum">Les applications d\'automatisation ont besoin de cette clé pour envoyer des messages via WhatsApp</string>
     <string name="tasker_key_message">Ajoutez cet extra à chaque action qui envoie l\'intent com.wmods.wppenhacer.MESSAGE_SENT :\n\n%1$s\n\nSans lui, les messages ne sont pas envoyés. Ne partagez pas la clé : toute application qui la possède peut envoyer des messages en votre nom.</string>
     <string name="tasker_key_new">Nouvelle clé</string>
-    <string name="tasker_key_rejected">Une application a essayé d\'envoyer un message sans la bonne clé. Si c\'était votre automatisation, copiez la clé depuis WaEnhancer Neo et ajoutez-la.</string>
+    <string name="tasker_key_rejected">Message non envoyé : mauvaise clé. Copiez-la depuis WaEnhancer Neo.</string>
     <string name="disable_auto_status">Désactiver le saut de statut automatique</string>
     <string name="disable_auto_status_sum">Empêche le statut de passer automatiquement au suivant.</string>
     <string name="toast_on_viewed_status">Afficher une notification lorsque votre statut a été consulter</string>

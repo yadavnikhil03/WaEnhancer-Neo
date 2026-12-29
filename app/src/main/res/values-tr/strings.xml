@@ -276,7 +276,7 @@
     <string name="tasker_key_sum">Otomasyon uygulamalarının WhatsApp üzerinden mesaj göndermek için bu anahtara ihtiyacı var</string>
     <string name="tasker_key_message">com.wmods.wppenhacer.MESSAGE_SENT gönderen her eyleme bu ekstrayı ekleyin:\n\n%1$s\n\nBu olmadan mesajlar gönderilmez. Anahtarı paylaşmayın: Anahtara sahip olan her uygulama sizin adınıza mesaj gönderebilir.</string>
     <string name="tasker_key_new">Yeni anahtar</string>
-    <string name="tasker_key_rejected">Bir uygulama doğru anahtar olmadan mesaj göndermeye çalıştı. Bu sizin otomasyonunuzsa anahtarı WaEnhancer Neo\'dan kopyalayıp oraya ekleyin.</string>
+    <string name="tasker_key_rejected">Mesaj gönderilmedi: anahtar yanlış. WaEnhancer Neo\'dan kopyalayın.</string>
     <string name="disable_auto_status">Otomatik Durum Atlamayı Devre Dışı Bırak</string>
     <string name="disable_auto_status_sum">Mevcut durumun otomatik olarak bir sonrakine ilerlemesini engeller.</string>
     <string name="toast_on_viewed_status">Durumunuz görüntülendiğinde bildirim göster</string>
