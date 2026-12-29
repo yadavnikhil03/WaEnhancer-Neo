@@ -680,4 +680,5 @@
     <string name="deleted_export_title">الرسائل المحذوفة، تم التصدير في %1$s</string>
     <string name="deleted_export_confirm">هل تريد حفظ %1$d من الرسائل كملف نصي؟ قد تتمكن تطبيقات أخرى من قراءته. تُذكر الصور والفيديوهات والرسائل الصوتية والمستندات، لكنها غير مضمنة.</string>
     <string name="deleted_export_failed">تعذر حفظ الملف</string>
+    <string name="deleted_restored_restart">عادت الرسالة إلى الدردشة. ستظهر في قائمة الدردشات بعد إعادة تشغيل واتساب. هل تريد إعادة التشغيل الآن؟</string>
 </resources>

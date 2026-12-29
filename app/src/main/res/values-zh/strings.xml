@@ -667,4 +667,5 @@
     <string name="deleted_export_title">已删除的消息，导出于 %1$s</string>
     <string name="deleted_export_confirm">将 %1$d 条消息保存为文本文件？其他应用可能可以读取该文件。照片、视频、语音消息和文档只会列出，不会包含在内。</string>
     <string name="deleted_export_failed">无法保存文件</string>
+    <string name="deleted_restored_restart">消息已恢复到聊天中。重启 WhatsApp 后，聊天列表会显示该消息。现在重启吗？</string>
 </resources>

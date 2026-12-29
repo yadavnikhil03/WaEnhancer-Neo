@@ -36,7 +36,6 @@ import android.view.ViewOutlineProvider
 import android.widget.BaseAdapter
 import android.widget.EditText
 import android.widget.FrameLayout
-import android.widget.HorizontalScrollView
 import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -44,6 +43,9 @@ import android.widget.ListView
 import android.widget.SeekBar
 import android.widget.TextView
 import android.widget.Toast
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.highcapable.kavaref.KavaRef.Companion.resolve
 import com.highcapable.yukihookapi.extension.kavaref.hook
@@ -61,6 +63,7 @@ import com.wmods.wppenhacer.xposed.utils.DesignUtils
 import com.wmods.wppenhacer.xposed.utils.HKDF
 import com.wmods.wppenhacer.xposed.utils.ReflectionUtils
 import com.wmods.wppenhacer.xposed.utils.Utils
+import com.wmods.wppenhacer.xposed.utils.WrapLayout
 import com.wmods.wppenhacer.xposed.utils.YukiLog
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -420,6 +423,7 @@ class DeletedBackupViewer(
                 chatListScreen = list
                 threadScreen = thread
                 root = container
+                keepOutOfSystemBars(container)
             }
             attached = true
             DelMessageStore.addBackupListener(backupListener)
@@ -427,6 +431,39 @@ class DeletedBackupViewer(
                 activity.setContentView(root)
             }
             render()
+        }
+
+        /**
+         * WhatsApp draws behind the status bar on new Android versions, but not on old ones, so this
+         * only leaves out the part that really is covered by a bar or the keyboard.
+         */
+        private fun keepOutOfSystemBars(view: View) {
+            val update = Runnable {
+                val insets = ViewCompat.getRootWindowInsets(view)?.getInsets(
+                    WindowInsetsCompat.Type.systemBars() or
+                            WindowInsetsCompat.Type.displayCutout() or
+                            WindowInsetsCompat.Type.ime()
+                ) ?: return@Runnable
+                val position = IntArray(2).also(view::getLocationInWindow)
+                val window = view.rootView
+                val left = maxOf(0, insets.left - position[0])
+                val top = maxOf(0, insets.top - position[1])
+                val right = maxOf(0, insets.right - (window.width - position[0] - view.width))
+                val bottom = maxOf(0, insets.bottom - (window.height - position[1] - view.height))
+                if (view.paddingLeft != left || view.paddingTop != top ||
+                    view.paddingRight != right || view.paddingBottom != bottom
+                ) view.setPadding(left, top, right, bottom)
+                // The clock lies on the color of this screen then, not on WhatsApp's.
+                if (top > 0) {
+                    WindowInsetsControllerCompat(activity.window, view)
+                        .isAppearanceLightStatusBars = !DesignUtils.isNightMode()
+                }
+            }
+            ViewCompat.setOnApplyWindowInsetsListener(view) { _, insets ->
+                view.post(update)
+                insets
+            }
+            view.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> view.post(update) }
         }
 
         private fun matchParent() = FrameLayout.LayoutParams(
@@ -575,11 +612,10 @@ class DeletedBackupViewer(
             return column
         }
 
-        /** The kinds of messages and the period; scrolls sideways if it does not fit. */
+        /** The kinds of messages and the period, in as many lines as needed to show all of them. */
         private fun buildFilterRow(): View {
-            val row = LinearLayout(activity).apply {
-                orientation = LinearLayout.HORIZONTAL
-                setPadding(dp(12), 0, dp(12), dp(4))
+            val row = WrapLayout(activity, dp(6)).apply {
+                setPadding(dp(12), 0, dp(12), dp(8))
             }
             fun addChip(onClick: () -> Unit): TextView {
                 val chip = TextView(activity).apply {
@@ -587,10 +623,7 @@ class DeletedBackupViewer(
                     setPadding(dp(14), dp(8), dp(14), dp(8))
                     setOnClickListener { onClick() }
                 }
-                row.addView(chip, LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.WRAP_CONTENT,
-                    ViewGroup.LayoutParams.WRAP_CONTENT
-                ).apply { marginEnd = dp(6) })
+                row.addView(chip)
                 return chip
             }
             periodChip = addChip { choosePeriod() }
@@ -608,10 +641,7 @@ class DeletedBackupViewer(
                 }.apply { text = activity.getString(title) }
             }
             updateFilterRow()
-            return HorizontalScrollView(activity).apply {
-                isHorizontalScrollBarEnabled = false
-                addView(row)
-            }
+            return row
         }
 
         private fun updateFilterRow() {
@@ -1532,22 +1562,16 @@ class DeletedBackupViewer(
                 .show()
         }
 
-        fun restoreEntry(backupId: Long) {
-            val loadingDialog = createLoadingDialog()
-            loadingDialog.show()
-            Utils.executor.execute {
-                try {
-                    val messageDb = MessageStore.getInstance().getWritableDatabase()
-                    DelMessageStore.getInstance(activity).restoreBackupById(messageDb, backupId)
-                } catch (e: Exception) {
-                    logError(e)
-                } finally {
-                    mainHandler.post {
-                        if (loadingDialog.isShowing) loadingDialog.dismiss()
-                        reloadThreads()
-                    }
-                }
-            }
+        fun restoreEntry(backupId: Long) = restoreIds(listOf(backupId))
+
+        /** The chat list is only read when WhatsApp starts. */
+        private fun askRestartForChatList() {
+            if (activity.isFinishing || activity.isDestroyed) return
+            AlertDialogWpp(activity)
+                .setMessage(activity.getString(R.string.deleted_restored_restart))
+                .setPositiveButton(activity.getString(R.string.yes)) { _, _ -> Utils.doRestart(activity) }
+                .setNegativeButton(activity.getString(R.string.no), null)
+                .show()
         }
 
         fun confirmRestoreEntry(backupId: Long) {
@@ -1594,7 +1618,9 @@ class DeletedBackupViewer(
                         .restoreBackupsByIds(messageDb, ids.toLongArray())
                     mainHandler.post {
                         if (loadingDialog.isShowing) loadingDialog.dismiss()
-                        if (restored > 0) {
+                        if (restored.chatListChanged) {
+                            askRestartForChatList()
+                        } else if (restored.count > 0) {
                             Utils.showToast(
                                 activity.getString(R.string.messages_restored_success),
                                 Toast.LENGTH_SHORT)

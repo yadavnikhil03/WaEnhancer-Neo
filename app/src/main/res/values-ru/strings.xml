@@ -676,4 +676,5 @@
     <string name="deleted_export_title">Удалённые сообщения, экспорт от %1$s</string>
     <string name="deleted_export_confirm">Сохранить сообщения (%1$d) в текстовый файл? Другие приложения могут его прочитать. Фото, видео, голосовые сообщения и документы указаны, но не включены.</string>
     <string name="deleted_export_failed">Не удалось сохранить файл</string>
+    <string name="deleted_restored_restart">Сообщение снова в чате. В списке чатов оно появится после перезапуска WhatsApp. Перезапустить сейчас?</string>
 </resources>

@@ -669,4 +669,5 @@ Saat Anda mengaktifkan bekukan \"terakhir dilihat dan online\", Anda tidak dapat
     <string name="deleted_export_title">Pesan terhapus, diekspor pada %1$s</string>
     <string name="deleted_export_confirm">Simpan %1$d pesan sebagai file teks? Aplikasi lain mungkin dapat membacanya. Foto, video, pesan suara, dan dokumen dicantumkan, tetapi tidak disertakan.</string>
     <string name="deleted_export_failed">File tidak dapat disimpan</string>
+    <string name="deleted_restored_restart">Pesan sudah kembali ke chat. Daftar chat akan menampilkannya setelah WhatsApp dimulai ulang. Mulai ulang sekarang?</string>
 </resources>

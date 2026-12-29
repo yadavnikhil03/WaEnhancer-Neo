@@ -674,4 +674,5 @@
     <string name="deleted_export_title">Messages supprimés, exportés le %1$s</string>
     <string name="deleted_export_confirm">Enregistrer %1$d messages dans un fichier texte ? D\'autres applications pourraient le lire. Les photos, vidéos, messages vocaux et documents sont mentionnés, mais pas inclus.</string>
     <string name="deleted_export_failed">Impossible d\'enregistrer le fichier</string>
+    <string name="deleted_restored_restart">Le message est de retour dans la discussion. La liste des discussions l\'affichera après le redémarrage de WhatsApp. Redémarrer maintenant ?</string>
 </resources>
