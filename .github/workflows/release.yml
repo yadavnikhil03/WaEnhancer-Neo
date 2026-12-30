@@ -108,8 +108,8 @@ jobs:
 
   lsposed:
     needs: release
-    # Only the original project can publish to the LSPosed module repository.
-    if: github.repository == 'Waenhancer-Dev/WaEnhancer'
+    # Only this repository, not its forks, can publish to the LSPosed module repository.
+    if: github.repository == 'yadavnikhil03/WaEnhancer-Neo'
     permissions:
       contents: read
     uses: ./.github/workflows/lsposed.yml
