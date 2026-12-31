@@ -43,6 +43,7 @@ object FeatureSettings {
             "disable_profile_status", "disable_document_scanner",
             "disable_swipe_up_in_group", "disable_expiration"
         ),
+        "MetaAi" to listOf("metaai"),
         "PinnedLimit" to listOf("pinnedlimit"),
         "CustomTime" to listOf("segundos", "ampm", "time_pattern", "text_in_hour"),
         "ShareLimit" to listOf("removeforwardlimit"),

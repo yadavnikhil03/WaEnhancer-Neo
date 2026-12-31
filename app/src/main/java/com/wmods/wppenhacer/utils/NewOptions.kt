@@ -10,23 +10,12 @@ import androidx.core.content.edit
 object NewOptions {
 
     /** The version the lists belong to. Fill them anew when the next version begins. */
-    const val VERSION = "1.0.3"
+    const val VERSION = "1.0.4"
 
-    val keys = setOf(
-        "ghostmode_receipt",
-        "separatebusiness",
-        "business_shops",
-        "business_always",
-        "business_never",
-        "tasker_apps",
-        "tasker_key"
-    )
+    val keys = emptySet<String>()
 
     /** The fragments of the pages, as they are named in the settings. */
-    val pages = setOf(
-        "com.wmods.wppenhacer.ui.fragments.GeneralFragment\$HomeGeneralPreference",
-        "com.wmods.wppenhacer.ui.fragments.GeneralFragment\$HomeScreenGeneralPreference"
-    )
+    val pages = emptySet<String>()
 
     private fun isKnown(name: String) = name in keys || name in pages
 

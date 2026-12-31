@@ -199,8 +199,8 @@
     <string name="no">No</string>
     <string name="device_model">Device Model</string>
     <string name="device_name">Device Name</string>
-    <string name="disable_metaai">Disable Meta Ai Functions</string>
-    <string name="disable_metaai_sum">Disable meta ai only for those who have it enabled by default</string>
+    <string name="disable_metaai">Remove Meta AI</string>
+    <string name="disable_metaai_sum">Turns Meta AI off and hides its button, its icon in the search and its entries in lists and group info</string>
     <string name="list_business">Business Supported List:</string>
     <string name="list_wpp">WhatsApp Supported List:</string>
     <string name="title_image">Image</string>
@@ -614,7 +614,7 @@
     <string name="disable_document_scanner">Disable document scanner</string>
     <string name="disable_document_scanner_sum">Disables the ML Kit document scanner in the document picker. Fixes a crash when opening it on some devices</string>
     <string name="deleted_message_capture_title">Deleted Message Capture</string>
-    <string name="deleted_message_capture_sum">Capture and store deleted messages for later viewing and restoration</string>
+    <string name="deleted_message_capture_sum">Keeps a copy of messages that are deleted from your phone, also when you use \"Delete for me\", so you can view and restore them later</string>
     <string name="deleted_message_notification_channel">Deleted Messages</string>
     <string name="auth_backup_viewer_description">Authenticate to access deleted messages</string>
     <string name="restore_all_messages">Restore all messages</string>
