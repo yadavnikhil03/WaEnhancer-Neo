@@ -22,9 +22,9 @@ An open-source Xposed module that adds privacy, message, media and theme setting
 | Area | Examples |
 | --- | --- |
 | **Privacy** | Hide blue ticks, typing, recording and status views; freeze last seen; per-contact privacy; call blocking |
-| **Messages** | Keep deleted messages, show edit history with changes highlighted, remove the forward limit, double tap to react, Google Translate |
+| **Messages** | Keep messages deleted by others or by you, search and restore them, show edit history with changes highlighted, remove the forward limit, double tap to react, Google Translate |
 | **Media** | Download statuses and view once media, HD photos and videos, voice message transcription, dictation, call recording |
-| **Home screen** | Switch between chats and groups in the title bar, chat filters, Instagram-style status, toolbar button order, hide tabs |
+| **Home screen** | Switch between chats and groups in the title bar, separate business chats, chat filters, remove Meta AI, Instagram-style status, toolbar button order, hide tabs |
 | **Customization** | Looks that change everything in one tap, such as iOS 27 or Material You; colors, chat bubbles, wallpaper, CSS themes, DPI, floating glass bottom bar |
 
 | Home | Privacy | Looks | Search |
@@ -65,7 +65,9 @@ SHA-256: 5D:C6:9C:0D:7F:A2:98:68:5A:38:45:80:C2:C6:F4:3D:A2:D0:08:1F:13:C4:A2:7D
 
 **Is it free?** Yes. It is free and open source under GPL-3.0.
 
-**How is it different from WaEnhancer?** Neo is a separately maintained fork with a redesigned app, its own fixes and its own releases. [See the differences](https://yadavnikhil03.github.io/WaEnhancer-Neo/waenhancer-vs-neo/).
+**How is it different from WaEnhancer and WaEnhancer X?** Neo is a separately maintained fork of WaEnhancer with a redesigned app, its own fixes and its own releases. WaEnhancer X is a different project. [Compare the three](https://yadavnikhil03.github.io/WaEnhancer-Neo/waenhancer-vs-neo/).
+
+**Are any features paid?** No. There is no Pro version, no license key and no login, and you can build the complete app from this repository.
 
 ## Development
 
